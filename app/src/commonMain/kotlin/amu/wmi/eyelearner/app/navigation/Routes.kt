@@ -12,6 +12,12 @@ sealed interface Route {
     @Serializable
     data object Home : Route
 
+    @Serializable
+    data object SearchStories : Route
+
+    @Serializable
+    data object MyStories : Route
+
 
 }
 

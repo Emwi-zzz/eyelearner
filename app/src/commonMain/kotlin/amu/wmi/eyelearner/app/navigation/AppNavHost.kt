@@ -9,8 +9,9 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import amu.wmi.eyelearner.app.navigation.NavigationData
-import amu.wmi.eyelearner.app.auth.presentation.profile.HomeRoute
-import amu.wmi.eyelearner.app.auth.presentation.profile.ProfileIntent
+import amu.wmi.eyelearner.app.home.HomeRoute
+import amu.wmi.eyelearner.app.stories.SearchStoriesScreen
+import amu.wmi.eyelearner.app.stories.MyStoriesScreen
 
 @Composable
 fun AppNavHost(
@@ -18,16 +19,13 @@ fun AppNavHost(
     navController: NavHostController = rememberNavController(),
     startDestination: Route = Route.Login,
 ) {
-    NavHost(
-        modifier = modifier,
-        navController = navController,
-        startDestination = startDestination
-    ) {
+    NavHost(modifier = modifier, navController = navController, startDestination = startDestination) {
+
 
         val navData: NavigationData = NavigationData(
             onHome = { navController.navigate(Route.Home) },
-            onSearchStory = { println("on search my story") },
-            onMyStories = { println("On my stories") },
+            onSearchStory = { navController.navigate(Route.SearchStories) },
+            onMyStories = { navController.navigate(Route.MyStories) },
             onCalendar = { println("On calendar") },
 
             onSettings = { println("on settings") },
@@ -58,6 +56,14 @@ fun AppNavHost(
                     }
                 }
             )
+        }
+
+        composable<Route.SearchStories> {
+            SearchStoriesScreen(navData = navData)
+        }
+
+        composable<Route.MyStories> {
+            MyStoriesScreen(navData = navData)
         }
 
         composable<Route.Profile> {
