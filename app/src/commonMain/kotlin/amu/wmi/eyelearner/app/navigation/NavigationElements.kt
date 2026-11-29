@@ -65,8 +65,6 @@ import androidx.compose.ui.unit.TextUnit
 
 //region Generic menu
 @Composable fun GenericMenu(
-    onIntent: (ProfileIntent) -> Unit,
-    state: ProfileScreenState,
     navData: NavigationData,
     openedMenu: MenuType,
 
@@ -76,7 +74,6 @@ import androidx.compose.ui.unit.TextUnit
 )
 {
     Box(modifier = Modifier.fillMaxSize()) {
-
         Background(
             modifier = Modifier
                 .fillMaxSize()
@@ -85,7 +82,6 @@ import androidx.compose.ui.unit.TextUnit
             Column(modifier = Modifier.fillMaxSize()) {
 
                 NavBar(
-                    onIntent = onIntent,
                     navData = navData,
                     openedMenu = openedMenu,
                     openedMenuColor = LocalThemeManager.current.appTheme.text_color,
@@ -143,8 +139,6 @@ enum class MenuType {
 
 @Composable
 fun NavBar(
-    onIntent: (ProfileIntent) -> Unit,
-
     navData: NavigationData,
     openedMenu: MenuType,
 
@@ -283,7 +277,6 @@ fun NavBar(
                                 modifier = Modifier.fillMaxWidth(),
                                 onClick = {
                                     profileMenuExpanded = false
-                                    onIntent(ProfileIntent.Logout)
                                     navData.onLoggedOut()
                                 }
                             )

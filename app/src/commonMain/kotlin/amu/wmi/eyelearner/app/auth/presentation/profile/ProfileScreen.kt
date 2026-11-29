@@ -50,6 +50,7 @@ import amu.wmi.eyelearner.app.navigation.MenuType
 import amu.wmi.eyelearner.app.navigation.NavBar
 import amu.wmi.eyelearner.app.navigation.NavigationData
 import amu.wmi.eyelearner.app.navigation.GenericMenu
+import amu.wmi.eyelearner.app.navigation.Route
 import amu.wmi.eyelearner.app.theme.LocalThemeManager
 import androidx.compose.foundation.layout.fillMaxHeight
 
@@ -70,10 +71,17 @@ import androidx.compose.foundation.layout.fillMaxHeight
         }
     }
 
+    val intent = viewModel::handleIntent
+    val profileNavData = navData.copy(
+        onLoggedOut = {
+            intent(ProfileIntent.Logout)
+            navData.onLoggedOut()
+        }
+    )
     ProfileScreen(
-        navData = navData,
+        navData = profileNavData,
         state = state,
-        onIntent = viewModel::handleIntent,
+        onIntent = intent,
         onNavigateToLogin = onNavigateToLogin
     )
 }
@@ -87,10 +95,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 ) {
 
     Box(modifier = Modifier.fillMaxSize()) {
-
         GenericMenu(
-            onIntent = onIntent,
-            state = state,
             navData = navData,
             openedMenu = MenuType.profile,
 

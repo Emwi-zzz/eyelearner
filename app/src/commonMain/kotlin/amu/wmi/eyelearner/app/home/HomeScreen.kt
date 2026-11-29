@@ -1,4 +1,4 @@
-package amu.wmi.eyelearner.app.auth.presentation.profile
+package amu.wmi.eyelearner.app.home
 
 //region imports
 import amu.wmi.eyelearner.app.navigation.GenericMenu
@@ -50,9 +50,10 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.width
 import androidx.compose.ui.unit.sp
-
+import amu.wmi.eyelearner.app.home.HomeIntent
+import amu.wmi.eyelearner.app.home.HomeScreenState
+import amu.wmi.eyelearner.app.home.HomeViewModel
 //endregion
-
 
 
 
@@ -61,7 +62,7 @@ fun HomeRoute(
     navData: NavigationData,
     onLoggedOut: () -> Unit = {},
     onNavigateToLogin: () -> Unit = onLoggedOut,
-    viewModel: ProfileViewModel = koinViewModel())
+    viewModel: HomeViewModel = koinViewModel())
 {
 
     val state by viewModel.state.collectAsState()
@@ -72,6 +73,13 @@ fun HomeRoute(
         }
     }
 
+    val intent = viewModel::handleIntent
+    val profileNavData = navData.copy(
+        onLoggedOut = {
+            intent(HomeIntent.Logout)
+            navData.onLoggedOut()
+        }
+    )
     HomeScreen(
         navData = navData,
         state = state,
@@ -83,8 +91,8 @@ fun HomeRoute(
 @Composable
 fun HomeScreen(
     navData: NavigationData,
-    state: ProfileScreenState,
-    onIntent: (ProfileIntent) -> Unit,
+    state: HomeScreenState,
+    onIntent: (HomeIntent) -> Unit,
     onNavigateToLogin: () -> Unit = {}
 ) {
 
@@ -92,8 +100,6 @@ fun HomeScreen(
     Box(modifier = Modifier.fillMaxSize()) {
 
         GenericMenu(
-            onIntent = onIntent,
-            state = state,
             navData = navData,
             openedMenu = MenuType.home,
 
