@@ -3,16 +3,19 @@ package amu.wmi.eyelearner.app.auth.presentation.profile
 import amu.wmi.eyelearner.app.auth.domain.entities.Session
 import amu.wmi.eyelearner.app.auth.domain.usecase.LogoutUseCase
 import amu.wmi.eyelearner.app.auth.domain.usecase.ObserveSessionUseCase
+import amu.wmi.eyelearner.app.auth.domain.repository.SessionRepository
+import amu.wmi.eyelearner.app.core.platform.loadProfileUsername
+import amu.wmi.eyelearner.app.core.platform.saveProfileUsername
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import androidx.lifecycle.viewModelScope
-import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.update
-import kotlinx.coroutines.launch
+
+
+
+
 
 
 data class ProfileScreenState(
@@ -21,10 +24,14 @@ data class ProfileScreenState(
     val isLoggedOut: Boolean = false,
 
     val isEditing: Boolean = false,
-    val editedUsername: String = "User",
+    val editedUsername: String = "Użytkownik",
     val editedAvatarUri: String? = null,   // was Uri?
-    val isSaving: Boolean = false
+    val isSaving: Boolean = false,
+    val username: String = "Użytkownik",
+    val saveError: String? = null,
 )
+
+
 
 sealed interface ProfileIntent {
     data object Logout : ProfileIntent
@@ -38,19 +45,30 @@ sealed interface ProfileIntent {
 
 class ProfileViewModel(
     private val observeSessionUseCase: ObserveSessionUseCase,
-    private val logoutUseCase: LogoutUseCase
+    private val logoutUseCase: LogoutUseCase,
+    private val sessionRepository: SessionRepository
+
 ) : ViewModel() {
     private val _state = MutableStateFlow(ProfileScreenState())
     val state = _state.asStateFlow()
 
     init {
         viewModelScope.launch {
-            observeSessionUseCase().collect { session ->
-                _state.update { it.copy(session = session) }
+            val storedUsername = loadProfileUsername()?.takeIf { it.isNotBlank() }
+
+            observeSessionUseCase().collect { session -> val username = storedUsername ?: session?.username?.takeIf { it.isNotBlank() } ?: "Użytkownik"
+                _state.update {  currentState ->currentState.copy(
+                    session=session,
+                    username=username,
+                    editedUsername = if (currentState.isEditing) {
+                        currentState.editedUsername
+                    } else {
+                        username
+                    })
             }
         }
+        }
     }
-
     fun handleIntent(intent: ProfileIntent) {
         when (intent) {
             is ProfileIntent.Logout -> viewModelScope.launch { logout() }
@@ -68,7 +86,33 @@ class ProfileViewModel(
                         // 1. If avatar is local URI, upload to cloud first and get URL
                         // 2. Save username and avatar URL to Repository/DataStore
                         // 3. Update state and exit edit mode
-                        _state.update { it.copy(isSaving = false, isEditing = false) }
+                        val current = _state.value
+                        val username = current.editedUsername.trim()
+                        if (username.isBlank()) {
+                            _state.update {
+                                it.copy(isSaving = false, saveError = "Nazwa nie moe być pusta")
+                            }
+                            return@launch
+                        }
+                        saveProfileUsername(username)
+                        val updatedSession = current.session?.copy(username = username)
+
+                        if (updatedSession != null) {
+
+                            sessionRepository.saveSession(updatedSession)
+                        }
+
+
+                        _state.update {
+                            it.copy(
+                                session = updatedSession ?: it.session,
+                                username = username,
+                                editedUsername = username,
+                                isSaving = false,
+                                isEditing = false,
+                                saveError = null
+                            )
+                        }
                     } catch (e: Exception) {
                         _state.update { it.copy(isSaving = false) }
                     }

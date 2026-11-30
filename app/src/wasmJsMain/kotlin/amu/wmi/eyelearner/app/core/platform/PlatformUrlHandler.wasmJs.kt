@@ -10,6 +10,13 @@ actual fun getCurrentUrl(): String {
     return window.location.origin
 }
 
+actual fun loadProfileUsername(): String? =
+    window.localStorage.getItem("eyelearner.profile.username")
+
+actual fun saveProfileUsername(username: String) {
+    window.localStorage.setItem("eyelearner.profile.username", username)
+}
+
 actual fun getAuthCallbackParams(): Pair<String?, String?> {
     val search = window.location.search.ifBlank {
         val href = window.location.href

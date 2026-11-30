@@ -66,7 +66,7 @@ data class NavigationData(
     val searchStoriesText: String = "Znajdź fabuły",
     val myStoriesText: String = "Moje fabuły",
     val calendarText: String = "Kalendarz",
-    val profileName: String = "User", // placeholder
+    val profileName: String = "Użytkownik", // placeholder
 
 //  Menu po rozszerzeniu paska nawigacji
     val onSettings: () -> Unit,

@@ -24,6 +24,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -65,12 +67,93 @@ import amu.wmi.eyelearner.app.theme.MenuCreature
     }
 
     ProfileScreen(
-        navData = navData,
+        navData = navData.copy(profileName=state.username),
         state = state,
         onIntent = viewModel::handleIntent,
         onNavigateToLogin = onNavigateToLogin
     )
 }
+
+@Composable private fun UserSettings(theme: ThemeManager, modifier: Modifier = Modifier)
+{
+    Column(
+        modifier = modifier,
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    )
+    {
+        Text(
+            text="Ustawienia",
+            style = theme.getTitleFont(),
+            fontSize=40.sp
+        )
+    }
+}
+
+@Composable private fun ViewSettings(theme: ThemeManager, modifier: Modifier = Modifier)
+{
+    Column(
+        modifier = modifier,
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    )
+    {
+        Text(
+            text="Wygląd",
+            style = theme.getTitleFont(),
+            fontSize=40.sp,
+        )
+    }
+}
+
+@Composable private fun CreatureSettings(theme: ThemeManager, modifier: Modifier = Modifier)
+{
+    Column(
+        modifier = modifier,
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+
+    )
+    {
+        Text(
+            text="Edytor postaci",
+            style = theme.getTitleFont(),
+            fontSize=40.sp,
+        )
+    }
+}
+
+@Composable private fun AccesibilitySettings(theme: ThemeManager, modifier: Modifier = Modifier)
+{
+    Column(
+        modifier = modifier,
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+
+        )
+    {
+        Text(
+            text="Dostępność",
+            style = theme.getTitleFont(),
+            fontSize=40.sp,
+        )
+    }
+}
+
+@Composable private fun Profile(theme: ThemeManager, modifier: Modifier = Modifier)
+{
+    Column(
+        modifier = modifier,
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+
+        )
+    {
+        Text(
+            text="Profil",
+            style = theme.getTitleFont(),
+            fontSize=40.sp,
+        )
+    }
+}
+
+
+
 
 
 @Composable fun ProfileScreen(
@@ -100,7 +183,7 @@ import amu.wmi.eyelearner.app.theme.MenuCreature
                     openedMenuColor = theme.appTheme.text_color,
                     otherMenuColor = theme.appTheme.tertiaryText_color,
                 )
-
+                val displayedUsername =state.username
                 Box(
                     modifier = Modifier
                         .weight(1f)          // <- takes all space below navbar
@@ -108,60 +191,141 @@ import amu.wmi.eyelearner.app.theme.MenuCreature
                         .padding(16.dp),
                     contentAlignment = Alignment.Center
                 ) {
-                    Card(
+                    Row(
                         modifier = Modifier
                             .widthIn(min = 800.dp, max = 1400.dp)
                             .fillMaxWidth()
-                            // remove the fixed height so it can shrink:
-                            .heightIn(min = 600.dp, max = 800.dp),
-                        colors = CardDefaults.cardColors(
-                            containerColor = theme.appTheme.mainPanel_color
-                        ),
-                        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
+                            .heightIn(max = 400.dp),
+                        // remove the fixed height so it can shrink:
+                        //.heightIn(min = 600.dp, max = 800.dp),
+                        horizontalArrangement = Arrangement.spacedBy(16.dp)
                     ) {
-                        Column(
+                        Card(
                             modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(32.dp),
-                            horizontalAlignment = Alignment.Start,
-                            verticalArrangement = Arrangement.Center
-                        ) {
-                            UserIconAndUserName(
-                                theme = theme,
-                                userName = "User",
-                                fontSize = 70.sp,
-                                circleSize = 140.dp,
-                                modifier = Modifier.offset(x = 30.dp, y = 10.dp)
-                            )
-
-                            Spacer(modifier = Modifier.height(30.dp))
-
-                            LabeledInputField(
-                                theme = theme,
-                                label = "Username",
-                                value = "User",
-                                onValueChange = { },
-                                fontSize = 40.sp,
+                                .weight(0.3f)
+                                .aspectRatio(0.6f),
+                            colors = CardDefaults.cardColors(
+                                containerColor = theme.appTheme.mainPanel_color
+                            ),
+                            elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
+                        )
+                        {
+                            Column(
                                 modifier = Modifier
-                                    .offset(x = 30.dp)
                                     .width(400.dp)
-                            )
+                                    .padding(32.dp),
+                                horizontalAlignment = Alignment.Start,
+                                verticalArrangement = Arrangement.Center
+                            ) {
+                                UserIconAndUserName(
+                                    theme = theme,
+                                    userName = displayedUsername,
+                                    fontSize = 40.sp,
+                                    circleSize = 100.dp,
 
-                            // if(false){ ... } — keep or remove as you like
+                                    modifier = Modifier.offset(x = 30.dp, y = 10.dp)
+
+                                )
+                                Profile(
+                                    theme=theme,
+                                    modifier = Modifier.offset(x=30.dp,y=40.dp)
+                                )
+                                UserSettings(
+                                    theme = theme,
+                                    modifier = Modifier.offset(x=30.dp,y=40.dp)
+
+                                )
+                                ViewSettings(
+                                    theme=theme,
+                                    modifier = Modifier.offset(x=30.dp,y=40.dp)
+
+                                )
+                                CreatureSettings(
+                                    theme=theme,
+                                    modifier=Modifier.offset(x=30.dp,y=40.dp)
+                                )
+                                AccesibilitySettings(
+                                    theme=theme,
+                                    modifier = Modifier.offset(x=30.dp,y=40.dp)
+                                )
+
+
+                            }
+                        }
+                            Card(
+                                modifier = Modifier
+                                    .weight(0.7f)
+                                    .aspectRatio(1.5f),
+                                colors = CardDefaults.cardColors(
+                                    containerColor = theme.appTheme.mainPanel_color
+                                ),
+                                elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
+                            ) {
+                                Column(
+                                    modifier = Modifier
+                                        .width(800.dp)
+                                        .padding(32.dp),
+                                    horizontalAlignment = Alignment.Start,
+                                    verticalArrangement = Arrangement.Center
+                                ) {
+                                    UserIconAndUserName(
+                                        theme = theme,
+                                        userName = displayedUsername,
+                                        fontSize = 70.sp,
+                                        circleSize = 250.dp,
+
+                                    )
+
+                                    Spacer(modifier = Modifier.height(30.dp))
+
+                                    LabeledInputField(
+                                        theme = theme,
+                                        label = "Nazwa Użytkownika",
+                                        value = state.editedUsername,
+                                        onValueChange = { onIntent(ProfileIntent.UpdateUsername(it))},
+                                        enabled= state.isEditing,
+                                        fontSize = 40.sp,
+                                        modifier = Modifier
+                                            .offset(x = 30.dp)
+                                            .width(400.dp)
+                                    )
+                                    Button(onClick = { onIntent(ProfileIntent.StartEditing) }) {
+                                        Text("Edytuj")
+                                    }
+
+                                    Button(
+                                        colors = ButtonDefaults.buttonColors(containerColor = theme.creatureTheme.backgroundBody_color,
+                                            contentColor = theme.appTheme.text_color,
+                                            disabledContainerColor = theme.appTheme.mainPanel_color,
+                                            disabledContentColor = theme.appTheme.tertiaryText_color),
+                                        onClick = { onIntent(ProfileIntent.SaveProfile) },
+                                        enabled = state.isEditing && !state.isSaving
+                                    ) {
+                                        Text(if (state.isSaving) "Zapisywanie…" else "Zapisz")
+                                    }
+
+
+                                }
+
+                            }
                         }
                     }
                 }
             }
+
+            MenuCreature(
+                theme = theme,
+                heightMin = 0.290f, heightMax = 0.3f,
+                modifier = Modifier.align(
+                    BiasAlignment(
+                        horizontalBias = 4f / 6f, verticalBias = 1f
+                    )
+                )
+            )
         }
 
-        MenuCreature(
-            theme = theme,
-            heightMin = 0.290f, heightMax = 0.3f,
-            modifier = Modifier.align(BiasAlignment(
-                    horizontalBias = 4f / 6f, verticalBias = 1f)))
     }
 
-}
 
 
 
