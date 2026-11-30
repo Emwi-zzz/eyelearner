@@ -9,7 +9,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import amu.wmi.eyelearner.app.navigation.NavigationData
-import amu.wmi.eyelearner.app.auth.presentation.profile.HomeRoute
+import amu.wmi.eyelearner.app.home.HomeRoute
 import amu.wmi.eyelearner.app.auth.presentation.profile.ProfileIntent
 
 @Composable
@@ -18,11 +18,8 @@ fun AppNavHost(
     navController: NavHostController = rememberNavController(),
     startDestination: Route = Route.Login,
 ) {
-    NavHost(
-        modifier = modifier,
-        navController = navController,
-        startDestination = startDestination
-    ) {
+    NavHost(modifier = modifier, navController = navController, startDestination = startDestination) {
+
 
         val navData: NavigationData = NavigationData(
             onHome = { navController.navigate(Route.Home) },
