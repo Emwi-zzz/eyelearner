@@ -64,7 +64,10 @@ fun HomeRoute(
     }
 
     HomeScreen(
-        navData = navData,
+        navData = navData.copy(
+            profileName = state.username,
+            profileAvatarUrl = state.avatarUrl
+        ),
         state = state,
         onIntent = viewModel::handleIntent,
         onNavigateToLogin = onNavigateToLogin
@@ -185,16 +188,12 @@ fun HomeScreen(
                         }
                     }
                     else {
-    //                    Signed out
-
-    //                    State is loading
                         if (state.isLoading) {
                             CircularProgressIndicator(
                                 modifier = Modifier.size(48.dp),
                                 color = MaterialTheme.colorScheme.primary
                             )
                         }
-    //                    State log in
                         else onNavigateToLogin()
                     }
                 }
@@ -217,8 +216,8 @@ fun HomeScreen(
 
             modifier = Modifier.align(
                 BiasAlignment(
-                    horizontalBias = 4f / 6f,   // approximately 0.6667, corresponding to 5/6 position
-                    verticalBias   = 1f         // 1f represents bottom
+                    horizontalBias = 4f / 6f,
+                    verticalBias   = 1f
                 )
             )
         ){
@@ -243,6 +242,3 @@ fun HomeScreen(
 
     }
 }
-
-
-

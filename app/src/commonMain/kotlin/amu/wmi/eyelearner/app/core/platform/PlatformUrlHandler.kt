@@ -8,3 +8,7 @@ expect fun clearAuthCallbackParams()
 expect fun loadProfileUsername(): String?
 
 expect fun saveProfileUsername(username: String)
+
+expect fun loadProfileAvatarUrl(): String?
+
+expect fun saveProfileAvatarUrl(url: String)

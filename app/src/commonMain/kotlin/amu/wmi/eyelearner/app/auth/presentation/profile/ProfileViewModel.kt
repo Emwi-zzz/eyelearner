@@ -6,6 +6,8 @@ import amu.wmi.eyelearner.app.auth.domain.usecase.ObserveSessionUseCase
 import amu.wmi.eyelearner.app.auth.domain.repository.SessionRepository
 import amu.wmi.eyelearner.app.core.platform.loadProfileUsername
 import amu.wmi.eyelearner.app.core.platform.saveProfileUsername
+import amu.wmi.eyelearner.app.core.platform.loadProfileAvatarUrl
+import amu.wmi.eyelearner.app.core.platform.saveProfileAvatarUrl
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -29,6 +31,8 @@ data class ProfileScreenState(
     val isSaving: Boolean = false,
     val username: String = "Użytkownik",
     val saveError: String? = null,
+
+    val avatarUrl: String? = null,
 )
 
 
@@ -59,6 +63,7 @@ class ProfileViewModel(
             observeSessionUseCase().collect { session -> val username = storedUsername ?: session?.username?.takeIf { it.isNotBlank() } ?: "Użytkownik"
                 _state.update {  currentState ->currentState.copy(
                     session=session,
+                    isLoggedOut = if (session != null) false else currentState.isLoggedOut,
                     username=username,
                     editedUsername = if (currentState.isEditing) {
                         currentState.editedUsername
@@ -67,6 +72,13 @@ class ProfileViewModel(
                     })
             }
         }
+        }
+        val storedAvatarUrl = loadProfileAvatarUrl()?.takeIf { it.isNotBlank() }
+        _state.update {
+            it.copy(
+                avatarUrl = storedAvatarUrl,
+                editedAvatarUri = storedAvatarUrl
+            )
         }
     }
     fun handleIntent(intent: ProfileIntent) {
@@ -90,11 +102,24 @@ class ProfileViewModel(
                         val username = current.editedUsername.trim()
                         if (username.isBlank()) {
                             _state.update {
-                                it.copy(isSaving = false, saveError = "Nazwa nie moe być pusta")
+                                it.copy(isSaving = false, saveError = "Nazwa nie może być pusta")
                             }
                             return@launch
                         }
+                        val avatarUrl = current.editedAvatarUri?.trim().orEmpty()
+
+                        if (avatarUrl.isNotEmpty() &&
+                            !avatarUrl.startsWith("https://", ignoreCase = true) &&
+                            !avatarUrl.startsWith("http://", ignoreCase = true)
+                        ) {
+                            _state.update {
+                                it.copy(isSaving = false, saveError = "Link musi zaczynać się od http:// lub https://")
+                            }
+                            return@launch
+                        }
+
                         saveProfileUsername(username)
+                        saveProfileAvatarUrl(avatarUrl)
                         val updatedSession = current.session?.copy(username = username)
 
                         if (updatedSession != null) {
@@ -110,24 +135,36 @@ class ProfileViewModel(
                                 editedUsername = username,
                                 isSaving = false,
                                 isEditing = false,
-                                saveError = null
+                                saveError = null,
+                                avatarUrl = avatarUrl.ifBlank { null },
+                                editedAvatarUri = avatarUrl.ifBlank { null },
                             )
                         }
                     } catch (e: Exception) {
-                        _state.update { it.copy(isSaving = false) }
+                        _state.update {
+                            it.copy(
+                                isSaving = false,
+                                saveError = e.message ?: "Nie udało się zapisać profilu"
+                            )
+                        }
                     }
                 }
             }
 
             is ProfileIntent.StartEditing -> {
-                _state.update { it.copy(isEditing = true) }
+                _state.update { it.copy(
+                    isEditing = true,
+                    editedAvatarUri = it.avatarUrl)
+
+                }
+
             }
             is ProfileIntent.CancelEditing -> {
                 _state.update {
                     it.copy(
                         isEditing = false,
-                        editedUsername = it.session?.username ?: "User",
-                        editedAvatarUri = null
+                        editedUsername = it.username,
+                        editedAvatarUri = it.avatarUrl
                     )
                 }
             }

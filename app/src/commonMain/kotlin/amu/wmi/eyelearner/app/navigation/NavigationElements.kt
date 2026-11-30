@@ -37,7 +37,8 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupProperties
 import androidx.compose.foundation.layout.height
-
+import androidx.compose.ui.layout.ContentScale
+import coil3.compose.AsyncImage
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.text.font.FontWeight
@@ -66,8 +67,8 @@ data class NavigationData(
     val searchStoriesText: String = "Znajdź fabuły",
     val myStoriesText: String = "Moje fabuły",
     val calendarText: String = "Kalendarz",
-    val profileName: String = "Użytkownik", // placeholder
-
+    val profileName: String = "Użytkownik",
+    val profileAvatarUrl: String? = null,
 //  Menu po rozszerzeniu paska nawigacji
     val onSettings: () -> Unit,
     val onProfile: () -> Unit,
@@ -171,9 +172,20 @@ fun NavBar(
                         .clip(CircleShape)
                         .background(
                             if (profileHovered || profileMenuExpanded) openedMenuColor
-                            else otherMenuColor
-                        )
-                )
+                            else otherMenuColor)
+                        ){
+                            navData.profileAvatarUrl?.takeIf { it.isNotBlank() }?.let { url ->
+                                AsyncImage(
+                                    model = url,
+                                    contentDescription = "Zdjęcie profilowe",
+                                    contentScale = ContentScale.Crop,
+                                    modifier = Modifier
+                                        .size(32.dp)
+                                        .clip(CircleShape)
+                                )
+                            }
+                        }
+
 
                 Text(
                     text = navData.profileName,
@@ -339,9 +351,9 @@ fun NavBar(
         Box(
             modifier = Modifier
                 .weight(1f)
-                .height(fieldHeight)                    // ← height zamiast size()
+                .height(fieldHeight)
                 .clip(RoundedCornerShape(cornerRadius))
-                .background(theme.appTheme.secondaryPanel_color)  // ← tło, opcjonalne
+                .background(theme.appTheme.secondaryPanel_color)
                 .padding(horizontal = 12.dp),
             contentAlignment = Alignment.CenterStart
         ) {
@@ -384,7 +396,7 @@ fun NavBar(
 
     circleSize: Dp = 40.dp,
     fontSize: TextUnit = 40.sp,
-
+    imageUrl: String? = null,
     spacing: Dp = 60.dp,
 
 ) {
@@ -399,7 +411,18 @@ fun NavBar(
                 .clip(CircleShape)
                 .background(theme.appTheme.text_color),
             contentAlignment = Alignment.Center
-        ) {}
+        ) {
+            imageUrl?.takeIf { it.isNotBlank() }?.let { url ->
+                AsyncImage(
+                    model = url,
+                    contentDescription = "Zdjęcie profilowe",
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier
+                        .size(circleSize)
+                        .clip(CircleShape)
+                )
+            }
+        }
 
         Text(
             text = userName,
@@ -412,6 +435,6 @@ fun NavBar(
         )
     }
 }
-//endregion
 
+//endregion
 

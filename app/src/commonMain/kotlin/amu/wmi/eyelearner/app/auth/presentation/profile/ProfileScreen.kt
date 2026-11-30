@@ -67,7 +67,7 @@ import amu.wmi.eyelearner.app.theme.MenuCreature
     }
 
     ProfileScreen(
-        navData = navData.copy(profileName=state.username),
+        navData = navData.copy(profileName=state.username, profileAvatarUrl=state.avatarUrl),
         state = state,
         onIntent = viewModel::handleIntent,
         onNavigateToLogin = onNavigateToLogin
@@ -84,6 +84,7 @@ import amu.wmi.eyelearner.app.theme.MenuCreature
         Text(
             text="Ustawienia",
             style = theme.getTitleFont(),
+            color = LocalThemeManager.current.appTheme.tertiaryText_color,
             fontSize=40.sp
         )
     }
@@ -99,6 +100,7 @@ import amu.wmi.eyelearner.app.theme.MenuCreature
         Text(
             text="Wygląd",
             style = theme.getTitleFont(),
+            color = LocalThemeManager.current.appTheme.tertiaryText_color,
             fontSize=40.sp,
         )
     }
@@ -115,6 +117,7 @@ import amu.wmi.eyelearner.app.theme.MenuCreature
         Text(
             text="Edytor postaci",
             style = theme.getTitleFont(),
+            color = LocalThemeManager.current.appTheme.tertiaryText_color,
             fontSize=40.sp,
         )
     }
@@ -131,6 +134,7 @@ import amu.wmi.eyelearner.app.theme.MenuCreature
         Text(
             text="Dostępność",
             style = theme.getTitleFont(),
+            color = LocalThemeManager.current.appTheme.tertiaryText_color,
             fontSize=40.sp,
         )
     }
@@ -147,6 +151,7 @@ import amu.wmi.eyelearner.app.theme.MenuCreature
         Text(
             text="Profil",
             style = theme.getTitleFont(),
+            color = LocalThemeManager.current.appTheme.text_color,
             fontSize=40.sp,
         )
     }
@@ -213,17 +218,18 @@ import amu.wmi.eyelearner.app.theme.MenuCreature
                             Column(
                                 modifier = Modifier
                                     .width(400.dp)
-                                    .padding(32.dp),
+                                    .padding(8.dp),
                                 horizontalAlignment = Alignment.Start,
                                 verticalArrangement = Arrangement.Center
                             ) {
                                 UserIconAndUserName(
                                     theme = theme,
                                     userName = displayedUsername,
-                                    fontSize = 40.sp,
+                                    fontSize = 50.sp,
                                     circleSize = 100.dp,
-
-                                    modifier = Modifier.offset(x = 30.dp, y = 10.dp)
+                                    spacing = 16.dp,
+                                    imageUrl = if (state.isEditing) state.editedAvatarUri else state.avatarUrl,
+                                    modifier = Modifier.offset(x = 10.dp, y = 10.dp)
 
                                 )
                                 Profile(
@@ -263,16 +269,19 @@ import amu.wmi.eyelearner.app.theme.MenuCreature
                             ) {
                                 Column(
                                     modifier = Modifier
-                                        .width(800.dp)
+                                        //.width(1100.dp)
+                                        .fillMaxSize()
                                         .padding(32.dp),
                                     horizontalAlignment = Alignment.Start,
-                                    verticalArrangement = Arrangement.Center
+                                    //verticalArrangement = Arrangement.Center
                                 ) {
                                     UserIconAndUserName(
                                         theme = theme,
                                         userName = displayedUsername,
                                         fontSize = 70.sp,
-                                        circleSize = 250.dp,
+                                        spacing = 30.dp,
+                                        circleSize = 200.dp,
+                                        imageUrl = if (state.isEditing) state.editedAvatarUri else state.avatarUrl,
 
                                     )
 
@@ -281,29 +290,83 @@ import amu.wmi.eyelearner.app.theme.MenuCreature
                                     LabeledInputField(
                                         theme = theme,
                                         label = "Nazwa Użytkownika",
+                                        labelWidth = 260.dp,
+                                        fieldHeight = 52.dp,
                                         value = state.editedUsername,
                                         onValueChange = { onIntent(ProfileIntent.UpdateUsername(it))},
                                         enabled= state.isEditing,
                                         fontSize = 40.sp,
                                         modifier = Modifier
                                             .offset(x = 30.dp)
-                                            .width(400.dp)
+                                            //.fillMaxWidth()
+                                            .width(600.dp)
                                     )
-                                    Button(onClick = { onIntent(ProfileIntent.StartEditing) }) {
-                                        Text("Edytuj")
-                                    }
+                                    Spacer(modifier = Modifier.height(24.dp))
+                                    LabeledInputField(
+                                        theme = theme,
+                                        label = "Link do zdjęcia",
+                                        labelWidth = 260.dp,
+                                        value = state.editedAvatarUri.orEmpty(),
+                                        onValueChange = { onIntent(ProfileIntent.UpdateAvatar(it)) },
+                                        enabled = state.isEditing,
+                                        placeholder = "https://...",
+                                        fontSize = 40.sp,
+                                        modifier = Modifier
+                                            .offset(x = 30.dp)
+                                            .width(600.dp)
 
-                                    Button(
-                                        colors = ButtonDefaults.buttonColors(containerColor = theme.creatureTheme.backgroundBody_color,
-                                            contentColor = theme.appTheme.text_color,
-                                            disabledContainerColor = theme.appTheme.mainPanel_color,
-                                            disabledContentColor = theme.appTheme.tertiaryText_color),
-                                        onClick = { onIntent(ProfileIntent.SaveProfile) },
-                                        enabled = state.isEditing && !state.isSaving
-                                    ) {
-                                        Text(if (state.isSaving) "Zapisywanie…" else "Zapisz")
-                                    }
+                                    )
+                                    Spacer(modifier = Modifier.weight(1f))
 
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(1f),horizontalArrangement = Arrangement.spacedBy(16.dp)
+                                    )
+                                    {
+
+                                        Button(
+                                            modifier = Modifier
+                                                .height(82.dp)
+                                                .widthIn(min = 200.dp),
+                                            colors = ButtonDefaults.buttonColors(
+                                                containerColor = theme.creatureTheme.backgroundBody_color,
+                                                contentColor = theme.appTheme.text_color,
+                                                disabledContainerColor = theme.appTheme.mainPanel_color,
+                                                disabledContentColor = theme.appTheme.tertiaryText_color
+                                            ),
+
+                                            elevation = ButtonDefaults.buttonElevation(
+                                                defaultElevation = 0.dp,
+                                                pressedElevation = 0.dp,
+                                                hoveredElevation = 0.dp
+                                            ),
+
+                                            onClick = { onIntent(ProfileIntent.StartEditing) }) {
+                                            Text("Edytuj",
+                                                style = theme.getTitleFont(fontSize = 22.sp))
+                                        }
+
+                                        Button(
+                                            modifier = Modifier
+                                                .height(82.dp)
+                                                .widthIn(min = 200.dp),
+                                            colors = ButtonDefaults.buttonColors(
+                                                containerColor = theme.creatureTheme.backgroundBody_color,
+                                                contentColor = theme.appTheme.text_color,
+                                                disabledContainerColor = theme.appTheme.mainPanel_color,
+                                                disabledContentColor = theme.appTheme.tertiaryText_color
+                                            ),
+
+                                            elevation = ButtonDefaults.buttonElevation(
+                                                defaultElevation = 0.dp,
+                                                pressedElevation = 0.dp,
+                                                hoveredElevation = 0.dp
+                                            ),
+                                            onClick = { onIntent(ProfileIntent.SaveProfile) },
+                                            enabled = state.isEditing && !state.isSaving
+                                        ) {
+                                            Text(if (state.isSaving) "Zapisywanie…" else "Zapisz", style = theme.getTitleFont(fontSize = 22.sp))
+                                        }
+                                    }
 
                                 }
 
@@ -316,12 +379,14 @@ import amu.wmi.eyelearner.app.theme.MenuCreature
             MenuCreature(
                 theme = theme,
                 heightMin = 0.290f, heightMax = 0.3f,
-                modifier = Modifier.align(
-                    BiasAlignment(
-                        horizontalBias = 4f / 6f, verticalBias = 1f
+                //modifier = Modifier.align(
+                modifier = Modifier
+                   // BiasAlignment(
+                        //horizontalBias = 0.85f, verticalBias = 0.7f
+                        .align(Alignment.BottomEnd)
                     )
-                )
-            )
+
+
         }
 
     }
@@ -329,10 +394,9 @@ import amu.wmi.eyelearner.app.theme.MenuCreature
 
 
 
-// In ProfileScreen composable
+//In ProfileScreen composable
 //val imagePicker = rememberLauncherForActivityResult(
-//    contract = ActivityResultContracts.GetContent()
+  //  contract = ActivityResultContracts.GetContent()
 //) { uri: Uri? ->
-//    uri?.let { onIntent(ProfileIntent.UpdateAvatar(it)) }
+   // uri?.let { onIntent(ProfileIntent.UpdateAvatar(it)) }
 //}
-
