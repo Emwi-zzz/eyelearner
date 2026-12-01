@@ -41,7 +41,8 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupProperties
 import androidx.compose.foundation.layout.height
-
+import androidx.compose.ui.layout.ContentScale
+import coil3.compose.AsyncImage
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.text.font.FontWeight
@@ -66,6 +67,7 @@ import androidx.compose.ui.unit.TextUnit
 //region Generic menu
 @Composable fun GenericMenu(
     navData: NavigationData,
+    userName: String,
     openedMenu: MenuType,
 
     creature: @Composable () -> Unit = {},
@@ -83,6 +85,7 @@ import androidx.compose.ui.unit.TextUnit
 
                 NavBar(
                     navData = navData,
+                    userName = userName,
                     openedMenu = openedMenu,
                     openedMenuColor = LocalThemeManager.current.appTheme.text_color,
                     otherMenuColor = LocalThemeManager.current.appTheme.tertiaryText_color,
@@ -112,19 +115,11 @@ data class NavigationData(
     val onSettings: () -> Unit,
     val onProfile: () -> Unit,
     val onLoggedOut: () -> Unit,
+
+    val profileName: String = "Użytkownik",
+    val profileAvatarUrl: String = ""
 )
 
-//data class NavigationLocalization{
-//    val profileText: String = "Profil",
-//    val settingsText: String = "Ustawienia",
-//    val logoutText: String = "Wyloguj",
-//
-//    val homeText: String = "Dom",
-//    val searchStoriesText: String = "Znajdź fabuły",
-//    val myStoriesText: String = "Moje fabuły",
-//    val calendarText: String = "Kalendarz",
-//    val profileName: String = "Użytkownik"
-//}
 
 enum class MenuType {
     home,
@@ -140,6 +135,7 @@ enum class MenuType {
 @Composable
 fun NavBar(
     navData: NavigationData,
+    userName: String,
     openedMenu: MenuType,
 
     openedMenuColor: Color,
@@ -212,12 +208,23 @@ fun NavBar(
                         .clip(CircleShape)
                         .background(
                             if (profileHovered || profileMenuExpanded) openedMenuColor
-                            else otherMenuColor
-                        )
-                )
+                            else otherMenuColor)
+                        ){
+                            navData.profileAvatarUrl.takeIf { it.isNotBlank() }?.let { url ->
+                                AsyncImage(
+                                    model = url,
+                                    contentDescription = "Zdjęcie profilowe",
+                                    contentScale = ContentScale.Crop,
+                                    modifier = Modifier
+                                        .size(32.dp)
+                                        .clip(CircleShape)
+                                )
+                            }
+                        }
+
 
                 Text(
-                    text = "Uzytkownik",
+                    text = userName,
                     color = if (profileHovered || profileMenuExpanded) openedMenuColor
                     else otherMenuColor,
                     style = LocalThemeManager.current.getTitleFont(fontSize = 20.sp),
@@ -412,7 +419,7 @@ fun NavBar(
 
     circleSize: Dp = 40.dp,
     fontSize: TextUnit = 40.sp,
-
+    imageUrl: String? = null,
     spacing: Dp = 60.dp,
 
 ) {
@@ -427,7 +434,18 @@ fun NavBar(
                 .clip(CircleShape)
                 .background(LocalThemeManager.current.appTheme.text_color),
             contentAlignment = Alignment.Center
-        ) {}
+        ) {
+            imageUrl?.takeIf { it.isNotBlank() }?.let { url ->
+                AsyncImage(
+                    model = url,
+                    contentDescription = "Zdjęcie profilowe",
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier
+                        .size(circleSize)
+                        .clip(CircleShape)
+                )
+            }
+        }
 
         Text(
             text = userName,
@@ -440,6 +458,7 @@ fun NavBar(
         )
     }
 }
+
 //endregion
 
 

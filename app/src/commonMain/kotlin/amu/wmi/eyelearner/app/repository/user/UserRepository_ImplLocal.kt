@@ -2,13 +2,16 @@ package amu.wmi.eyelearner.app.repository.user
 
 
 class UserRepository_ImplLocal(
-    private val sessionLocalDataSource: UserLocalDataSource
+    private val localDataSource: UserLocalDataSource
 ) : UserRepository {
 
     override suspend fun getUser(userID : String): User? =
-        sessionLocalDataSource.getUser(userID)
+        localDataSource.getUser(userID)
+
+    override suspend fun updateUser(user : User) =
+        localDataSource.updateUser(user)
 
     override suspend fun addUser(user: User) =
-        sessionLocalDataSource.addUser(user)
+        localDataSource.addUser(user)
 
 }

@@ -7,6 +7,14 @@ import amu.wmi.eyelearner.app.auth.data.remote.AuthRemoteDataSourceImpl
 import amu.wmi.eyelearner.app.auth.data.repository.SessionRepositoryImpl
 import amu.wmi.eyelearner.app.auth.domain.repository.SessionRepository
 import amu.wmi.eyelearner.app.core.network.HttpClientFactory
+import amu.wmi.eyelearner.app.repository.story.StoryLocalDataSource
+import amu.wmi.eyelearner.app.repository.story.StoryLocalDataSourceImpl
+import amu.wmi.eyelearner.app.repository.story.StoryRepository
+import amu.wmi.eyelearner.app.repository.user.UserRepository
+import amu.wmi.eyelearner.app.repository.user.UserRepository_ImplLocal
+import amu.wmi.eyelearner.app.repository.story.StoryRepository_ImplLocal
+import amu.wmi.eyelearner.app.repository.user.UserLocalDataSource
+import amu.wmi.eyelearner.app.repository.user.UserLocalDataSourceImpl
 import io.ktor.client.HttpClient
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
@@ -14,29 +22,21 @@ import org.koin.dsl.module
 val homeModule = module {
     single<HttpClient> { HttpClientFactory.create() }
     single<AuthRemoteDataSource> { AuthRemoteDataSourceImpl(get()) }
+
     single<SessionLocalDataSource> { SessionLocalDataSourceImpl() }
     single<SessionRepository> { SessionRepositoryImpl(get(), get()) }
 
-//    factory<InitLoginUseCase> { InitLoginUseCase(get()) }
-//    factory<FinalizeLoginUseCase> { FinalizeLoginUseCase(get()) }
-//    factory<GetSessionUseCase> { GetSessionUseCase(get()) }
-//    factory<ObserveSessionUseCase> { ObserveSessionUseCase(get()) }
-//    factory<LogoutUseCase> { LogoutUseCase(get()) }
-//    factory<RefreshSessionUseCase> { RefreshSessionUseCase(get()) }
+    single<UserLocalDataSource> { UserLocalDataSourceImpl() }
+    single<UserRepository> { UserRepository_ImplLocal(get()) }
 
-//    viewModel<LoginViewModel> {
-//        LoginViewModel(
-//            initLoginUseCase = get(),
-//            finalizeLoginUseCase = get(),
-//            observeSessionUseCase = get(),
-//            onOpenUrl = { url -> openUrl(url) }
-//        )
-//    }
+
 
     viewModel<HomeViewModel> {
         HomeViewModel(
             observeSessionUseCase = get(),
-            logoutUseCase = get()
+            logoutUseCase = get(),
+            userRepository = get()
         )
     }
+
 }

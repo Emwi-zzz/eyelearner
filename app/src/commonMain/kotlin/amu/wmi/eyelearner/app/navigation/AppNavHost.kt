@@ -2,6 +2,7 @@ package amu.wmi.eyelearner.app.navigation
 
 import amu.wmi.eyelearner.app.auth.presentation.login.LoginRoute
 import amu.wmi.eyelearner.app.auth.presentation.profile.ProfileRoute
+import amu.wmi.eyelearner.app.auth.presentation.profile.ProfileViewModel
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController

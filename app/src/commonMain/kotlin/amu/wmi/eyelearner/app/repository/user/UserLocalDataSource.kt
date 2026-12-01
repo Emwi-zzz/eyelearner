@@ -8,6 +8,7 @@ interface UserLocalDataSource {
     val usersFlow : Flow<MutableList<User>>
     suspend fun getUser(userID : String): User?
     suspend fun addUser(user: User)
+    suspend fun updateUser(user: User)
     suspend fun clearUsers()
 }
 
@@ -25,6 +26,13 @@ class UserLocalDataSourceImpl : UserLocalDataSource {
 
     override suspend fun addUser(user: User) {
         _users.value.add(user)
+    }
+
+    override suspend fun updateUser(user: User){
+        for(i in _users.value.indices)
+            if(_users.value[i].id == user.id)
+                _users.value[i] = user
+
     }
 
     override suspend fun clearUsers() {

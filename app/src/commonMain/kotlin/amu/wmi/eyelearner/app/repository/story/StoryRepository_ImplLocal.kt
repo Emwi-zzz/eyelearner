@@ -1,17 +1,17 @@
 package amu.wmi.eyelearner.app.repository.story
 
 
-class UserRepository_ImplLocal(
-    private val sessionLocalDataSource: StoryLocalDataSource
+class StoryRepository_ImplLocal(
+    private val localDataSource: StoryLocalDataSource
 ) : StoryRepository {
 
     override suspend fun getStory(storyID : String): Story? =
-        sessionLocalDataSource.getStory(storyID)
+        localDataSource.getStory(storyID)
 
     override suspend fun getStories(): MutableList<Story> =
-        sessionLocalDataSource.getStories()
+        localDataSource.getStories()
 
     override suspend fun addStory(story: Story) =
-        sessionLocalDataSource.addStory(story)
+        localDataSource.addStory(story)
 
 }
