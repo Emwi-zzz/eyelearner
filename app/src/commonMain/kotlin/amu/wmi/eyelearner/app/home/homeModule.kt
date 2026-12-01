@@ -22,7 +22,6 @@ import org.koin.dsl.module
 val homeModule = module {
     single<HttpClient> { HttpClientFactory.create() }
     single<AuthRemoteDataSource> { AuthRemoteDataSourceImpl(get()) }
-
     single<SessionLocalDataSource> { SessionLocalDataSourceImpl() }
     single<SessionRepository> { SessionRepositoryImpl(get(), get()) }
 

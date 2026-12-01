@@ -58,7 +58,6 @@ import amu.wmi.eyelearner.app.home.HomeViewModel
 
 
 
-
 @Composable
 fun HomeRoute(
     navData: NavigationData,
@@ -104,22 +103,19 @@ fun HomeScreen(
 
     Box(modifier = Modifier.fillMaxSize()) {
 
-        val creature = @Composable {
-            MenuCreature(
-                heightMin = 0.290f,
-                heightMax = 0.3f,
-                modifier = Modifier.align(
-                    BiasAlignment(horizontalBias = 4f / 6f, verticalBias = 1f)
-                )
-            )
-        }
-
-
         GenericMenu(
             navData = navData,
             openedMenu = MenuType.home,
-            userName = state.user.userName,
-            creature = creature
+
+            creature = {
+                MenuCreature(
+                    heightMin = 0.290f,
+                    heightMax = 0.3f,
+                    modifier = Modifier.align(
+                        BiasAlignment(horizontalBias = 4f / 6f, verticalBias = 1f)
+                    )
+                )
+            }
         ){}
     }
 }

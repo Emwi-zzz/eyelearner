@@ -120,7 +120,6 @@ data class NavigationData(
     val profileAvatarUrl: String = ""
 )
 
-
 enum class MenuType {
     home,
     searchStory,
