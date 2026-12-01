@@ -10,8 +10,10 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import amu.wmi.eyelearner.app.navigation.NavigationData
-import amu.wmi.eyelearner.app.auth.presentation.profile.HomeRoute
 import amu.wmi.eyelearner.app.auth.presentation.profile.ProfileIntent
+import amu.wmi.eyelearner.app.home.HomeRoute
+import amu.wmi.eyelearner.app.stories.MyStoriesScreen
+import amu.wmi.eyelearner.app.stories.SearchStoriesScreen
 
 @Composable
 fun AppNavHost(

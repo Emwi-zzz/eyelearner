@@ -78,52 +78,70 @@ fun SearchStoriesScreen(navData: NavigationData) {
             (selectedFilter == "Wszystkie" || it.category == selectedFilter)
     }
 
-    GenericMenu(
-        navData = navData,
-        openedMenu = MenuType.searchStory,
-        creature = {
-            MenuCreature(
-                heightMin = 0.29f,
-                heightMax = 0.30f,
-                modifier = Modifier.align(Alignment.BottomEnd)
-            )
-        }
-    ) {
-        Box(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 18.dp)) {
-            Column(
-                modifier = Modifier.align(Alignment.TopCenter).widthIn(max = 920.dp).fillMaxWidth()
-                    .clip(RoundedCornerShape(18.dp)).background(theme.secondaryPanel_color).padding(18.dp),
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-                Text("Wyszukiwarka fabuł/kursów", style = LocalThemeManager.current.getTitleFont(fontSize = 28.sp, fontWeight = FontWeight.Bold))
-                Spacer(Modifier.height(12.dp))
-                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    SearchInput(query, { query = it }, Modifier.weight(1f), "Wyszukaj fabułę lub kurs...")
-                    Box {
-                        Button(onClick = { filterExpanded = true }, colors = ButtonDefaults.buttonColors(containerColor = theme.interactiblePanel_color), contentPadding = PaddingValues(horizontal = 22.dp, vertical = 8.dp)) {
-                            Text("Filtruj", color = theme.text_color)
-                        }
-                        DropdownMenu(expanded = filterExpanded, onDismissRequest = { filterExpanded = false }) {
-                            listOf("Wszystkie", "Kurs", "Fabuła").forEach { option ->
-                                DropdownMenuItem(text = { Text(option) }, onClick = { selectedFilter = option; filterExpanded = false })
+    Box(modifier = Modifier.fillMaxSize()) {
+
+        GenericMenu(
+            navData = navData,
+            userName = "",
+            openedMenu = MenuType.searchStory,
+            creature = {
+                MenuCreature(
+                    heightMin = 0.29f,
+                    heightMax = 0.30f,
+                    modifier = Modifier.align(Alignment.BottomEnd)
+                )
+            }
+        ) {
+
+            val creature = @Composable {
+                MenuCreature(
+                    heightMin = 0.290f, heightMax = 0.3f,
+                    //modifier = Modifier.align(
+                    modifier = Modifier
+                        // BiasAlignment(
+                        //horizontalBias = 0.85f, verticalBias = 0.7f
+                        .align(Alignment.BottomEnd)
+                )
+            }
+
+            Box(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 18.dp)) {
+                Column(
+                    modifier = Modifier.align(Alignment.TopCenter).widthIn(max = 920.dp).fillMaxWidth()
+                        .clip(RoundedCornerShape(18.dp)).background(theme.secondaryPanel_color).padding(18.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Text("Wyszukiwarka fabuł/kursów", style = LocalThemeManager.current.getTitleFont(fontSize = 28.sp, fontWeight = FontWeight.Bold))
+                    Spacer(Modifier.height(12.dp))
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        SearchInput(query, { query = it }, Modifier.weight(1f), "Wyszukaj fabułę lub kurs...")
+                        Box {
+                            Button(onClick = { filterExpanded = true }, colors = ButtonDefaults.buttonColors(containerColor = theme.interactiblePanel_color), contentPadding = PaddingValues(horizontal = 22.dp, vertical = 8.dp)) {
+                                Text("Filtruj", color = theme.text_color)
+                            }
+                            DropdownMenu(expanded = filterExpanded, onDismissRequest = { filterExpanded = false }) {
+                                listOf("Wszystkie", "Kurs", "Fabuła").forEach { option ->
+                                    DropdownMenuItem(text = { Text(option) }, onClick = { selectedFilter = option; filterExpanded = false })
+                                }
                             }
                         }
                     }
-                }
-                Spacer(Modifier.height(14.dp))
-                Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(theme.mainPanel_color).padding(horizontal = 12.dp, vertical = 6.dp)) {
-                    if (results.isEmpty()) {
-                        Text("Brak wyników. Spróbuj zmienić wyszukiwaną frazę.", modifier = Modifier.fillMaxWidth().padding(18.dp), color = theme.secondaryText_color)
-                    } else {
-                        results.forEachIndexed { index, item ->
-                            SearchResultRow(item)
-                            if (index != results.lastIndex) Spacer(Modifier.height(2.dp))
+                    Spacer(Modifier.height(14.dp))
+                    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(theme.mainPanel_color).padding(horizontal = 12.dp, vertical = 6.dp)) {
+                        if (results.isEmpty()) {
+                            Text("Brak wyników. Spróbuj zmienić wyszukiwaną frazę.", modifier = Modifier.fillMaxWidth().padding(18.dp), color = theme.secondaryText_color)
+                        } else {
+                            results.forEachIndexed { index, item ->
+                                SearchResultRow(item)
+                                if (index != results.lastIndex) Spacer(Modifier.height(2.dp))
+                            }
                         }
                     }
                 }
             }
         }
+
     }
+
 }
 
 @Composable
@@ -140,61 +158,66 @@ fun MyStoriesScreen(navData: NavigationData) {
             (selectedFilter == "Wszystkie" || it.category == selectedFilter)
     }
 
-    GenericMenu(
-        navData = navData,
-        openedMenu = MenuType.myStories,
-        creature = {
-            MenuCreature(heightMin = 0.29f, heightMax = 0.30f, modifier = Modifier.align(Alignment.BottomEnd))
-        }
-    ) {
-        Column(Modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            Column(
-                Modifier.widthIn(max = 1120.dp).fillMaxWidth().clip(RoundedCornerShape(18.dp))
-                    .background(theme.secondaryPanel_color).padding(16.dp),
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-                Text("Moje fabuły", style = LocalThemeManager.current.getTitleFont(fontSize = 28.sp, fontWeight = FontWeight.Bold))
-                Spacer(Modifier.height(10.dp))
-                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    SearchInput(query, { query = it }, Modifier.weight(1f), "Szukaj po nazwie...")
-                    Box {
-                        Button(onClick = { filterExpanded = true }, colors = ButtonDefaults.buttonColors(containerColor = theme.interactiblePanel_color), contentPadding = PaddingValues(horizontal = 22.dp, vertical = 8.dp)) {
-                            Text("Filtruj", color = theme.text_color)
-                        }
-                        DropdownMenu(expanded = filterExpanded, onDismissRequest = { filterExpanded = false }) {
-                            listOf("Wszystkie", "Kurs", "Fabuła").forEach { option ->
-                                DropdownMenuItem(text = { Text(option) }, onClick = { selectedFilter = option; filterExpanded = false })
+    Box(modifier = Modifier.fillMaxSize()) {
+
+        GenericMenu(
+            navData = navData,
+            userName = "",
+            openedMenu = MenuType.myStories,
+            creature = {
+                MenuCreature(heightMin = 0.29f, heightMax = 0.30f, modifier = Modifier.align(Alignment.BottomEnd))
+            }
+        ) {
+            Column(Modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                Column(
+                    Modifier.widthIn(max = 1120.dp).fillMaxWidth().clip(RoundedCornerShape(18.dp))
+                        .background(theme.secondaryPanel_color).padding(16.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Text("Moje fabuły", style = LocalThemeManager.current.getTitleFont(fontSize = 28.sp, fontWeight = FontWeight.Bold))
+                    Spacer(Modifier.height(10.dp))
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        SearchInput(query, { query = it }, Modifier.weight(1f), "Szukaj po nazwie...")
+                        Box {
+                            Button(onClick = { filterExpanded = true }, colors = ButtonDefaults.buttonColors(containerColor = theme.interactiblePanel_color), contentPadding = PaddingValues(horizontal = 22.dp, vertical = 8.dp)) {
+                                Text("Filtruj", color = theme.text_color)
+                            }
+                            DropdownMenu(expanded = filterExpanded, onDismissRequest = { filterExpanded = false }) {
+                                listOf("Wszystkie", "Kurs", "Fabuła").forEach { option ->
+                                    DropdownMenuItem(text = { Text(option) }, onClick = { selectedFilter = option; filterExpanded = false })
+                                }
                             }
                         }
+                        Text(
+                            text = if (favoritesOnly) "♥" else "♡",
+                            modifier = Modifier.clip(CircleShape).clickable { favoritesOnly = !favoritesOnly }.padding(horizontal = 5.dp, vertical = 1.dp),
+                            color = Color(0xFFD93668), style = LocalThemeManager.current.getTitleFont(fontSize = 30.sp)
+                        )
                     }
-                    Text(
-                        text = if (favoritesOnly) "♥" else "♡",
-                        modifier = Modifier.clip(CircleShape).clickable { favoritesOnly = !favoritesOnly }.padding(horizontal = 5.dp, vertical = 1.dp),
-                        color = Color(0xFFD93668), style = LocalThemeManager.current.getTitleFont(fontSize = 30.sp)
-                    )
                 }
-            }
-            Spacer(Modifier.height(14.dp))
-            LazyVerticalGrid(
-                columns = GridCells.Adaptive(minSize = 190.dp),
-                modifier = Modifier.widthIn(max = 1120.dp).fillMaxWidth().weight(1f),
-                contentPadding = PaddingValues(bottom = 24.dp),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                items(results, key = { it.title }) { item ->
-                    MyStoryCard(
-                        item = item,
-                        isFavorite = item.title in favoriteTitles,
-                        onFavorite = {
-                            favoriteTitles = if (item.title in favoriteTitles) favoriteTitles - item.title else favoriteTitles + item.title
-                        }
-                    )
+                Spacer(Modifier.height(14.dp))
+                LazyVerticalGrid(
+                    columns = GridCells.Adaptive(minSize = 190.dp),
+                    modifier = Modifier.widthIn(max = 1120.dp).fillMaxWidth().weight(1f),
+                    contentPadding = PaddingValues(bottom = 24.dp),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    items(results, key = { it.title }) { item ->
+                        MyStoryCard(
+                            item = item,
+                            isFavorite = item.title in favoriteTitles,
+                            onFavorite = {
+                                favoriteTitles = if (item.title in favoriteTitles) favoriteTitles - item.title else favoriteTitles + item.title
+                            }
+                        )
+                    }
                 }
+                if (results.isEmpty()) Text("Nie znaleziono fabuł ani kursów.", color = theme.secondaryText_color)
             }
-            if (results.isEmpty()) Text("Nie znaleziono fabuł ani kursów.", color = theme.secondaryText_color)
         }
     }
+
 }
 
 @Composable

@@ -106,6 +106,7 @@ fun HomeScreen(
         GenericMenu(
             navData = navData,
             openedMenu = MenuType.home,
+            userName = state.user.userName,
 
             creature = {
                 MenuCreature(
