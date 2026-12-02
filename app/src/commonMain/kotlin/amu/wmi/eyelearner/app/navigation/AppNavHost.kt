@@ -12,8 +12,10 @@ import androidx.navigation.compose.rememberNavController
 import amu.wmi.eyelearner.app.navigation.NavigationData
 import amu.wmi.eyelearner.app.auth.presentation.profile.ProfileIntent
 import amu.wmi.eyelearner.app.home.HomeRoute
+import amu.wmi.eyelearner.app.stories.MyStoriesRoute
 import amu.wmi.eyelearner.app.stories.MyStoriesScreen
-import amu.wmi.eyelearner.app.stories.SearchStoriesScreen
+import amu.wmi.eyelearner.app.stories.SearchStoriesRoute
+import amu.wmi.eyelearner.app.stories.MyStoriesScreen
 
 @Composable
 fun AppNavHost(
@@ -61,11 +63,25 @@ fun AppNavHost(
         }
 
         composable<Route.SearchStories> {
-            SearchStoriesScreen(navData = navData)
+            SearchStoriesRoute(
+                navData = navData,
+                onLoggedOut = {
+                    navController.navigate(Route.Login) {
+                        popUpTo(Route.Home) { inclusive = true }
+                    }
+                }
+            )
         }
 
         composable<Route.MyStories> {
-            MyStoriesScreen(navData = navData)
+            MyStoriesRoute(
+                navData = navData,
+                onLoggedOut = {
+                    navController.navigate(Route.Login) {
+                        popUpTo(Route.Home) { inclusive = true }
+                    }
+                }
+            )
         }
 
         composable<Route.Profile> {
