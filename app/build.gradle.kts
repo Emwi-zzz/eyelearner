@@ -25,7 +25,6 @@ kotlin {
         binaries.executable()
     }
 
-
     sourceSets {
         commonMain.dependencies {
             implementation(project(":core"))
