@@ -21,7 +21,7 @@ import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
 
 val authModule = module {
-    single<HttpClient> { HttpClientFactory.create() }
+    single<HttpClient> { HttpClientFactory.create("http://eyelearner.projektstudencki.pl/") }
     single<AuthRemoteDataSource> { AuthRemoteDataSourceImpl(get()) }
     single<SessionLocalDataSource> { SessionLocalDataSourceImpl() }
     single<SessionRepository> { SessionRepositoryImpl(get(), get()) }
