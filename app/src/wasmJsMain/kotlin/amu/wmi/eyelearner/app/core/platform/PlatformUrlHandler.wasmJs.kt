@@ -10,6 +10,24 @@ actual fun getCurrentUrl(): String {
     return window.location.origin + window.location.pathname
 }
 
+actual fun loadProfileUsername(): String? =
+    window.localStorage.getItem("eyelearner.profile.username")
+
+actual fun saveProfileUsername(username: String) {
+    window.localStorage.setItem("eyelearner.profile.username", username)
+}
+
+actual fun loadProfileAvatarUrl(): String? =
+    window.localStorage.getItem("eyelearner.profile.avatarUrl")
+
+actual fun saveProfileAvatarUrl(url: String) {
+    if (url.isBlank()) {
+        window.localStorage.removeItem("eyelearner.profile.avatarUrl")
+    } else {
+        window.localStorage.setItem("eyelearner.profile.avatarUrl", url)
+    }
+}
+
 actual fun getAuthCallbackParams(): Pair<String?, String?> {
     val search = window.location.search.ifBlank {
         val href = window.location.href
