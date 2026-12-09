@@ -39,14 +39,9 @@ class ProfileViewModel(
     val state = _state.asStateFlow()
 
     init {
-        // Session
         // User
         viewModelScope.launch {
             var user = userRepository.getUser(defaultUserId)          // suspend or not, depending on your repo
-            if(user == null){
-                userRepository.addUser(User(defaultUserId, "szydab", ""))
-                user = userRepository.getUser(defaultUserId)
-            }
             if(user == null)
                 user = User()
 
