@@ -17,20 +17,13 @@ import kotlinx.coroutines.launch
 
 
 data class MyStoriesScreenState(
-    val session: Session? = null,
-    val isLoading: Boolean = false,
-    val isLoggedOut: Boolean = false,
     val user: User = User(),
     val stories: MutableList<Story> = mutableListOf<Story>()
 )
 
-sealed interface MyStoriesIntent {
-    data object Logout : MyStoriesIntent
-}
+sealed interface MyStoriesIntent {}
 
 class MyStoriesViewModel(
-    private val observeSessionUseCase: ObserveSessionUseCase,
-    private val logoutUseCase: LogoutUseCase,
     private val userRepository: UserRepository,
     private val storyRepository: StoryRepository
 
@@ -41,13 +34,6 @@ class MyStoriesViewModel(
     val state = _state.asStateFlow()
 
     init {
-        // Session
-        viewModelScope.launch {
-            observeSessionUseCase().collect { session ->
-                _state.update { it.copy(session = session) }
-            }
-        }
-
         // User
         viewModelScope.launch {
             var user = userRepository.getUser(defaultUserId)          // suspend or not, depending on your repo
@@ -120,18 +106,5 @@ class MyStoriesViewModel(
         }
     }
 
-    fun handleIntent(intent: MyStoriesIntent) {
-        when (intent) {
-            is MyStoriesIntent.Logout -> viewModelScope.launch { logout() }
-        }
-    }
-
-    private suspend fun logout() {
-        _state.update { it.copy(isLoading = true) }
-        try {
-            logoutUseCase()
-        } finally {
-            _state.update { it.copy(isLoading = false, isLoggedOut = true) }
-        }
-    }
+    fun handleIntent(intent: MyStoriesIntent) {}
 }

@@ -17,9 +17,6 @@ import kotlinx.coroutines.launch
 
 
 data class SearchStoriesScreenState(
-    val session: Session? = null,
-    val isLoading: Boolean = false,
-    val isLoggedOut: Boolean = false,
     val user: User = User(),
     val stories: MutableList<Story> = mutableListOf<Story>()
 )
@@ -29,8 +26,6 @@ sealed interface SearchStoriesIntent {
 }
 
 class SearchStoriesViewModel(
-    private val observeSessionUseCase: ObserveSessionUseCase,
-    private val logoutUseCase: LogoutUseCase,
     private val userRepository: UserRepository,
     private val storyRepository: StoryRepository
 
@@ -41,13 +36,6 @@ class SearchStoriesViewModel(
     val state = _state.asStateFlow()
 
     init {
-        // Session
-        viewModelScope.launch {
-            observeSessionUseCase().collect { session ->
-                _state.update { it.copy(session = session) }
-            }
-        }
-
         // User
         viewModelScope.launch {
             var user = userRepository.getUser(defaultUserId)          // suspend or not, depending on your repo
@@ -120,18 +108,5 @@ class SearchStoriesViewModel(
         }
     }
 
-    fun handleIntent(intent: SearchStoriesIntent) {
-        when (intent) {
-            is SearchStoriesIntent.Logout -> viewModelScope.launch { logout() }
-        }
-    }
-
-    private suspend fun logout() {
-        _state.update { it.copy(isLoading = true) }
-        try {
-            logoutUseCase()
-        } finally {
-            _state.update { it.copy(isLoading = false, isLoggedOut = true) }
-        }
-    }
+    fun handleIntent(intent: SearchStoriesIntent) {}
 }

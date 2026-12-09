@@ -56,34 +56,15 @@ import androidx.compose.foundation.verticalScroll
 
 @Composable
 fun SearchStoriesRoute(
-    navData: NavigationData,
-    onLoggedOut: () -> Unit = {},
     onOpenStory: (String) ->Unit,
-    onNavigateToLogin: () -> Unit = onLoggedOut,
     viewModel: SearchStoriesViewModel = koinViewModel())
 {
     val state by viewModel.state.collectAsState()
 
-    LaunchedEffect(state.isLoggedOut) {
-        if (state.isLoggedOut) {
-            onLoggedOut()
-        }
-    }
 
-    val intent = viewModel::handleIntent
-    val profileNavData = navData.copy(
-        onLoggedOut = {
-            intent(SearchStoriesIntent.Logout)
-            navData.onLoggedOut()
-        },
-        profileName = "",
-        profileAvatarUrl = ""
-    )
     SearchStoresScreen(
-        navData = profileNavData,
         state = state,
         onIntent = viewModel::handleIntent,
-        onNavigateToLogin = onNavigateToLogin,
         onOpenStory = onOpenStory
     )
 }
@@ -91,7 +72,6 @@ fun SearchStoriesRoute(
 
 @Composable
 fun SearchStoresScreen(
-    navData: NavigationData,
     state: SearchStoriesScreenState,
     onOpenStory: (String) ->Unit,
     onIntent: (SearchStoriesIntent) -> Unit,
@@ -99,26 +79,18 @@ fun SearchStoresScreen(
 ) {
     Box(modifier = Modifier.fillMaxSize()) {
 
-        GenericMenu(
-            navData = navData,
-            openedMenu = MenuType.searchStory,
-            userName = state.user.userName,
+        SearchBarAndResults(
+            state=state,
+            onOpenStory = onOpenStory
+        )
 
-            creature = {
-                MenuCreature(
-                    heightMin = 0.290f,
-                    heightMax = 0.3f,
-                    modifier = Modifier.align(
-                        BiasAlignment(horizontalBias = 4f / 6f, verticalBias = 1f)
-                    )
-                )
-            }
-        ){
-            SearchBarAndResults(
-                state=state,
-                onOpenStory = onOpenStory
+        MenuCreature(
+            heightMin = 0.290f,
+            heightMax = 0.3f,
+            modifier = Modifier.align(
+                BiasAlignment(horizontalBias = 4f / 6f, verticalBias = 1f)
             )
-        }
+        )
     }
 }
 

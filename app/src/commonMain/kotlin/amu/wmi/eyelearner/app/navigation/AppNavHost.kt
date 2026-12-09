@@ -14,6 +14,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import amu.wmi.eyelearner.app.navigation.NavigationData
 import amu.wmi.eyelearner.app.auth.presentation.profile.ProfileIntent
+import amu.wmi.eyelearner.app.home.HomeIntent
 import amu.wmi.eyelearner.app.home.HomeRoute
 import amu.wmi.eyelearner.app.stories.MyStoriesRoute
 import amu.wmi.eyelearner.app.stories.MyStoriesScreen
@@ -21,7 +22,17 @@ import amu.wmi.eyelearner.app.stories.SearchStoriesRoute
 import amu.wmi.eyelearner.app.stories.MyStoriesScreen
 import androidx.navigation.toRoute
 import amu.wmi.eyelearner.app.stories.TaskRoute
-
+import androidx.navigation.compose.navigation
+import androidx.compose.runtime.remember
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavBackStackEntry
+import org.koin.compose.viewmodel.koinViewModel
+import amu.wmi.eyelearner.app.navigable.NavigableViewModel
+import amu.wmi.eyelearner.app.navigable.NavigableIntent
+import amu.wmi.eyelearner.app.navigable.NavigableRoute
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 
 @Composable
 fun AppNavHost(
@@ -29,111 +40,28 @@ fun AppNavHost(
     navController: NavHostController = rememberNavController(),
     startDestination: Route = Route.Login,
 ) {
-    NavHost(modifier = modifier, navController = navController, startDestination = startDestination) {
-
-
-        val navData: NavigationData = NavigationData(
-            onHome = { navController.navigate(Route.Home) },
-            onSearchStory = { navController.navigate(Route.SearchStories) },
-            onMyStories = { navController.navigate(Route.MyStories) },
-            onCalendar = { println("On calendar") },
-
-            onSettings = { println("on settings") },
-            onProfile = { navController.navigate(Route.Profile) },
-            onLoggedOut = {
-                navController.navigate(Route.Login) {
-                    popUpTo(Route.Home) { inclusive = true }
-                }
-            }
-        )
-
+    NavHost(
+        modifier = modifier,
+        navController = navController,
+        startDestination = startDestination,
+    ) {
         composable<Route.Login> {
             LoginRoute(
                 onLoginSuccess = {
-                    navController.navigate(Route.Home) {
-                        popUpTo(Route.Login) { inclusive = true }
+                    navController.navigate(Route.Navigable) {
+                        popUpTo<Route.Login> { inclusive = true }
                     }
                 }
             )
         }
 
-        composable<Route.Home> {
-            HomeRoute(
-                navData = navData,
+        composable<Route.Navigable> {
+            NavigableRoute(
                 onLoggedOut = {
                     navController.navigate(Route.Login) {
-                        popUpTo(Route.Home) { inclusive = true }
+                        popUpTo<Route.Navigable> { inclusive = true }
                     }
                 }
-            )
-        }
-
-        composable<Route.SearchStories> {
-            SearchStoriesRoute(
-                navData = navData,
-                onOpenStory = { storyId ->
-                    navController.navigate(StoryDetails(storyId))
-                },
-                onLoggedOut = {
-                    navController.navigate(Route.Login) {
-                        popUpTo(Route.Home) { inclusive = true }
-                    }
-                }
-            )
-        }
-
-        composable<Route.MyStories> {
-            MyStoriesRoute(
-                navData = navData,
-                onOpenStory = { storyId ->
-                    navController.navigate(StoryDetails(storyId))
-                },
-                onLoggedOut = {
-                    navController.navigate(Route.Login) {
-                        popUpTo(Route.Home) { inclusive = true }
-                    }
-                }
-
-            )
-        }
-
-        composable<Route.Profile> {
-            ProfileRoute(
-                navData = navData,
-                onNavigateToLogin = {
-                    navController.navigate(Route.Login) {
-                        popUpTo(Route.Profile) { inclusive = true }
-                    }
-                },
-                onLoggedOut = {
-                    navController.navigate(Route.Login) {
-                        popUpTo(Route.Profile) { inclusive = true }
-                    }
-                }
-            )
-        }
-
-        composable<TaskDetails> { backStackEntry ->
-            val route = backStackEntry.toRoute<TaskDetails>()
-
-            TaskRoute(
-                storyId = route.storyId,
-                navData=navData,
-                taskId = route.taskId,
-                onBack = {navController.popBackStack()}
-            )
-
-        }
-        composable<StoryDetails> { backStackEntry ->
-            val route = backStackEntry.toRoute<StoryDetails>()
-
-            StoryDetailsRoute(
-                storyId = route.storyId,
-                navData = navData,
-                onOpenTask = { storyId,taskId ->
-                    navController.navigate(TaskDetails(storyId,taskId))
-                },
-                onBack = { navController.popBackStack() }
             )
         }
     }

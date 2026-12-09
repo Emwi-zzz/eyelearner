@@ -61,34 +61,14 @@ import androidx.compose.foundation.text.BasicTextField
 
 @Composable
 fun MyStoriesRoute(
-    navData: NavigationData,
     onOpenStory: (String) ->Unit,
-    onLoggedOut: () -> Unit = {},
-    onNavigateToLogin: () -> Unit = onLoggedOut,
     viewModel: MyStoriesViewModel = koinViewModel())
 {
     val state by viewModel.state.collectAsState()
 
-    LaunchedEffect(state.isLoggedOut) {
-        if (state.isLoggedOut) {
-            onLoggedOut()
-        }
-    }
-
-    val intent = viewModel::handleIntent
-    val profileNavData = navData.copy(
-        onLoggedOut = {
-            intent(MyStoriesIntent.Logout)
-            navData.onLoggedOut()
-        },
-        profileName = "",
-        profileAvatarUrl = ""
-    )
     MyStoriesScreen(
-        navData = profileNavData,
         state = state,
         onIntent = viewModel::handleIntent,
-        onNavigateToLogin = onNavigateToLogin,
         onOpenStory = onOpenStory
     )
 }
@@ -96,34 +76,25 @@ fun MyStoriesRoute(
 
 @Composable
 fun MyStoriesScreen(
-    navData: NavigationData,
     state: MyStoriesScreenState,
     onIntent: (MyStoriesIntent) -> Unit,
     onOpenStory : (String) -> Unit,
-    onNavigateToLogin: () -> Unit = {},
 ) {
     Box(modifier = Modifier.fillMaxSize()) {
 
-        GenericMenu(
-            navData = navData,
-            openedMenu = MenuType.myStories,
-            userName = state.user.userName,
+        FilterBarAndMyStories(
+            state=state,
+            onOpenStory = onOpenStory,
+        )
 
-            creature = {
-                MenuCreature(
-                    heightMin = 0.290f,
-                    heightMax = 0.3f,
-                    modifier = Modifier.align(
-                        BiasAlignment(horizontalBias = 4f / 6f, verticalBias = 1f)
-                    )
-                )
-            }
-        ){
-            FilterBarAndMyStories(
-                state=state,
-                onOpenStory = onOpenStory,
+        MenuCreature(
+            heightMin = 0.290f,
+            heightMax = 0.3f,
+            modifier = Modifier.align(
+                BiasAlignment(horizontalBias = 4f / 6f, verticalBias = 1f)
             )
-        }
+        )
+
     }
 }
 

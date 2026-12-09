@@ -51,74 +51,29 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.width
 import androidx.compose.ui.unit.sp
 import amu.wmi.eyelearner.app.home.HomeIntent
-import amu.wmi.eyelearner.app.home.HomeScreenState
+//import amu.wmi.eyelearner.app.home.HomeScreenState
 import amu.wmi.eyelearner.app.home.HomeViewModel
 //endregion
 
 
 
-
 @Composable
-fun HomeRoute(
-    navData: NavigationData,
-    onLoggedOut: () -> Unit = {},
-    onNavigateToLogin: () -> Unit = onLoggedOut,
-    viewModel: HomeViewModel = koinViewModel())
-{
+fun HomeRoute(viewModel: HomeViewModel = koinViewModel()){
+//    val state by viewModel.state.collectAsState()
 
-    val state by viewModel.state.collectAsState()
-
-    LaunchedEffect(state.isLoggedOut) {
-        if (state.isLoggedOut) {
-            onLoggedOut()
-        }
-    }
-
-    val intent = viewModel::handleIntent
-    val profileNavData = navData.copy(
-        onLoggedOut = {
-            intent(HomeIntent.Logout)
-            navData.onLoggedOut()
-        },
-        profileName = "",
-        profileAvatarUrl = ""
-    )
     HomeScreen(
-        navData = profileNavData,
-        state = state,
-        onIntent = viewModel::handleIntent,
-        onNavigateToLogin = onNavigateToLogin
+//        state = state,
+//        onIntent = viewModel::handleIntent
     )
 }
 
 
 @Composable
 fun HomeScreen(
-    navData: NavigationData,
-    state: HomeScreenState,
-    onIntent: (HomeIntent) -> Unit,
-    onNavigateToLogin: () -> Unit = {}
+//    state: HomeScreenState,
+//   onIntent: (HomeIntent) -> Unit
 ) {
 
-
-    Box(modifier = Modifier.fillMaxSize()) {
-
-        GenericMenu(
-            navData = navData,
-            openedMenu = MenuType.home,
-            userName = state.user.userName,
-
-            creature = {
-                MenuCreature(
-                    heightMin = 0.290f,
-                    heightMax = 0.3f,
-                    modifier = Modifier.align(
-                        BiasAlignment(horizontalBias = 4f / 6f, verticalBias = 1f)
-                    )
-                )
-            }
-        ){}
-    }
 }
 
 

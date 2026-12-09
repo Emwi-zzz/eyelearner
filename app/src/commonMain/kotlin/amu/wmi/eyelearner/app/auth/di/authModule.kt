@@ -56,12 +56,6 @@ val authModule = module {
         )
     }
 
-    viewModel<ProfileViewModel> {
-        ProfileViewModel(
-            observeSessionUseCase = get(),
-            logoutUseCase = get(),
-            userRepository = get()
-        )
-    }
+
 
 }

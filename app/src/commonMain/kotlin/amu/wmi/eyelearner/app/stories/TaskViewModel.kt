@@ -13,12 +13,10 @@ import kotlinx.coroutines.launch
 import amu.wmi.eyelearner.app.repository.user.UserRepository
 
 data class TaskScreenState(
-    val isLoading : Boolean = false,
     val task: Task? = null,
     val answers:Map<Int,String> = emptyMap(),
     val errorMessage: String? = null,
     val isAnswerSaved:Boolean = false,
-    val user:User = User()
 )
 
 class TaskViewModel(
@@ -27,23 +25,16 @@ class TaskViewModel(
     private val _state = MutableStateFlow(TaskScreenState())
     val state = _state.asStateFlow()
 
-    init {
-        viewModelScope.launch {
-            val user = userRepository.getUser("1")
-            _state.update {it.copy(user=user?: User())}
-        }
-    }
 
     fun loadTask(storyId: String, taskId: String) {
         viewModelScope.launch {
             _state.update {
-                it.copy(isLoading = true, task = null, errorMessage = null, answers = emptyMap(),isAnswerSaved=false)
+                it.copy(task = null, errorMessage = null, answers = emptyMap(),isAnswerSaved=false)
             }
             val task = storyRepository.getTask(storyId, taskId)
 
             _state.update {
                 it.copy(
-                    isLoading = false,
                     task = task,
                     errorMessage = if (task == null) "Nie znaleziono tego zadania." else null
                 )
