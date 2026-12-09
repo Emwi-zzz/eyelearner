@@ -45,6 +45,12 @@ class NavigableViewModel(
 
         // User
         viewModelScope.launch {
+            var user = userRepository.getUser(defaultUserId)          // suspend or not, depending on your repo
+            if(user == null){
+                userRepository.addUser(User(defaultUserId, "szydab", ""))
+                user = userRepository.getUser(defaultUserId)
+            }
+
             userRepository.observeUser(defaultUserId)
                 .collect { user ->
                     _state.update { it.copy(user = user ?: User()) }
