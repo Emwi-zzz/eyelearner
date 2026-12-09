@@ -2,6 +2,10 @@ package amu.wmi.eyelearner.app.navigation
 
 //region imports
 import amu.wmi.eyelearner.app.auth.presentation.profile.ProfileIntent
+import amu.wmi.eyelearner.app.auth.presentation.profile.ProfileScreenState
+import amu.wmi.eyelearner.app.theme.Background
+import amu.wmi.eyelearner.app.theme.LocalThemeManager
+import amu.wmi.eyelearner.app.theme.MenuCreature
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -37,7 +41,8 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupProperties
 import androidx.compose.foundation.layout.height
-
+import androidx.compose.ui.layout.ContentScale
+import coil3.compose.AsyncImage
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.text.font.FontWeight
@@ -47,9 +52,52 @@ import androidx.compose.ui.unit.Dp
 
 //my imports
 import amu.wmi.eyelearner.app.theme.ThemeManager
+import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.unit.TextUnit
+//endregion
+
+
+//region Generic menu
+@Composable fun GenericMenu(
+    navData: NavigationData,
+    userName: String,
+    openedMenu: MenuType,
+
+    creature: @Composable () -> Unit = {},
+
+    content: @Composable () -> Unit
+)
+{
+    Box(modifier = Modifier.fillMaxSize()) {
+        Background(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(color = LocalThemeManager.current.creatureTheme.background_color)
+        ) {
+            Column(modifier = Modifier.fillMaxSize()) {
+
+                NavBar(
+                    navData = navData,
+                    userName = userName,
+                    openedMenu = openedMenu,
+                    openedMenuColor = LocalThemeManager.current.appTheme.text_color,
+                    otherMenuColor = LocalThemeManager.current.appTheme.tertiaryText_color,
+                )
+
+                content()
+            }
+        }
+
+        creature()
+    }
+}
 //endregion
 
 
@@ -62,20 +110,14 @@ data class NavigationData(
     val onMyStories: () -> Unit,
     val onCalendar: () -> Unit,
 
-    val homeText: String = "Dom",
-    val searchStoriesText: String = "Znajdź fabuły",
-    val myStoriesText: String = "Moje fabuły",
-    val calendarText: String = "Kalendarz",
-    val profileName: String = "User", // placeholder
 
 //  Menu po rozszerzeniu paska nawigacji
     val onSettings: () -> Unit,
     val onProfile: () -> Unit,
     val onLoggedOut: () -> Unit,
 
-    val profileText: String = "Profil",
-    val settingsText: String = "Ustawienia",
-    val logoutText: String = "Wyloguj",
+    val profileName: String = "Użytkownik",
+    val profileAvatarUrl: String = ""
 )
 
 enum class MenuType {
@@ -91,10 +133,8 @@ enum class MenuType {
 
 @Composable
 fun NavBar(
-    onIntent: (ProfileIntent) -> Unit,
-
     navData: NavigationData,
-    theme: ThemeManager,
+    userName: String,
     openedMenu: MenuType,
 
     openedMenuColor: Color,
@@ -105,40 +145,36 @@ fun NavBar(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .fillMaxHeight(1f / 12f)
-            .background(theme.appTheme.mainPanel_color)
-            .padding(horizontal = 24.dp),
+            .height(64.dp)
+            .background(LocalThemeManager.current.appTheme.mainPanel_color)
+            .padding(horizontal = 28.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(4.dp)
     ) {
 
         EyeLearnerTextButton(
-            theme = theme,
-            text = navData.homeText,
+            text = "Dom",
             selected = openedMenu == MenuType.home,
             openedMenuColor = openedMenuColor,
             otherMenuColor = otherMenuColor,
             onClick = navData.onHome
         )
         EyeLearnerTextButton(
-            theme = theme,
-            text = navData.myStoriesText,
+            text = "Moje fabuły",
             selected = openedMenu == MenuType.myStories,
             openedMenuColor = openedMenuColor,
             otherMenuColor = otherMenuColor,
             onClick = navData.onMyStories
         )
         EyeLearnerTextButton(
-            theme = theme,
-            text = navData.searchStoriesText,
+            text = "Szukaj fabuł",
             selected = openedMenu == MenuType.searchStory,
             openedMenuColor = openedMenuColor,
             otherMenuColor = otherMenuColor,
             onClick = navData.onSearchStory
         )
         EyeLearnerTextButton(
-            theme = theme,
-            text = navData.calendarText,
+            text = "Kalendarz",
             selected = openedMenu == MenuType.calendar,
             openedMenuColor = openedMenuColor,
             otherMenuColor = otherMenuColor,
@@ -171,15 +207,26 @@ fun NavBar(
                         .clip(CircleShape)
                         .background(
                             if (profileHovered || profileMenuExpanded) openedMenuColor
-                            else otherMenuColor
-                        )
-                )
+                            else otherMenuColor)
+                        ){
+                            navData.profileAvatarUrl.takeIf { it.isNotBlank() }?.let { url ->
+                                AsyncImage(
+                                    model = url,
+                                    contentDescription = "Zdjęcie profilowe",
+                                    contentScale = ContentScale.Crop,
+                                    modifier = Modifier
+                                        .size(32.dp)
+                                        .clip(CircleShape)
+                                )
+                            }
+                        }
+
 
                 Text(
-                    text = navData.profileName,
+                    text = userName,
                     color = if (profileHovered || profileMenuExpanded) openedMenuColor
                     else otherMenuColor,
-                    style = theme.getTitleFont(fontSize = 20.sp),
+                    style = LocalThemeManager.current.getTitleFont(fontSize = 21.sp),
                     overflow = TextOverflow.Ellipsis
                 )
             }
@@ -194,7 +241,7 @@ fun NavBar(
                 ) {
                     Surface(
                         shape = RoundedCornerShape(12.dp),
-                        color = theme.appTheme.secondaryPanel_color,
+                        color = LocalThemeManager.current.appTheme.secondaryPanel_color,
                         shadowElevation = 6.dp,
                         modifier = Modifier
                             .width(220.dp)
@@ -207,8 +254,7 @@ fun NavBar(
                             verticalArrangement = Arrangement.spacedBy(4.dp)
                         ) {
                             EyeLearnerTextButton(
-                                theme = theme,
-                                text = navData.profileText,
+                                text = "Profil",
                                 selected = openedMenu == MenuType.profile,
                                 openedMenuColor = openedMenuColor,
                                 otherMenuColor = otherMenuColor,
@@ -219,8 +265,7 @@ fun NavBar(
                                 }
                             )
                             EyeLearnerTextButton(
-                                theme = theme,
-                                text = navData.settingsText,
+                                text = "Ustawienia",
                                 selected = openedMenu == MenuType.settings,
                                 openedMenuColor = openedMenuColor,
                                 otherMenuColor = otherMenuColor,
@@ -231,15 +276,13 @@ fun NavBar(
                                 }
                             )
                             EyeLearnerTextButton(
-                                theme = theme,
-                                text = navData.logoutText,
+                                text = "Wyloguj",
                                 selected = false,
-                                openedMenuColor = theme.appTheme.buttonRed,
-                                otherMenuColor = theme.appTheme.buttonRed,
+                                openedMenuColor = LocalThemeManager.current.appTheme.buttonRed,
+                                otherMenuColor = LocalThemeManager.current.appTheme.buttonRed,
                                 modifier = Modifier.fillMaxWidth(),
                                 onClick = {
                                     profileMenuExpanded = false
-                                    onIntent(ProfileIntent.Logout)
                                     navData.onLoggedOut()
                                 }
                             )
@@ -251,13 +294,10 @@ fun NavBar(
     }
 }
 
-
-
     private fun Color.lighten(amount: Float): Color =
         lerp(this, Color.White, amount.coerceIn(0f, 1f))
 
     @Composable private fun EyeLearnerTextButton(
-        theme: ThemeManager,
         text: String,
         selected: Boolean,
         openedMenuColor: Color,
@@ -280,14 +320,14 @@ fun NavBar(
                     onClick = onClick
                 )
                 .background(Color.Transparent)
-                .padding(horizontal = 16.dp, vertical = 8.dp),
+                .padding(horizontal = 17.dp, vertical = 10.dp),
             contentAlignment = Alignment.Center
         ) {
             Text(
                 text = text,
-                style = theme.getTitleFont(
+                style = LocalThemeManager.current.getTitleFont(
                     color = textColor,
-                    fontSize = 20.sp,
+                    fontSize = 21.sp,
                 ),
                 overflow = TextOverflow.Ellipsis
             )
@@ -295,14 +335,9 @@ fun NavBar(
     }
 //endregion
 
-//region underNavbar menu
-
-
-//endregion
 
 // region inpout field,   user icon and name
 @Composable fun LabeledInputField(
-    theme: ThemeManager,
     label: String,
     value: String,
     onValueChange: (String) -> Unit,
@@ -328,8 +363,8 @@ fun NavBar(
             modifier = Modifier
                 .width(labelWidth)
                 .offset(y = 5.dp),
-            style = theme.getTextFont(
-                color = theme.appTheme.secondaryText_color,
+            style = LocalThemeManager.current.getTextFont(
+                color = LocalThemeManager.current.appTheme.secondaryText_color,
                 fontSize = fontSize,
             ),
             maxLines = 1,
@@ -341,15 +376,15 @@ fun NavBar(
                 .weight(1f)
                 .height(fieldHeight)                    // ← height zamiast size()
                 .clip(RoundedCornerShape(cornerRadius))
-                .background(theme.appTheme.secondaryPanel_color)  // ← tło, opcjonalne
+                .background(LocalThemeManager.current.appTheme.secondaryPanel_color)  // ← tło, opcjonalne
                 .padding(horizontal = 12.dp),
             contentAlignment = Alignment.CenterStart
         ) {
             if (value.isEmpty() && placeholder.isNotEmpty()) {
                 Text(
                     text = placeholder,
-                    style = theme.getTextFont(
-                        color = theme.appTheme.text_color,
+                    style = LocalThemeManager.current.getTextFont(
+                        color = LocalThemeManager.current.appTheme.text_color,
                         fontSize = fontSize,
                     ),
                     maxLines = 1,
@@ -364,11 +399,11 @@ fun NavBar(
                     .fillMaxHeight(),                   // ← KLUCZ: wypełnia cały Box
                 enabled = enabled,
                 singleLine = singleLine,
-                textStyle = theme.getTextFont(
-                    color = theme.appTheme.text_color,
+                textStyle = LocalThemeManager.current.getTextFont(
+                    color = LocalThemeManager.current.appTheme.text_color,
                     fontSize = fontSize,
                 ),
-                cursorBrush = SolidColor(theme.appTheme.text_color),
+                cursorBrush = SolidColor(LocalThemeManager.current.appTheme.text_color),
                 keyboardActions = keyboardActions,
             )
         }
@@ -378,13 +413,12 @@ fun NavBar(
 
 
 @Composable fun UserIconAndUserName(
-    theme: ThemeManager,
     userName: String,
     modifier: Modifier = Modifier,
 
     circleSize: Dp = 40.dp,
     fontSize: TextUnit = 40.sp,
-
+    imageUrl: String? = null,
     spacing: Dp = 60.dp,
 
 ) {
@@ -397,14 +431,25 @@ fun NavBar(
             modifier = Modifier
                 .size(circleSize)
                 .clip(CircleShape)
-                .background(theme.appTheme.text_color),
+                .background(LocalThemeManager.current.appTheme.text_color),
             contentAlignment = Alignment.Center
-        ) {}
+        ) {
+            imageUrl?.takeIf { it.isNotBlank() }?.let { url ->
+                AsyncImage(
+                    model = url,
+                    contentDescription = "Zdjęcie profilowe",
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier
+                        .size(circleSize)
+                        .clip(CircleShape)
+                )
+            }
+        }
 
         Text(
             text = userName,
-            style = theme.getTextFont(
-                color = theme.appTheme.mainText_color,
+            style = LocalThemeManager.current.getTextFont(
+                color = LocalThemeManager.current.appTheme.mainText_color,
                 fontSize = fontSize,
             ),
             maxLines = 1,
@@ -412,6 +457,9 @@ fun NavBar(
         )
     }
 }
+
 //endregion
+
+
 
 

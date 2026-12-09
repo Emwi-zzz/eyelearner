@@ -16,15 +16,27 @@ import amu.wmi.eyelearner.app.auth.presentation.login.LoginViewModel
 import amu.wmi.eyelearner.app.auth.presentation.profile.ProfileViewModel
 import amu.wmi.eyelearner.app.core.network.HttpClientFactory
 import amu.wmi.eyelearner.app.core.platform.openUrl
+import amu.wmi.eyelearner.app.repository.story.StoryLocalDataSource
+import amu.wmi.eyelearner.app.repository.story.StoryRepository
+import amu.wmi.eyelearner.app.repository.story.StoryRepository_ImplLocal
+import amu.wmi.eyelearner.app.repository.user.UserLocalDataSourceImpl
+import amu.wmi.eyelearner.app.repository.user.UserRepository
+import amu.wmi.eyelearner.app.repository.user.UserRepository_ImplLocal
 import io.ktor.client.HttpClient
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
+import amu.wmi.eyelearner.app.repository.story.StoryLocalDataSourceImpl
+import amu.wmi.eyelearner.app.repository.user.UserLocalDataSource
 
 val authModule = module {
-    single<HttpClient> { HttpClientFactory.create("https://eyelearner.projektstudencki.pl/") }
+    single<HttpClient> { HttpClientFactory.create() }
     single<AuthRemoteDataSource> { AuthRemoteDataSourceImpl(get()) }
+
     single<SessionLocalDataSource> { SessionLocalDataSourceImpl() }
     single<SessionRepository> { SessionRepositoryImpl(get(), get()) }
+
+    single<UserLocalDataSource> { UserLocalDataSourceImpl() }
+    single<UserRepository> { UserRepository_ImplLocal(get()) }
 
     factory<InitLoginUseCase> { InitLoginUseCase(get()) }
     factory<FinalizeLoginUseCase> { FinalizeLoginUseCase(get()) }
@@ -32,6 +44,8 @@ val authModule = module {
     factory<ObserveSessionUseCase> { ObserveSessionUseCase(get()) }
     factory<LogoutUseCase> { LogoutUseCase(get()) }
     factory<RefreshSessionUseCase> { RefreshSessionUseCase(get()) }
+
+
 
     viewModel<LoginViewModel> {
         LoginViewModel(
@@ -45,7 +59,9 @@ val authModule = module {
     viewModel<ProfileViewModel> {
         ProfileViewModel(
             observeSessionUseCase = get(),
-            logoutUseCase = get()
+            logoutUseCase = get(),
+            userRepository = get()
         )
     }
+
 }

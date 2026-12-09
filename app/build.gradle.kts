@@ -25,6 +25,8 @@ kotlin {
         binaries.executable()
     }
 
+    jvm("desktop")
+
     sourceSets {
         commonMain.dependencies {
             implementation(project(":core"))
@@ -51,9 +53,11 @@ kotlin {
             implementation(libs.koin.compose.viewmodel)
             implementation(libs.koin.compose.viewmodel.navigation)
 
+            implementation(libs.coil.compose)
+            implementation(libs.coil.network.ktor3)
         }
         wasmJsMain.dependencies {
-
+            implementation(libs.ktor.client.js)
         }
     }
 }

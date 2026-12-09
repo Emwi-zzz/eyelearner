@@ -15,21 +15,28 @@ import org.jetbrains.compose.resources.Font
 @Composable fun AppThemeProvider(themeManager: ThemeManager = GlobalThemeManager.instance, content: @Composable () -> Unit,) {
 
     // Use the exact file name without the .ttf extension
-    val balooFontResource = Res.allFontResources["Baloo2_Bold"]
-    val dongleFontResource = Res.allFontResources["Dongle_Bold"]
+    // Baloo 2 is used consistently for headings and body text. Dongle was
+    // noticeably narrow at small sizes and made labels harder to read.
+    val regular = Res.allFontResources["Baloo2_Regular"]
+    val medium = Res.allFontResources["Baloo2_Medium"]
+    val semiBold = Res.allFontResources["Baloo2_SemiBold"]
+    val bold = Res.allFontResources["Baloo2_Bold"]
+    val extraBold = Res.allFontResources["Baloo2_ExtraBold"]
 
-    val balooFontFamily = balooFontResource?.let {
-        FontFamily(Font(it, FontWeight.Bold))
-    } ?: FontFamily.Default
+    val balooFontFamily = FontFamily(
+        *listOfNotNull(
+            regular?.let { Font(it, FontWeight.Normal) },
+            medium?.let { Font(it, FontWeight.Medium) },
+            semiBold?.let { Font(it, FontWeight.SemiBold) },
+            bold?.let { Font(it, FontWeight.Bold) },
+            extraBold?.let { Font(it, FontWeight.ExtraBold) },
+        ).toTypedArray()
+    )
 
-    val dongleFontFamily = dongleFontResource?.let {
-        FontFamily(Font(it, FontWeight.Bold))
-    } ?: FontFamily.Default
-
-    LaunchedEffect(balooFontFamily, dongleFontFamily) {
+    LaunchedEffect(balooFontFamily) {
         themeManager.updateFonts(
             titleFont = balooFontFamily,
-            textFont = dongleFontFamily
+            textFont = balooFontFamily
         )
     }
 

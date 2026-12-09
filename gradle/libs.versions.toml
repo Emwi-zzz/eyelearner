@@ -1,5 +1,6 @@
 [versions]
 agp = "9.1.1"
+coil = "3.6.3"
 android-compileSdk = "37"
 android-minSdk = "26"
 android-targetSdk = "37"
@@ -64,6 +65,8 @@ serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-jso
 spring-boot-starter-webflux = { module = "org.springframework.boot:spring-boot-starter-webflux" }
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinx-coroutines" }
 kotlinx-coroutines-reactor = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-reactor", version.ref = "kotlinx-coroutines" }
+coil-compose = {module = "io.coil-kt.coil3:coil-compose",version.ref = "coil"}
+coil-network-ktor3 = { module ="io.coil-kt.coil3:coil-network-ktor3", version.ref = "coil"}
 
 koin-core = { module = "io.insert-koin:koin-core", version.ref = "koin" }
 koin-compose = { module = "io.insert-koin:koin-compose", version.ref = "koin" }
