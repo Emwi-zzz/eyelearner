@@ -25,8 +25,6 @@ kotlin {
         binaries.executable()
     }
 
-    jvm("desktop")
-
     sourceSets {
         commonMain.dependencies {
             implementation(project(":core"))

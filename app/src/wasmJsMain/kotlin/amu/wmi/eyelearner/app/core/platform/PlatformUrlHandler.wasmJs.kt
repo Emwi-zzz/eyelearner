@@ -7,7 +7,7 @@ actual fun openUrl(url: String) {
 }
 
 actual fun getCurrentUrl(): String {
-    return window.location.origin
+    return window.location.origin + window.location.pathname
 }
 
 actual fun loadProfileUsername(): String? =
@@ -48,6 +48,6 @@ actual fun getAuthCallbackParams(): Pair<String?, String?> {
 @OptIn(kotlin.js.ExperimentalWasmJsInterop::class)
 actual fun clearAuthCallbackParams() {
     try {
-        window.history.replaceState(null, "", window.location.origin)
+        window.history.replaceState(null, "", window.location.origin + window.location.pathname)
     } catch (_: Exception) {}
 }

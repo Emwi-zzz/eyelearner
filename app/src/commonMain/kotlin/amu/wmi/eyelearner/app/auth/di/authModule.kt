@@ -29,7 +29,7 @@ import amu.wmi.eyelearner.app.repository.story.StoryLocalDataSourceImpl
 import amu.wmi.eyelearner.app.repository.user.UserLocalDataSource
 
 val authModule = module {
-    single<HttpClient> { HttpClientFactory.create() }
+    single<HttpClient> { HttpClientFactory.create("https://eyelearner.projektstudencki.pl/") }
     single<AuthRemoteDataSource> { AuthRemoteDataSourceImpl(get()) }
 
     single<SessionLocalDataSource> { SessionLocalDataSourceImpl() }
