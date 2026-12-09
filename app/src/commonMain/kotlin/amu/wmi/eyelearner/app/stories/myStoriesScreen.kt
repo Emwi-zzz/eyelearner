@@ -62,6 +62,7 @@ import androidx.compose.foundation.text.BasicTextField
 @Composable
 fun MyStoriesRoute(
     navData: NavigationData,
+    onOpenStory: (String) ->Unit,
     onLoggedOut: () -> Unit = {},
     onNavigateToLogin: () -> Unit = onLoggedOut,
     viewModel: MyStoriesViewModel = koinViewModel())
@@ -87,7 +88,8 @@ fun MyStoriesRoute(
         navData = profileNavData,
         state = state,
         onIntent = viewModel::handleIntent,
-        onNavigateToLogin = onNavigateToLogin
+        onNavigateToLogin = onNavigateToLogin,
+        onOpenStory = onOpenStory
     )
 }
 
@@ -97,7 +99,8 @@ fun MyStoriesScreen(
     navData: NavigationData,
     state: MyStoriesScreenState,
     onIntent: (MyStoriesIntent) -> Unit,
-    onNavigateToLogin: () -> Unit = {}
+    onOpenStory : (String) -> Unit,
+    onNavigateToLogin: () -> Unit = {},
 ) {
     Box(modifier = Modifier.fillMaxSize()) {
 
@@ -116,13 +119,19 @@ fun MyStoriesScreen(
                 )
             }
         ){
-            FilterBarAndMyStories(state)
+            FilterBarAndMyStories(
+                state=state,
+                onOpenStory = onOpenStory,
+            )
         }
     }
 }
 
     @Composable
-    fun FilterBarAndMyStories(state: MyStoriesScreenState) {
+    fun FilterBarAndMyStories(
+        state: MyStoriesScreenState,
+        onOpenStory: (String) ->Unit
+    ) {
         var query by remember { mutableStateOf("") }
         var favoritesOnly by remember { mutableStateOf(false) }
         var selectedFilter by remember { mutableStateOf("Wszystkie") }
@@ -177,6 +186,7 @@ fun MyStoriesScreen(
                         MyStoryCard(
                             story = item,
                             isFavorite = item.name in favoriteTitles,
+                            onOpenStory = onOpenStory,
                             onFavorite = {
                                 favoriteTitles = if (item.name in favoriteTitles) favoriteTitles - item.name else favoriteTitles + item.name
                             }
@@ -189,10 +199,10 @@ fun MyStoriesScreen(
     }
 
         @Composable
-        private fun MyStoryCard(story: Story, isFavorite: Boolean, onFavorite: () -> Unit) {
+        private fun MyStoryCard(story: Story, isFavorite: Boolean, onOpenStory:(String)->Unit, onFavorite: () -> Unit) {
             val theme = LocalThemeManager.current.appTheme
             Card(
-                modifier = Modifier.fillMaxWidth().heightIn(min = 166.dp),
+                modifier = Modifier.fillMaxWidth().heightIn(min = 166.dp).clickable { onOpenStory(story.id)},
                 shape = RoundedCornerShape(15.dp),
                 colors = CardDefaults.cardColors(containerColor = theme.secondaryPanel_color)
         ) {

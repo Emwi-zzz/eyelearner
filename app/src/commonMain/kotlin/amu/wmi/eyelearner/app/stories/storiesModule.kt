@@ -51,4 +51,11 @@ val storiesModule = module {
         )
     }
 
+    viewModel<TaskViewModel> {
+        TaskViewModel(storyRepository = get(), userRepository = get())
+    }
+    viewModel<StoryDetailsViewModel> {
+        StoryDetailsViewModel(storyRepository = get(), userRepository = get())
+    }
+
 }

@@ -2,6 +2,9 @@ package amu.wmi.eyelearner.app.navigation
 
 import amu.wmi.eyelearner.app.auth.presentation.login.LoginRoute
 import amu.wmi.eyelearner.app.auth.presentation.profile.ProfileRoute
+import amu.wmi.eyelearner.app.auth.presentation.profile.ProfileRoute
+import amu.wmi.eyelearner.app.stories.StoryDetailsRoute
+
 import amu.wmi.eyelearner.app.auth.presentation.profile.ProfileViewModel
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -16,6 +19,9 @@ import amu.wmi.eyelearner.app.stories.MyStoriesRoute
 import amu.wmi.eyelearner.app.stories.MyStoriesScreen
 import amu.wmi.eyelearner.app.stories.SearchStoriesRoute
 import amu.wmi.eyelearner.app.stories.MyStoriesScreen
+import androidx.navigation.toRoute
+import amu.wmi.eyelearner.app.stories.TaskRoute
+
 
 @Composable
 fun AppNavHost(
@@ -65,6 +71,9 @@ fun AppNavHost(
         composable<Route.SearchStories> {
             SearchStoriesRoute(
                 navData = navData,
+                onOpenStory = { storyId ->
+                    navController.navigate(StoryDetails(storyId))
+                },
                 onLoggedOut = {
                     navController.navigate(Route.Login) {
                         popUpTo(Route.Home) { inclusive = true }
@@ -76,11 +85,15 @@ fun AppNavHost(
         composable<Route.MyStories> {
             MyStoriesRoute(
                 navData = navData,
+                onOpenStory = { storyId ->
+                    navController.navigate(StoryDetails(storyId))
+                },
                 onLoggedOut = {
                     navController.navigate(Route.Login) {
                         popUpTo(Route.Home) { inclusive = true }
                     }
                 }
+
             )
         }
 
@@ -97,6 +110,30 @@ fun AppNavHost(
                         popUpTo(Route.Profile) { inclusive = true }
                     }
                 }
+            )
+        }
+
+        composable<TaskDetails> { backStackEntry ->
+            val route = backStackEntry.toRoute<TaskDetails>()
+
+            TaskRoute(
+                storyId = route.storyId,
+                navData=navData,
+                taskId = route.taskId,
+                onBack = {navController.popBackStack()}
+            )
+
+        }
+        composable<StoryDetails> { backStackEntry ->
+            val route = backStackEntry.toRoute<StoryDetails>()
+
+            StoryDetailsRoute(
+                storyId = route.storyId,
+                navData = navData,
+                onOpenTask = { storyId,taskId ->
+                    navController.navigate(TaskDetails(storyId,taskId))
+                },
+                onBack = { navController.popBackStack() }
             )
         }
     }

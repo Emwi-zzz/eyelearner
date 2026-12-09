@@ -46,7 +46,7 @@ import org.koin.compose.viewmodel.koinViewModel
 
 import amu.wmi.eyelearner.app.navigation.LabeledInputField
 import amu.wmi.eyelearner.app.navigation.UserIconAndUserName
-import amu.wmi.eyelearner.app.navigation.UserIconAndUserName
+
 import amu.wmi.eyelearner.app.theme.MenuCreature
 import amu.wmi.eyelearner.app.navigation.MenuType
 import amu.wmi.eyelearner.app.navigation.NavBar

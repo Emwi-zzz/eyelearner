@@ -31,5 +31,7 @@ data class Story(
     val semester: String,
     @Serializable(with = ColorSerializer::class)
     val color: Color,
-    val category: String = "Kurs"
+    val category: String = "Kurs",
+    val tasks : MutableList<Task> = mutableListOf()
 )
+

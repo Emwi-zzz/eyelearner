@@ -10,6 +10,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import org.koin.compose.viewmodel.koinViewModel
 import androidx.compose.ui.BiasAlignment
+import androidx.compose.foundation.clickable
 
 import amu.wmi.eyelearner.app.navigation.MenuType
 import amu.wmi.eyelearner.app.navigation.NavigationData
@@ -57,6 +58,7 @@ import androidx.compose.foundation.verticalScroll
 fun SearchStoriesRoute(
     navData: NavigationData,
     onLoggedOut: () -> Unit = {},
+    onOpenStory: (String) ->Unit,
     onNavigateToLogin: () -> Unit = onLoggedOut,
     viewModel: SearchStoriesViewModel = koinViewModel())
 {
@@ -81,7 +83,8 @@ fun SearchStoriesRoute(
         navData = profileNavData,
         state = state,
         onIntent = viewModel::handleIntent,
-        onNavigateToLogin = onNavigateToLogin
+        onNavigateToLogin = onNavigateToLogin,
+        onOpenStory = onOpenStory
     )
 }
 
@@ -90,6 +93,7 @@ fun SearchStoriesRoute(
 fun SearchStoresScreen(
     navData: NavigationData,
     state: SearchStoriesScreenState,
+    onOpenStory: (String) ->Unit,
     onIntent: (SearchStoriesIntent) -> Unit,
     onNavigateToLogin: () -> Unit = {}
 ) {
@@ -110,13 +114,16 @@ fun SearchStoresScreen(
                 )
             }
         ){
-            SearchBarAndResults(state)
+            SearchBarAndResults(
+                state=state,
+                onOpenStory = onOpenStory
+            )
         }
     }
 }
 
 @Composable
-fun SearchBarAndResults(state: SearchStoriesScreenState) {
+fun SearchBarAndResults(state: SearchStoriesScreenState,onOpenStory:(String)->Unit) {
     var query by remember { mutableStateOf("") }
     var selectedFilter by remember { mutableStateOf("Wszystkie") }
     var filterExpanded by remember { mutableStateOf(false) }
@@ -155,7 +162,7 @@ fun SearchBarAndResults(state: SearchStoriesScreenState) {
                             Text("Brak wyników. Spróbuj zmienić wyszukiwaną frazę.", modifier = Modifier.fillMaxWidth().padding(18.dp), color = theme.secondaryText_color)
                         } else {
                             results.forEachIndexed { index, item ->
-                                SearchResultRow(item)
+                                SearchResultRow(item=item, onClick = {onOpenStory(item.id)})
                                 if (index != results.lastIndex) Spacer(Modifier.height(2.dp))
                             }
                         }
@@ -168,10 +175,10 @@ fun SearchBarAndResults(state: SearchStoriesScreenState) {
 }
 
 @Composable
-private fun SearchResultRow(item: Story) {
+private fun SearchResultRow(item: Story, onClick: ()->Unit) {
     val theme = LocalThemeManager.current.appTheme
     Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).padding(horizontal = 8.dp, vertical = 9.dp),
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).padding(horizontal = 8.dp, vertical = 9.dp).clickable(onClick = onClick),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(item.name, modifier = Modifier.weight(1f), color = theme.text_color, style = LocalThemeManager.current.getTextFont(fontSize = 16.sp), maxLines = 1, overflow = TextOverflow.Ellipsis)

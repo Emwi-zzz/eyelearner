@@ -21,4 +21,8 @@ sealed interface Route {
 
 }
 
+@Serializable
+data class StoryDetails (val storyId: String):Route
 
+@Serializable
+data class TaskDetails (val storyId: String, val taskId: String) : Route
