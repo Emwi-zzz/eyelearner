@@ -14,10 +14,6 @@ import kotlinx.coroutines.launch
 
 
 data class ProfileScreenState(
-    val session: Session? = null,
-    val isLoading: Boolean = false,
-    val isLoggedOut: Boolean = false,
-
     val isEditing: Boolean = false,
     val editedUsername: String = "User",
     val editedAvatarUri: String? = null,   // was Uri?
@@ -27,8 +23,6 @@ data class ProfileScreenState(
 )
 
 sealed interface ProfileIntent {
-    data object Logout : ProfileIntent
-
     data object StartEditing : ProfileIntent
     data object CancelEditing : ProfileIntent
     data class UpdateUsername(val name: String) : ProfileIntent
@@ -37,8 +31,6 @@ sealed interface ProfileIntent {
 }
 
 class ProfileViewModel(
-    private val observeSessionUseCase: ObserveSessionUseCase,
-    private val logoutUseCase: LogoutUseCase,
     private val userRepository: UserRepository
 ) : ViewModel() {
     val defaultUserId = "1"
@@ -48,12 +40,6 @@ class ProfileViewModel(
 
     init {
         // Session
-        viewModelScope.launch {
-            observeSessionUseCase().collect { session ->
-                _state.update { it.copy(session = session) }
-            }
-        }
-
         // User
         viewModelScope.launch {
             var user = userRepository.getUser(defaultUserId)          // suspend or not, depending on your repo
@@ -77,8 +63,6 @@ class ProfileViewModel(
 
     fun handleIntent(intent: ProfileIntent) {
         when (intent) {
-            is ProfileIntent.Logout -> viewModelScope.launch { logout() }
-
             is ProfileIntent.StartEditing -> {
                 _state.update {
                     it.copy(
@@ -132,16 +116,6 @@ class ProfileViewModel(
         }
         catch (e: Exception) {
             _state.update { it.copy(isSaving = false) }
-        }
-    }
-
-    private suspend fun logout() {
-        _state.update { it.copy(isLoading = true) }
-        try {
-            logoutUseCase()
-        }
-        finally {
-            _state.update { it.copy(isLoading = false, isLoggedOut = true) }
         }
     }
 }

@@ -6,7 +6,8 @@ enum class ResourceType{
     TITLE,
     HEADER,
     TEXT,
-    INPUT_FIELD}
+    INPUT_FIELD
+}
 @Serializable
 data class Resource (
     val type: ResourceType,

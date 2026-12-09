@@ -43,25 +43,14 @@ import androidx.compose.ui.text.style.TextAlign
 
 fun TaskRoute(
     storyId: String,
-    navData: NavigationData,
     taskId: String,
     onBack: () ->Unit,
     viewModel: TaskViewModel = koinViewModel()
 ){
     val state by viewModel.state.collectAsState()
 
-    LaunchedEffect(storyId, taskId){
-        viewModel.loadTask(storyId, taskId)
-    }
-    val profileNavData = navData.copy(
-        onLoggedOut = navData.onLoggedOut,
-        profileName = state.user.userName,
-        profileAvatarUrl = state.user.avatarUri
-    )
-
     TaskScreen(
         state= state,
-        navData= profileNavData,
         onAnswerChange = viewModel::updateAnswer,
         onBack = onBack,
         onSaveAnswer = viewModel::saveAnswer
@@ -71,7 +60,6 @@ fun TaskRoute(
 @Composable
 fun TaskScreen(
     state: TaskScreenState,
-    navData: NavigationData,
     onAnswerChange: (Int, String) ->Unit,
     onBack:()->Unit,
     onSaveAnswer: () -> Unit,
@@ -79,130 +67,120 @@ fun TaskScreen(
     val themeManager = LocalThemeManager.current
     val theme = themeManager.appTheme
     Box(modifier = Modifier.fillMaxSize()){
-        GenericMenu(
-            navData = navData,
-            openedMenu = MenuType.myStories,
-            userName = navData.profileName,
-            creature = {
-                MenuCreature(
-                    heightMin = 0.290f,
-                    heightMax = 0.3f,
-                    modifier = Modifier.align(Alignment.BottomEnd)
-                )
-            }
+
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 20.dp, vertical = 18.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Column(
+            Card(
                 modifier = Modifier
-                    .fillMaxSize()
-                    .verticalScroll(rememberScrollState())
-                    .padding(horizontal = 20.dp, vertical = 18.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally
+                    .widthIn(max = 920.dp)
+                    .fillMaxWidth(),
+
+                shape = RoundedCornerShape(18.dp),
+                colors = CardDefaults.cardColors(
+                    containerColor = theme.mainPanel_color
+                )
             ) {
-                Card(
-                    modifier = Modifier
-                        .widthIn(max = 920.dp)
-                        .fillMaxWidth(),
-
-                    shape = RoundedCornerShape(18.dp),
-                    colors = CardDefaults.cardColors(
-                        containerColor = theme.mainPanel_color
-                    )
+                Column(
+                    modifier = Modifier.padding(horizontal=10.dp,vertical =20.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    Column(
-                        modifier = Modifier.padding(horizontal=10.dp,vertical =20.dp),
-                        verticalArrangement = Arrangement.spacedBy(12.dp)
-                    ) {
 
-                        TextButton(onClick = onBack) {
-                            Text(
-                                "Powrót",
-                                style = themeManager.getTextFont(color = theme.text_color)
-                            )
-                        }
+                    TextButton(onClick = onBack) {
+                        Text(
+                            "Powrót",
+                            style = themeManager.getTextFont(color = theme.text_color)
+                        )
                     }
+                }
 
 
-                    Column(
-                        modifier =Modifier.padding(20.dp)
-                    ) {
-                        when {
-                            state.isLoading -> Text(
-                                "Ładowanie zadania…",
-                                style = themeManager.getTextFont(color = theme.text_color)
-                            )
+                Column(
+                    modifier =Modifier.padding(20.dp)
+                ) {
+                    when {
+                        state.errorMessage != null -> Text(
+                            state.errorMessage,
+                            style = themeManager.getTextFont(color = theme.text_color)
+                        )
 
-                            state.errorMessage != null -> Text(
-                                state.errorMessage,
-                                style = themeManager.getTextFont(color = theme.text_color)
-                            )
-
-                            state.task != null -> {
-                                state.task.resources.forEachIndexed { index, resource ->
-                                    when (resource.type) {
-                                        ResourceType.TITLE -> Text(
-                                            text = resource.value,
-                                            modifier = Modifier.fillMaxWidth(),
-                                            textAlign = TextAlign.Center,
-                                            style = themeManager.getTitleFont(
-                                                color = theme.mainText_color,
-                                                fontSize = 28.sp
-                                            )
+                        state.task != null -> {
+                            state.task.resources.forEachIndexed { index, resource ->
+                                when (resource.type) {
+                                    ResourceType.TITLE -> Text(
+                                        text = resource.value,
+                                        modifier = Modifier.fillMaxWidth(),
+                                        textAlign = TextAlign.Center,
+                                        style = themeManager.getTitleFont(
+                                            color = theme.mainText_color,
+                                            fontSize = 28.sp
                                         )
+                                    )
 
-                                        ResourceType.HEADER -> Text(
-                                            resource.value,
-                                            style = themeManager.getTitleFont(
-                                                color = theme.text_color,
-                                                fontSize = 100.sp
-                                            )
+                                    ResourceType.HEADER -> Text(
+                                        resource.value,
+                                        style = themeManager.getTitleFont(
+                                            color = theme.text_color,
+                                            fontSize = 100.sp
                                         )
+                                    )
 
-                                        ResourceType.TEXT -> Text(
-                                            text=resource.value,
-                                            modifier = Modifier.padding(top = 30.dp),
-                                            style = themeManager.getTextFont(
-                                                color = LocalThemeManager.current.appTheme.secondaryText_color,
-                                                fontSize = 30.sp
-                                            )
+                                    ResourceType.TEXT -> Text(
+                                        text=resource.value,
+                                        modifier = Modifier.padding(top = 30.dp),
+                                        style = themeManager.getTextFont(
+                                            color = LocalThemeManager.current.appTheme.secondaryText_color,
+                                            fontSize = 30.sp
                                         )
+                                    )
 
-                                        ResourceType.INPUT_FIELD -> OutlinedTextField(
-                                            value = state.answers[index].orEmpty(),
-                                            onValueChange = { onAnswerChange(index, it) },
-                                            textStyle = themeManager.getTitleFont(
-                                                color = theme.secondaryText_color
-                                            ),
-                                            label = { Text(text=resource.value, style = themeManager.getTextFont(color = theme.secondaryText_color)) },
-                                            modifier = Modifier.fillMaxWidth(),
-                                        )
-                                    }
-
-                                    Spacer(Modifier.height(4.dp))
-                                }
-                                Button(
-                                    onClick = onSaveAnswer,
-                                    modifier = Modifier.fillMaxWidth().padding(top=20.dp)
-                                ) {
-                                    Text("Zapisz odpowiedź", style = themeManager.getTitleFont())
-                                }
-
-                                if (state.isAnswerSaved) {
-                                    Text(
-                                        text = "Odpowiedź została zapisana.",
-                                        style = themeManager.getTextFont(color = theme.text_color)
+                                    ResourceType.INPUT_FIELD -> OutlinedTextField(
+                                        value = state.answers[index].orEmpty(),
+                                        onValueChange = { onAnswerChange(index, it) },
+                                        textStyle = themeManager.getTitleFont(
+                                            color = theme.secondaryText_color
+                                        ),
+                                        label = { Text(text=resource.value, style = themeManager.getTextFont(color = theme.secondaryText_color)) },
+                                        modifier = Modifier.fillMaxWidth(),
                                     )
                                 }
-                                Button(
-                                    onClick = {},
-                                    modifier = Modifier.fillMaxWidth().padding(top=20.dp)
-                                ) {
-                                    Text("Zakończ", style = themeManager.getTitleFont())
-                                }
 
+                                Spacer(Modifier.height(4.dp))
                             }
-                        }
+                            Button(
+                                onClick = onSaveAnswer,
+                                modifier = Modifier.fillMaxWidth().padding(top=20.dp)
+                            ) {
+                                Text("Zapisz odpowiedź", style = themeManager.getTitleFont())
+                            }
 
-                    }}}
+                            if (state.isAnswerSaved) {
+                                Text(
+                                    text = "Odpowiedź została zapisana.",
+                                    style = themeManager.getTextFont(color = theme.text_color)
+                                )
+                            }
+                            Button(
+                                onClick = {},
+                                modifier = Modifier.fillMaxWidth().padding(top=20.dp)
+                            ) {
+                                Text("Zakończ", style = themeManager.getTitleFont())
+                            }
+
+                        }
+                    }
                 }
+            }
         }
+
+        MenuCreature(
+            heightMin = 0.290f,
+            heightMax = 0.3f,
+            modifier = Modifier.align(Alignment.BottomEnd)
+        )
+    }
 }

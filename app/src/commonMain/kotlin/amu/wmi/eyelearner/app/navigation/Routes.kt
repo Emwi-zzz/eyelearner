@@ -4,6 +4,9 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 sealed interface Route {
+
+    @Serializable
+    object Navigable : Route
     @Serializable
     data object Login : Route
     @Serializable

@@ -141,11 +141,13 @@ fun NavBar(
     otherMenuColor: Color,
 ) {
     var profileMenuExpanded by remember { mutableStateOf(false) }
+    val theme: ThemeManager = LocalThemeManager.current
 
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .fillMaxHeight(1f / 12f)
+//            .background(LocalThemeManager.current.creatureTheme.body_color)
             .background(LocalThemeManager.current.appTheme.mainPanel_color)
             .padding(horizontal = 24.dp),
         verticalAlignment = Alignment.CenterVertically,

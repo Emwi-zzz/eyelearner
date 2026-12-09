@@ -21,7 +21,6 @@ data class StoryDetailsScreenState(
     val isLoading: Boolean = false,
     val story: Story? = null,
     val errorMessage: String? = null,
-    val user:User = User()
 
 )
 
@@ -31,12 +30,7 @@ class StoryDetailsViewModel(val storyRepository : StoryRepository,private val us
     private val _state = MutableStateFlow(StoryDetailsScreenState())
     val state = _state.asStateFlow()
 
-    init {
-        viewModelScope.launch {
-            val user = userRepository.getUser("1")
-            _state.update {it.copy(user=user?: User())}
-        }
-    }
+    init {}
 
     fun loadStory(storyId:String){
         viewModelScope.launch {

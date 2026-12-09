@@ -38,12 +38,9 @@ import androidx.compose.ui.unit.sp
 import org.koin.compose.viewmodel.koinViewModel
 
 
-
-
 @Composable
 fun StoryDetailsRoute(
     storyId: String,
-    navData: NavigationData,
     onOpenTask: (String, String) -> Unit,
     onBack: () -> Unit,
     viewModel: StoryDetailsViewModel = koinViewModel()
@@ -54,14 +51,7 @@ fun StoryDetailsRoute(
         viewModel.loadStory(storyId)
     }
 
-    val profileNavData = navData.copy(
-        onLoggedOut = navData.onLoggedOut,
-        profileName = state.user.userName,
-        profileAvatarUrl = state.user.avatarUri
-    )
-
     StoryScreen(
-        navData = profileNavData,
         state = state,
         onOpenTask = onOpenTask,
         onBack = onBack
@@ -70,7 +60,6 @@ fun StoryDetailsRoute(
 
 @Composable
 fun StoryScreen(
-    navData: NavigationData,
     state: StoryDetailsScreenState,
     onOpenTask: (String, String) -> Unit,
     onBack: () -> Unit
@@ -78,18 +67,13 @@ fun StoryScreen(
     val themeManager = LocalThemeManager.current
     val theme = themeManager.appTheme
     Box(modifier = Modifier.fillMaxSize()){
-    GenericMenu(
-        navData = navData,
-        openedMenu = MenuType.myStories,
-        userName = navData.profileName,
-        creature = {
-            MenuCreature(
-                heightMin = 0.290f,
-                heightMax = 0.3f,
-                modifier = Modifier.align(Alignment.BottomEnd)
-            )
-        }
-    ) {
+
+        MenuCreature(
+            heightMin = 0.290f,
+            heightMax = 0.3f,
+            modifier = Modifier.align(Alignment.BottomEnd)
+        )
+
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -142,8 +126,9 @@ fun StoryScreen(
                 }
             }
         }
+
     }
-}}
+}
 
 @Composable
 private fun StoryContent(
