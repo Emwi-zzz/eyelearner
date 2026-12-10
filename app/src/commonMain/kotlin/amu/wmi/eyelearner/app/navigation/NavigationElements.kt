@@ -3,6 +3,10 @@ package amu.wmi.eyelearner.app.navigation
 //region imports
 import amu.wmi.eyelearner.app.auth.presentation.profile.ProfileIntent
 import amu.wmi.eyelearner.app.auth.presentation.profile.ProfileScreenState
+import amu.wmi.eyelearner.app.repository.resource.GetFromJson
+import amu.wmi.eyelearner.app.repository.resource.Resource
+import amu.wmi.eyelearner.app.repository.resource.ResourceType
+import amu.wmi.eyelearner.app.repository.resource.Resources
 import amu.wmi.eyelearner.app.theme.Background
 import amu.wmi.eyelearner.app.theme.LocalThemeManager
 import amu.wmi.eyelearner.app.theme.MenuCreature
@@ -57,8 +61,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.unit.TextUnit
 //endregion
@@ -461,6 +467,71 @@ fun NavBar(
 }
 
 //endregion
+
+
+//#region Resources
+@Composable
+fun GenerateResource(resource : Resource){
+    when (resource.type) {
+
+        ResourceType.TITLE -> Text(
+            text = resource.value,
+            modifier = Modifier.fillMaxWidth(),
+            textAlign = TextAlign.Center,
+            style = LocalThemeManager.current.getTitleFont(
+                color = LocalThemeManager.current.appTheme.mainText_color,
+                fontSize = 28.sp
+            )
+        )
+
+        ResourceType.HEADER -> Text(
+            resource.value,
+            style = LocalThemeManager.current.getTitleFont(
+                color = LocalThemeManager.current.appTheme.text_color,
+                fontSize = 100.sp
+            )
+        )
+
+        ResourceType.TEXT -> Text(
+            text=resource.value,
+            modifier = Modifier.padding(top = 30.dp),
+            style = LocalThemeManager.current.getTextFont(
+                color = LocalThemeManager.current.appTheme.secondaryText_color,
+                fontSize = 30.sp
+            )
+        )
+
+        ResourceType.INPUT_FIELD -> OutlinedTextField(
+            value = "",
+            onValueChange = { },
+            textStyle = LocalThemeManager.current.getTitleFont(
+                color = LocalThemeManager.current.appTheme.secondaryText_color
+            ),
+            label = { Text(text=resource.value, style = LocalThemeManager.current.getTextFont(color = LocalThemeManager.current.appTheme.secondaryText_color)) },
+            modifier = Modifier.fillMaxWidth(),
+        )
+
+        ResourceType.BUTTON -> {
+            Button(
+                onClick = {},
+                modifier = Modifier.fillMaxWidth().padding(top=20.dp)
+            ) {
+                Text(resource.value, style = LocalThemeManager.current.getTitleFont())
+            }
+        }
+
+        ResourceType.RESOURCES -> {
+
+            val resources : Resources = GetFromJson<Resources>(resource)
+
+            for (resource in resources.resources)
+                GenerateResource(resource)
+        }
+
+    }
+}
+//#endregion
+
 
 
 

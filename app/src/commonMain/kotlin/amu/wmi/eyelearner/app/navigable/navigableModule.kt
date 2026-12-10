@@ -7,7 +7,6 @@ import amu.wmi.eyelearner.app.auth.data.remote.AuthRemoteDataSourceImpl
 import amu.wmi.eyelearner.app.auth.data.repository.SessionRepositoryImpl
 import amu.wmi.eyelearner.app.auth.domain.repository.SessionRepository
 import amu.wmi.eyelearner.app.auth.presentation.profile.ProfileViewModel
-import amu.wmi.eyelearner.app.core.network.HttpClientFactory
 import amu.wmi.eyelearner.app.repository.story.StoryLocalDataSource
 import amu.wmi.eyelearner.app.repository.story.StoryLocalDataSourceImpl
 import amu.wmi.eyelearner.app.repository.story.StoryRepository
@@ -16,14 +15,17 @@ import amu.wmi.eyelearner.app.repository.user.UserRepository_ImplLocal
 import amu.wmi.eyelearner.app.repository.story.StoryRepository_ImplLocal
 import amu.wmi.eyelearner.app.repository.user.UserLocalDataSource
 import amu.wmi.eyelearner.app.repository.user.UserLocalDataSourceImpl
-import io.ktor.client.HttpClient
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
 import amu.wmi.eyelearner.app.home.HomeViewModel
+import amu.wmi.eyelearner.app.repository.resource.ResourceLocalDataSource
+import amu.wmi.eyelearner.app.repository.resource.ResourceLocalDataSourceImpl
+import amu.wmi.eyelearner.app.repository.resource.ResourceRepository
+import amu.wmi.eyelearner.app.repository.resource.ResourceRepository_ImplLocal
 import amu.wmi.eyelearner.app.stories.MyStoriesViewModel
 import amu.wmi.eyelearner.app.stories.SearchStoriesViewModel
 import amu.wmi.eyelearner.app.stories.StoryDetailsViewModel
-import amu.wmi.eyelearner.app.stories.TaskViewModel
+import amu.wmi.eyelearner.app.tasks.TaskViewModel
 
 val navigableModule = module {
     single<AuthRemoteDataSource> { AuthRemoteDataSourceImpl(get()) }
@@ -36,6 +38,9 @@ val navigableModule = module {
 
     single<StoryLocalDataSource> { StoryLocalDataSourceImpl() }
     single<StoryRepository> { StoryRepository_ImplLocal(get()) }
+
+    single<ResourceLocalDataSource> { ResourceLocalDataSourceImpl() }
+    single<ResourceRepository> { ResourceRepository_ImplLocal(get()) }
 
 
     viewModel<NavigableViewModel> {

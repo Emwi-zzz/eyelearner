@@ -5,14 +5,9 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import amu.wmi.eyelearner.app.repository.story.StoryRepository
 import amu.wmi.eyelearner.app.repository.story.Story
-import amu.wmi.eyelearner.app.repository.story.Task
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.update
-import kotlinx.coroutines.launch
-import amu.wmi.eyelearner.app.repository.user.User
 import amu.wmi.eyelearner.app.repository.user.UserRepository
 
 

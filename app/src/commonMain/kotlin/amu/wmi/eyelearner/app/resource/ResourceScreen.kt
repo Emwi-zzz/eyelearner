@@ -1,8 +1,6 @@
-package amu.wmi.eyelearner.app.stories
+package amu.wmi.eyelearner.app.resource
 
 import amu.wmi.eyelearner.app.repository.story.StoryRepository
-import amu.wmi.eyelearner.app.repository.story.Task
-import amu.wmi.eyelearner.app.repository.user.User
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -12,17 +10,15 @@ import kotlinx.coroutines.launch
 
 import amu.wmi.eyelearner.app.repository.user.UserRepository
 
-data class TaskScreenState(
-    val task: Task? = null,
-    val answers:Map<Int,String> = emptyMap(),
+data class ResourceScreenState(
+    val userInput:Map<Int,String> = emptyMap(),
     val errorMessage: String? = null,
     val isAnswerSaved:Boolean = false,
 )
 
-class TaskViewModel(
-    private val storyRepository: StoryRepository, private val userRepository: UserRepository
-) : ViewModel() {
-    private val _state = MutableStateFlow(TaskScreenState())
+class ResourceViewModel(private val storyRepository: StoryRepository, private val userRepository: UserRepository) : ViewModel() {
+
+    private val _state = MutableStateFlow(ResourceScreenState())
     val state = _state.asStateFlow()
 
 
@@ -31,7 +27,7 @@ class TaskViewModel(
             _state.update {
                 it.copy(task = null, errorMessage = null, answers = emptyMap(),isAnswerSaved=false)
             }
-            val task = storyRepository.getTask(storyId, taskId)
+//            val task = storyRepository.getTask(storyId, taskId)
 
             _state.update {
                 it.copy(

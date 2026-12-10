@@ -9,69 +9,29 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import org.koin.compose.viewmodel.koinViewModel
-import androidx.compose.ui.BiasAlignment
 
 //my imports
 
 import amu.wmi.eyelearner.app.navigation.NavigationData
 import amu.wmi.eyelearner.app.navigation.MenuType
-import amu.wmi.eyelearner.app.theme.MenuCreature
 import androidx.compose.foundation.layout.Box
-import amu.wmi.eyelearner.app.home.HomeIntent
-import amu.wmi.eyelearner.app.home.HomeViewModel
-import androidx.navigation.NavHost
 import amu.wmi.eyelearner.app.navigation.Route
 import amu.wmi.eyelearner.app.navigation.StoryDetails
 import amu.wmi.eyelearner.app.navigation.TaskDetails
-import amu.wmi.eyelearner.app.auth.presentation.login.LoginRoute
-import amu.wmi.eyelearner.app.auth.presentation.profile.ProfileRoute
 import amu.wmi.eyelearner.app.auth.presentation.profile.ProfileRoute
 import amu.wmi.eyelearner.app.stories.StoryDetailsRoute
 
-import amu.wmi.eyelearner.app.auth.presentation.profile.ProfileViewModel
-import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import amu.wmi.eyelearner.app.auth.presentation.profile.ProfileIntent
 import amu.wmi.eyelearner.app.home.HomeRoute
 import amu.wmi.eyelearner.app.stories.MyStoriesRoute
-import amu.wmi.eyelearner.app.stories.MyStoriesScreen
 import amu.wmi.eyelearner.app.stories.SearchStoriesRoute
-import amu.wmi.eyelearner.app.stories.MyStoriesScreen
 import androidx.navigation.toRoute
-import amu.wmi.eyelearner.app.stories.TaskRoute
-import androidx.navigation.compose.navigation
+import amu.wmi.eyelearner.app.tasks.TaskRoute
 import androidx.compose.runtime.remember
-import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavBackStackEntry
-import org.koin.compose.viewmodel.koinViewModel
-import amu.wmi.eyelearner.app.navigable.NavigableViewModel
-import amu.wmi.eyelearner.app.navigable.NavigableIntent
-import amu.wmi.eyelearner.app.navigable.NavigableRoute
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
 import androidx.compose.foundation.layout.padding
-import amu.wmi.eyelearner.app.auth.presentation.profile.ProfileRoute
-import amu.wmi.eyelearner.app.home.HomeRoute
-import amu.wmi.eyelearner.app.stories.MyStoriesRoute
-import amu.wmi.eyelearner.app.stories.SearchStoriesRoute
-import amu.wmi.eyelearner.app.stories.StoryDetailsRoute
-import amu.wmi.eyelearner.app.stories.TaskRoute
-import amu.wmi.eyelearner.app.theme.MenuCreature
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
-import androidx.navigation.compose.NavHost
-import androidx.navigation.compose.composable
-import androidx.navigation.compose.rememberNavController
-import androidx.navigation.toRoute
-import org.koin.compose.viewmodel.koinViewModel
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.compose.currentBackStackEntryAsState
@@ -160,7 +120,6 @@ fun NavigableScreen(
     userName: String,
     openMenu: MenuType,
     content: @Composable (PaddingValues) -> Unit,
-
 ) {
     Box(modifier = Modifier.fillMaxSize()) {
         GenericMenu(
@@ -172,7 +131,6 @@ fun NavigableScreen(
         }
     }
 }
-
 
 
 private fun menuTypeOf(entry: NavBackStackEntry?): MenuType {
