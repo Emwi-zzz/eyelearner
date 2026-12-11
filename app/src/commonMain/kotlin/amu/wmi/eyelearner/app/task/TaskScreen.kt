@@ -45,6 +45,7 @@ fun TaskRoute(
 ){
     val state by viewModel.state.collectAsState()
 
+
     TaskScreen(
         state= state,
         onAnswerChange = viewModel::updateAnswer,
@@ -62,6 +63,7 @@ fun TaskScreen(
 ){
     val themeManager = LocalThemeManager.current
     val theme = themeManager.appTheme
+
     Box(modifier = Modifier.fillMaxSize()){
 
         Column(
@@ -98,81 +100,8 @@ fun TaskScreen(
                 Column(
                     modifier =Modifier.padding(20.dp)
                 ) {
-                    when {
-                        state.errorMessage != null -> Text(
-                            state.errorMessage,
-                            style = themeManager.getTextFont(color = theme.text_color)
-                        )
-
-                        state.task != null -> {
-                            state.task.resources.forEachIndexed {
-
-                                index, resource ->
-                                when (resource.type) {
-                                    ResourceType.TITLE -> Text(
-                                        text = resource.value,
-                                        modifier = Modifier.fillMaxWidth(),
-                                        textAlign = TextAlign.Center,
-                                        style = themeManager.getTitleFont(
-                                            color = theme.mainText_color,
-                                            fontSize = 28.sp
-                                        )
-                                    )
-
-                                    ResourceType.HEADER -> Text(
-                                        resource.value,
-                                        style = themeManager.getTitleFont(
-                                            color = theme.text_color,
-                                            fontSize = 100.sp
-                                        )
-                                    )
-
-                                    ResourceType.TEXT -> Text(
-                                        text=resource.value,
-                                        modifier = Modifier.padding(top = 30.dp),
-                                        style = themeManager.getTextFont(
-                                            color = LocalThemeManager.current.appTheme.secondaryText_color,
-                                            fontSize = 30.sp
-                                        )
-                                    )
-
-                                    ResourceType.INPUT_FIELD -> OutlinedTextField(
-                                        value = state.answers[index].orEmpty(),
-                                        onValueChange = { onAnswerChange(index, it) },
-                                        textStyle = themeManager.getTitleFont(
-                                            color = theme.secondaryText_color
-                                        ),
-                                        label = { Text(text=resource.value, style = themeManager.getTextFont(color = theme.secondaryText_color)) },
-                                        modifier = Modifier.fillMaxWidth(),
-                                    )
-                                }
-
-                                Spacer(Modifier.height(4.dp))
-                            }
 
 
-                            Button(
-                                onClick = onSaveAnswer,
-                                modifier = Modifier.fillMaxWidth().padding(top=20.dp)
-                            ) {
-                                Text("Zapisz odpowiedź", style = themeManager.getTitleFont())
-                            }
-
-                            if (state.isAnswerSaved) {
-                                Text(
-                                    text = "Odpowiedź została zapisana.",
-                                    style = themeManager.getTextFont(color = theme.text_color)
-                                )
-                            }
-                            Button(
-                                onClick = {},
-                                modifier = Modifier.fillMaxWidth().padding(top=20.dp)
-                            ) {
-                                Text("Zakończ", style = themeManager.getTitleFont())
-                            }
-
-                        }
-                    }
                 }
             }
         }

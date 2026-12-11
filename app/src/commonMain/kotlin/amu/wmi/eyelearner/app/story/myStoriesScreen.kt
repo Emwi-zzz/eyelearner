@@ -174,7 +174,7 @@ fun MyStoriesScreen(
                 colors = CardDefaults.cardColors(containerColor = theme.secondaryPanel_color)
         ) {
                 Column(Modifier.fillMaxWidth().padding(9.dp)) {
-                    Box(Modifier.fillMaxWidth().height(92.dp).clip(RoundedCornerShape(10.dp)).background(story.color))
+                    Box(Modifier.fillMaxWidth().height(92.dp).clip(RoundedCornerShape(10.dp)).background(story.color.toComposeColor()))
                     Spacer(Modifier.height(7.dp))
                     Text(story.name, color = theme.text_color, style = LocalThemeManager.current.getTextFont(fontSize = 13.sp), maxLines = 2, overflow = TextOverflow.Ellipsis, minLines = 2)
                     Spacer(Modifier.height(5.dp))

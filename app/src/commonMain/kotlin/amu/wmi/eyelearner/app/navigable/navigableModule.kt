@@ -22,9 +22,11 @@ import amu.wmi.eyelearner.app.repository.resource.ResourceLocalDataSource
 import amu.wmi.eyelearner.app.repository.resource.ResourceLocalDataSourceImpl
 import amu.wmi.eyelearner.app.repository.resource.ResourceRepository
 import amu.wmi.eyelearner.app.repository.resource.ResourceRepository_ImplLocal
-import amu.wmi.eyelearner.app.resource.ResourceViewModel
 import amu.wmi.eyelearner.app.story.MyStoriesViewModel
 import amu.wmi.eyelearner.app.story.SearchStoriesViewModel
+import amu.wmi.eyelearner.app.story.StoryViewModel
+import amu.wmi.eyelearner.app.task.TaskViewModel
+
 //import amu.wmi.eyelearner.app.stories.StoryDetailsViewModel
 //import amu.wmi.eyelearner.app.tasks.TaskViewModel
 
@@ -44,6 +46,8 @@ val navigableModule = module {
     single<ResourceRepository> { ResourceRepository_ImplLocal(get()) }
 
 
+
+
     viewModel<NavigableViewModel> {
         NavigableViewModel(
             observeSessionUseCase = get(),
@@ -56,14 +60,13 @@ val navigableModule = module {
 
     viewModel<HomeViewModel> { HomeViewModel() }
 
-    viewModel<MyStoriesViewModel> {
-        MyStoriesViewModel(
-            userRepository = get(), storyRepository = get()) }
+    viewModel<MyStoriesViewModel> { MyStoriesViewModel(userRepository = get(), storyRepository = get()) }
 
     viewModel<SearchStoriesViewModel> { SearchStoriesViewModel(userRepository = get(), storyRepository = get()) }
 
-    viewModel<ResourceViewModel> { ResourceViewModel(userRepository = get(), storyRepository = get(), resourceRepository = get()) }
-//    viewModel<StoryDetailsViewModel> { StoryDetailsViewModel(storyRepository = get(), userRepository = get()) }
+    viewModel<StoryViewModel> { StoryViewModel(storyRepository = get(), userRepository = get(), resourceRepository = get()) }
+
+    viewModel<TaskViewModel> { TaskViewModel(storyRepository = get(), userRepository = get(), resourceRepository = get()) }
 
 
 }

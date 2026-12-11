@@ -1,15 +1,11 @@
 package amu.wmi.eyelearner.app.navigation
 
 //region imports
-import amu.wmi.eyelearner.app.auth.presentation.profile.ProfileIntent
-import amu.wmi.eyelearner.app.auth.presentation.profile.ProfileScreenState
 import amu.wmi.eyelearner.app.repository.resource.GetFromJson
 import amu.wmi.eyelearner.app.repository.resource.Resource
 import amu.wmi.eyelearner.app.repository.resource.ResourceType
-import amu.wmi.eyelearner.app.repository.resource.Resources
 import amu.wmi.eyelearner.app.theme.Background
 import amu.wmi.eyelearner.app.theme.LocalThemeManager
-import amu.wmi.eyelearner.app.theme.MenuCreature
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -49,24 +45,22 @@ import androidx.compose.ui.layout.ContentScale
 import coil3.compose.AsyncImage
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 
 
 //my imports
 import amu.wmi.eyelearner.app.theme.ThemeManager
-import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.ui.BiasAlignment
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.TextField
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.TextUnit
+import kotlinx.serialization.Serializable
+
 //endregion
 
 
@@ -471,66 +465,153 @@ fun NavBar(
 
 //#region Resources
 @Composable
+fun GenerateResources(resources : List<Resource>){
+    Column(verticalArrangement = Arrangement.spacedBy(1.dp))
+        for (resource in resources)
+            GenerateResource(resource)
+}
+
+@Composable
 fun GenerateResource(resource : Resource){
+
+//    Text(
+//        text = resource.value,
+//        modifier = Modifier.fillMaxWidth(),
+//        textAlign = TextAlign.Center,
+//        style = LocalThemeManager.current.getTextFont()
+//    )
+
     when (resource.type) {
 
-        ResourceType.TITLE -> Text(
-            text = resource.value,
-            modifier = Modifier.fillMaxWidth(),
-            textAlign = TextAlign.Center,
-            style = LocalThemeManager.current.getTitleFont(
-                color = LocalThemeManager.current.appTheme.mainText_color,
-                fontSize = 28.sp
-            )
-        )
+        ResourceType.TITLE -> {
+            val res : Resource.Title = GetFromJson<Resource.Title>(resource)
 
-        ResourceType.HEADER -> Text(
-            resource.value,
-            style = LocalThemeManager.current.getTitleFont(
-                color = LocalThemeManager.current.appTheme.text_color,
-                fontSize = 100.sp
+            Text(
+                text = res.title,
+                modifier = Modifier.fillMaxWidth(),
+                textAlign = TextAlign.Center,
+                style = LocalThemeManager.current.getTitleFont(
+                    color = LocalThemeManager.current.getThemeColor(res.textColor),
+                    fontSize = res.textSize.sp,
+                    fontWeight = FontWeight.Bold
+                )
             )
-        )
+        }
 
-        ResourceType.TEXT -> Text(
-            text=resource.value,
-            modifier = Modifier.padding(top = 30.dp),
-            style = LocalThemeManager.current.getTextFont(
-                color = LocalThemeManager.current.appTheme.secondaryText_color,
-                fontSize = 30.sp
+        ResourceType.HEADER -> {
+            val res : Resource.Header = GetFromJson<Resource.Header>(resource)
+
+            Text(
+                text=res.header,
+                style = LocalThemeManager.current.getTitleFont(
+                    color = LocalThemeManager.current.getThemeColor(res.textColor),
+                    fontSize = res.textSize.sp,
+                    fontWeight = FontWeight.Bold
+
+                )
             )
-        )
+        }
 
-        ResourceType.INPUT_FIELD -> OutlinedTextField(
-            value = "",
-            onValueChange = { },
-            textStyle = LocalThemeManager.current.getTitleFont(
-                color = LocalThemeManager.current.appTheme.secondaryText_color
-            ),
-            label = { Text(text=resource.value, style = LocalThemeManager.current.getTextFont(color = LocalThemeManager.current.appTheme.secondaryText_color)) },
-            modifier = Modifier.fillMaxWidth(),
-        )
+        ResourceType.TEXT -> {
+            val res : Resource.Text = GetFromJson<Resource.Text>(resource)
+
+            Text(
+                text=res.text,
+                modifier = Modifier.padding(top = 30.dp),
+                style = LocalThemeManager.current.getTextFont(
+                    color = LocalThemeManager.current.getThemeColor(res.textColor),
+                    fontSize = res.textSize.sp
+                )
+            )
+        }
+
+        ResourceType.INPUT_FIELD -> {
+            val res : Resource.InputField = GetFromJson<Resource.InputField>(resource)
+
+            TextField(
+                value = res.placeHolderText,
+                onValueChange = { },
+                textStyle = LocalThemeManager.current.getTitleFont(
+                    color = LocalThemeManager.current.getThemeColor(res.textColor),
+                ),
+                label = { Text(text=resource.value, style = LocalThemeManager.current.getTextFont(color = LocalThemeManager.current.appTheme.secondaryText_color)) },
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
 
         ResourceType.BUTTON -> {
+            val res : Resource.Button = GetFromJson<Resource.Button>(resource)
+
             Button(
                 onClick = {},
-                modifier = Modifier.fillMaxWidth().padding(top=20.dp)
+                modifier = Modifier.fillMaxWidth().padding(top=20.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = LocalThemeManager.current.getThemeColor(res.buttonColor),
+                    contentColor = LocalThemeManager.current.getThemeColor(res.textColor))
             ) {
-                Text(resource.value, style = LocalThemeManager.current.getTitleFont())
+                Text(
+                    text = res.buttonText,
+                    style = LocalThemeManager.current.getTitleFont(
+                        fontSize = res.textSize.sp
+                    )
+                )
             }
         }
 
         ResourceType.RESOURCES -> {
-
-            val resources : Resources = GetFromJson<Resources>(resource)
+            val resources : Resource.Resources = GetFromJson<Resource.Resources>(resource)
 
             for (resource in resources.resources)
                 GenerateResource(resource)
         }
 
+        ResourceType.BOX -> {
+            val res : Resource.Box = GetFromJson<Resource.Box>(resource)
+
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(res.height.dp)
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(res.color.toComposeColor())
+            )
+        }
+
+        ResourceType.SPACER -> {
+            val res : Resource.Spacer = GetFromJson<Resource.Spacer>(resource)
+
+            Spacer(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(res.height.dp)
+            )
+        }
+
     }
 }
+
 //#endregion
+
+
+@Serializable
+data class RgbColor(
+    val red: Int,
+    val green: Int,
+    val blue: Int,
+    val alpha: Int = 255,
+) {
+    fun toComposeColor(): Color = Color(red, green, blue, alpha)
+
+    fun fromCompose(color: Color): RgbColor {
+        val argb = color.toArgb()
+        return RgbColor(
+            red   = (argb shr 16) and 0xFF,
+            green = (argb shr 8)  and 0xFF,
+            blue  = argb          and 0xFF,
+            alpha = (argb shr 24) and 0xFF,
+        )
+    }
+}
 
 
 

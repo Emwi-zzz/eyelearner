@@ -1,9 +1,13 @@
 package amu.wmi.eyelearner.app.story
 
 
+import amu.wmi.eyelearner.app.navigation.GenerateResources
+import amu.wmi.eyelearner.app.repository.resource.Resourcable
+import amu.wmi.eyelearner.app.repository.resource.Resource
 import amu.wmi.eyelearner.app.repository.story.Story
 import amu.wmi.eyelearner.app.theme.LocalThemeManager
 import amu.wmi.eyelearner.app.theme.MenuCreature
+import amu.wmi.eyelearner.app.theme.ThemeColor
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -136,52 +140,14 @@ private fun StoryContent(
     val themeManager = LocalThemeManager.current
     val theme = themeManager.appTheme
 
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(150.dp)
-                .clip(RoundedCornerShape(16.dp))
-                .background(story.color)
-        )
+    val resourcables: List<Resourcable> = listOf(
+        Resource.Box(height = 150f, color = story.color),
+        Resource.Title(title = story.name, textSize = 28f, textColor = ThemeColor.MAIN_TEXT),
+        Resource.Text(text = "Autorzy: ${story.authors}", textColor = ThemeColor.TEXT),
+        Resource.Text(text = "Semestr: ${story.semester}", textColor = ThemeColor.TEXT),
+        Resource.Spacer(20f),
+        Resource.Resources(),
+    )
 
-        Text(
-            text = story.name,
-            style = themeManager.getTitleFont(
-                color = theme.mainText_color,
-                fontSize = 28.sp,
-                fontWeight = FontWeight.Bold
-            )
-        )
-
-        Text(
-            text = "Autorzy: ${story.authors}",
-            style = themeManager.getTextFont(color = theme.text_color)
-        )
-
-        Text(
-            text = "Semestr: ${story.semester}",
-            style = themeManager.getTextFont(color = theme.text_color)
-        )
-
-        Spacer(Modifier.height(8.dp))
-
-        Text(
-            text = "Zadania",
-            style = themeManager.getTitleFont(
-                color = theme.mainText_color,
-                fontSize = 22.sp
-            )
-        )
-
-        if (story.tasks.isEmpty()) {
-            Text(
-                text = "Ten kurs nie ma jeszcze zadań.",
-                style = themeManager.getTextFont(color = theme.secondaryText_color)
-            )
-        } else {
-
-
-        }
-    }
+    GenerateResources(resourcables.map { it.toResource() })
 }

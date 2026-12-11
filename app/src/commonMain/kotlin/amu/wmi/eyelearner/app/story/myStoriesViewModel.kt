@@ -1,5 +1,6 @@
 package amu.wmi.eyelearner.app.story
 
+import amu.wmi.eyelearner.app.navigation.RgbColor
 import amu.wmi.eyelearner.app.repository.story.Story
 import amu.wmi.eyelearner.app.repository.story.StoryRepository
 import amu.wmi.eyelearner.app.repository.user.User
@@ -51,46 +52,49 @@ class MyStoriesViewModel(
         // Stories
         viewModelScope.launch {
             var stories = storyRepository.getStories()          // suspend or not, depending on your repo
-            if(stories.isEmpty()){
+            if (stories.isEmpty()) {
                 stories = mutableListOf(
                     Story(
                         "1",
                         "Zbieranie grzybów 2026/2027",
                         "Tomasz Grzybialski",
                         "2026/2027",
-                        Color(0xFF52D27E),
+                        RgbColor(82, 210, 126),      // #52D27E
                     ),
                     Story(
                         "2",
                         "Pokonywanie Saurona 3001/3021",
                         "Gandalf Szary",
                         "3001/3021",
-                        Color(0xFFD93668),
+                        RgbColor(217, 54, 104),      // #D93668
                     ),
                     Story(
                         "3",
                         "Przedmiot do uwalniania studentów 1993/2027",
                         "Mateusz Uwalski",
                         "1993/2027",
-                        Color(0xFF39B5D2)),
+                        RgbColor(57, 181, 210),      // #39B5D2
+                    ),
                     Story(
                         "4",
                         "Algebra psychiczna 2026/2027",
                         "Małgorzata Kowalewska",
                         "2026/2027",
-                        Color(0xFF39B5D2)),
+                        RgbColor(57, 181, 210),      // #39B5D2
+                    ),
                     Story(
                         "5",
                         "Podstawy przetrwania na uczelni",
                         "Jan Kowalski",
-                        "2026/2027", Color(0xFFE5E94D)
+                        "2026/2027",
+                        RgbColor(229, 233, 77),      // #E5E94D
                     ),
                     Story(
                         "6",
                         "Wprowadzenie do magii praktycznej",
                         "Merlin Ambroży",
                         "2026/2027",
-                        Color(0xFF9B78D8),
+                        RgbColor(155, 120, 216),     // #9B78D8
                     )
                 )
             }

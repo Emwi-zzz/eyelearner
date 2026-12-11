@@ -1,5 +1,6 @@
 package amu.wmi.eyelearner.app.task
 
+import amu.wmi.eyelearner.app.repository.resource.ResourceRepository
 import amu.wmi.eyelearner.app.repository.story.StoryRepository
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -19,7 +20,8 @@ data class TaskScreenState(
 
 class TaskViewModel(
     val storyRepository: StoryRepository,
-    val userRepository: UserRepository
+    val userRepository: UserRepository,
+    val resourceRepository: ResourceRepository
 ) : ViewModel() {
     private val _state = MutableStateFlow(TaskScreenState())
     val state = _state.asStateFlow()

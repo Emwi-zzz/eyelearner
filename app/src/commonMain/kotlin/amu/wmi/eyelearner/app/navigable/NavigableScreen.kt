@@ -16,17 +16,16 @@ import amu.wmi.eyelearner.app.navigation.NavigationData
 import amu.wmi.eyelearner.app.navigation.MenuType
 import androidx.compose.foundation.layout.Box
 import amu.wmi.eyelearner.app.navigation.Route
-import amu.wmi.eyelearner.app.navigation.StoryDetails
-import amu.wmi.eyelearner.app.navigation.TaskDetails
 import amu.wmi.eyelearner.app.auth.presentation.profile.ProfileRoute
 
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import amu.wmi.eyelearner.app.home.HomeRoute
-import amu.wmi.eyelearner.app.resource.ResourceRoute
 import amu.wmi.eyelearner.app.story.MyStoriesRoute
 import amu.wmi.eyelearner.app.story.SearchStoriesRoute
+import amu.wmi.eyelearner.app.story.StoryRoute
+import amu.wmi.eyelearner.app.task.TaskRoute
 import androidx.navigation.toRoute
 import androidx.compose.runtime.remember
 import androidx.navigation.NavBackStackEntry
@@ -80,8 +79,6 @@ fun NavigableRoute(
 
             composable<Route.Profile> { ProfileRoute() }
 
-
-
             composable<Route.SearchStories> {
                 SearchStoriesRoute(
                     onOpenStory = { id -> innerNavController.navigate(Route.Story(id)) },
@@ -93,16 +90,20 @@ fun NavigableRoute(
                 )
             }
 
+
             composable<Route.Story> { entry ->
                 val route = entry.toRoute<Route.Story>()
-                ResourceRoute(
+                StoryRoute(
+                    storyId = route.storyId,
+                    onOpenTask = { sid, tid -> innerNavController.navigate(Route.Task(sid, tid)) },
                     onBack = { innerNavController.popBackStack() },
                 )
             }
-
             composable<Route.Task> { entry ->
                 val route = entry.toRoute<Route.Task>()
-                ResourceRoute(
+                TaskRoute(
+                    storyId = route.storyId,
+                    taskId = route.taskId,
                     onBack = { innerNavController.popBackStack() },
                 )
             }

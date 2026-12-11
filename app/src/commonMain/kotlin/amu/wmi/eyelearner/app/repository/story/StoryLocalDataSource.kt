@@ -1,5 +1,6 @@
 package amu.wmi.eyelearner.app.repository.story
 
+import amu.wmi.eyelearner.app.navigation.RgbColor
 import amu.wmi.eyelearner.app.repository.resource.Resource
 import amu.wmi.eyelearner.app.repository.resource.ResourceType
 import kotlinx.coroutines.flow.Flow
@@ -28,7 +29,7 @@ class StoryLocalDataSourceImpl : StoryLocalDataSource {
         name= "Zbieranie grzybów",
         authors = "Tomasz Grzybialski",
         semester = "2026/2027",
-        color = Color(0xFF52D27E),
+        color = RgbColor(82, 210, 126),
         tasks = mutableListOf()
         )
     ))

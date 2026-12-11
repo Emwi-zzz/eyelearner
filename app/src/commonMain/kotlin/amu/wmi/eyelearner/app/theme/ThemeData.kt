@@ -186,20 +186,29 @@ class ThemeManager {
 
     fun getThemeColor(themeColor: ThemeColor): Color {
         return when (themeColor) {
-            ThemeColor.MAIN_PANEL         -> appTheme.mainPanel_color
-            ThemeColor.SECONDARY_PANEL    -> appTheme.secondaryPanel_color
-            ThemeColor.INTERACTIBLE_PANEL -> appTheme.interactiblePanel_color
-            ThemeColor.MAIN_TEXT          -> appTheme.mainText_color
-            ThemeColor.TEXT               -> appTheme.text_color
-            ThemeColor.SECONDARY_TEXT     -> appTheme.secondaryText_color
-            ThemeColor.TERTIARY_TEXT      -> appTheme.tertiaryText_color
-            ThemeColor.BUTTON_GREEN       -> appTheme.buttonGreen
-            ThemeColor.BUTTON_RED         -> appTheme.buttonRed
+            // App theme colors
+            ThemeColor.MAIN_PANEL          -> appTheme.mainPanel_color
+            ThemeColor.SECONDARY_PANEL     -> appTheme.secondaryPanel_color
+            ThemeColor.INTERACTIBLE_PANEL  -> appTheme.interactiblePanel_color
+            ThemeColor.MAIN_TEXT           -> appTheme.mainText_color
+            ThemeColor.TEXT                -> appTheme.text_color
+            ThemeColor.SECONDARY_TEXT      -> appTheme.secondaryText_color
+            ThemeColor.TERTIARY_TEXT       -> appTheme.tertiaryText_color
+            ThemeColor.BUTTON_GREEN        -> appTheme.buttonGreen
+            ThemeColor.BUTTON_RED          -> appTheme.buttonRed
+
+            // Creature theme colors
+            ThemeColor.CREATURE_EYE              -> creatureTheme.eye_color
+            ThemeColor.CREATURE_BODY             -> creatureTheme.body_color
+            ThemeColor.CREATURE_BACKGROUND_BODY  -> creatureTheme.backgroundBody_color
+            ThemeColor.CREATURE_BACKGROUND       -> creatureTheme.background_color
         }
     }
+
 }
 
     enum class ThemeColor {
+        // App theme colors
         MAIN_PANEL,
         SECONDARY_PANEL,
         INTERACTIBLE_PANEL,
@@ -209,6 +218,12 @@ class ThemeManager {
         TERTIARY_TEXT,
         BUTTON_GREEN,
         BUTTON_RED,
+
+        // Creature theme colors
+        CREATURE_EYE,
+        CREATURE_BODY,
+        CREATURE_BACKGROUND_BODY,
+        CREATURE_BACKGROUND,
     }
 
     fun String.toComposeColor(): Color {
