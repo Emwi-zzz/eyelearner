@@ -84,6 +84,7 @@ data class CreatureTheme(
     val backgroundBody_color: Color,
     val background_color: Color,
 )
+
     private val defaultCreature_PinkTheme = CreatureTheme(
         eye_color = "#262626".toComposeColor(),
         body_color = "#933051".toComposeColor(),
@@ -113,18 +114,16 @@ data class ThemePack(
     val appTheme: AppTheme,
     val creatureTheme: CreatureTheme,
 )
-//
+
+//#region  Default theme packs
     private val defaultThemePack = ThemePack(
         appTheme = defaultApp_DarkTheme,
         creatureTheme = defaultCreature_PinkTheme,
     )
-//
 //    private val defaultThemePack = ThemePack(
 //        appTheme = defaultApp_LightGreenTheme,
 //        creatureTheme = defaultCreature_LightGreenTheme,
 //    )
-
-
 //    private val defaultThemePack = ThemePack(
 //        appTheme = defaultApp_DarkTheme,
 //        creatureTheme = defaultCreature_DarkBlueTheme,
@@ -133,7 +132,7 @@ data class ThemePack(
 //        appTheme = defaultApp_LightGreyTheme,
 //        creatureTheme = defaultCreature_LightGreyTheme,
 //    )
-
+//#endregion
 
 
 class ThemeManager {
@@ -185,7 +184,33 @@ class ThemeManager {
         )
     }
 
+    fun getThemeColor(themeColor: ThemeColor): Color {
+        return when (themeColor) {
+            ThemeColor.MAIN_PANEL         -> appTheme.mainPanel_color
+            ThemeColor.SECONDARY_PANEL    -> appTheme.secondaryPanel_color
+            ThemeColor.INTERACTIBLE_PANEL -> appTheme.interactiblePanel_color
+            ThemeColor.MAIN_TEXT          -> appTheme.mainText_color
+            ThemeColor.TEXT               -> appTheme.text_color
+            ThemeColor.SECONDARY_TEXT     -> appTheme.secondaryText_color
+            ThemeColor.TERTIARY_TEXT      -> appTheme.tertiaryText_color
+            ThemeColor.BUTTON_GREEN       -> appTheme.buttonGreen
+            ThemeColor.BUTTON_RED         -> appTheme.buttonRed
+        }
+    }
 }
+
+    enum class ThemeColor {
+        MAIN_PANEL,
+        SECONDARY_PANEL,
+        INTERACTIBLE_PANEL,
+        MAIN_TEXT,
+        TEXT,
+        SECONDARY_TEXT,
+        TERTIARY_TEXT,
+        BUTTON_GREEN,
+        BUTTON_RED,
+    }
+
     fun String.toComposeColor(): Color {
         val hex = removePrefix("#")
         val argb = when (hex.length) {

@@ -22,10 +22,11 @@ import amu.wmi.eyelearner.app.repository.resource.ResourceLocalDataSource
 import amu.wmi.eyelearner.app.repository.resource.ResourceLocalDataSourceImpl
 import amu.wmi.eyelearner.app.repository.resource.ResourceRepository
 import amu.wmi.eyelearner.app.repository.resource.ResourceRepository_ImplLocal
+import amu.wmi.eyelearner.app.resource.ResourceViewModel
 import amu.wmi.eyelearner.app.stories.MyStoriesViewModel
 import amu.wmi.eyelearner.app.stories.SearchStoriesViewModel
-import amu.wmi.eyelearner.app.stories.StoryDetailsViewModel
-import amu.wmi.eyelearner.app.tasks.TaskViewModel
+//import amu.wmi.eyelearner.app.stories.StoryDetailsViewModel
+//import amu.wmi.eyelearner.app.tasks.TaskViewModel
 
 val navigableModule = module {
     single<AuthRemoteDataSource> { AuthRemoteDataSourceImpl(get()) }
@@ -61,6 +62,8 @@ val navigableModule = module {
 
     viewModel<SearchStoriesViewModel> { SearchStoriesViewModel(userRepository = get(), storyRepository = get()) }
 
-    viewModel<TaskViewModel> { TaskViewModel(storyRepository = get(), userRepository = get()) }
-    viewModel<StoryDetailsViewModel> { StoryDetailsViewModel(storyRepository = get(), userRepository = get()) }
+    viewModel<ResourceViewModel> { ResourceViewModel(userRepository = get(), storyRepository = get(), resourceRepository = get()) }
+//    viewModel<StoryDetailsViewModel> { StoryDetailsViewModel(storyRepository = get(), userRepository = get()) }
+
+
 }

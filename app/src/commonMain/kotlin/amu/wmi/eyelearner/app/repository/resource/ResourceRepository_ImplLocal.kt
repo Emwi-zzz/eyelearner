@@ -12,7 +12,7 @@ class ResourceRepository_ImplLocal(
     override suspend fun getResource(storyID : String): Resource? =
         localDataSource.getResource(storyID)
 
-    override suspend fun getStories(): MutableList<Resource> =
+    override suspend fun getResources(): MutableList<Resource> =
         localDataSource.getStories()
 
     override suspend fun addResource(story: Resource) =

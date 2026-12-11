@@ -25,6 +25,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import amu.wmi.eyelearner.app.home.HomeRoute
+import amu.wmi.eyelearner.app.resource.ResourceRoute
 import amu.wmi.eyelearner.app.stories.MyStoriesRoute
 import amu.wmi.eyelearner.app.stories.SearchStoriesRoute
 import androidx.navigation.toRoute
@@ -95,17 +96,13 @@ fun NavigableRoute(
             }
             composable<StoryDetails> { entry ->
                 val route = entry.toRoute<StoryDetails>()
-                StoryDetailsRoute(
-                    storyId = route.storyId,
-                    onOpenTask = { sid, tid -> innerNavController.navigate(TaskDetails(sid, tid)) },
+                ResourceRoute(
                     onBack = { innerNavController.popBackStack() },
                 )
             }
             composable<TaskDetails> { entry ->
                 val route = entry.toRoute<TaskDetails>()
-                TaskRoute(
-                    storyId = route.storyId,
-                    taskId = route.taskId,
+                ResourceRoute(
                     onBack = { innerNavController.popBackStack() },
                 )
             }
