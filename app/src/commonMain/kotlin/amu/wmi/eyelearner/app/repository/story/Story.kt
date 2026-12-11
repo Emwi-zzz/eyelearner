@@ -1,6 +1,4 @@
 package amu.wmi.eyelearner.app.repository.story
-
-import amu.wmi.eyelearner.app.repository.resource.Task
 import androidx.compose.ui.graphics.Color
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.KSerializer

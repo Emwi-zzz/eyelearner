@@ -26,7 +26,7 @@ interface Resourcable {
 
 
 // Impl
-    @Serializable data class Title(val id: String, val size: int) : Resourcable {
+    @Serializable data class Title(val id: String, val size: Int) : Resourcable {
         override fun toResource(): Resource = Resource(
             id = id,
             type = ResourceType.RESOURCES,

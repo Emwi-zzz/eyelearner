@@ -1,6 +1,6 @@
 package amu.wmi.eyelearner.app.repository.story
 
-import amu.wmi.eyelearner.app.repository.resource.Task
+
 
 
 class StoryRepository_ImplLocal(
@@ -15,8 +15,5 @@ class StoryRepository_ImplLocal(
 
     override suspend fun addStory(story: Story) =
         localDataSource.addStory(story)
-
-    override suspend fun getTask(storyId: String, taskId: String): Task? =
-        getStory(storyId)?.tasks?.firstOrNull {it.id ==taskId}
 
 }
