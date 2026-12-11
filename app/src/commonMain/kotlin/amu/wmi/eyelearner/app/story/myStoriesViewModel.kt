@@ -1,8 +1,5 @@
-package amu.wmi.eyelearner.app.stories
+package amu.wmi.eyelearner.app.story
 
-import amu.wmi.eyelearner.app.auth.domain.entities.Session
-import amu.wmi.eyelearner.app.auth.domain.usecase.LogoutUseCase
-import amu.wmi.eyelearner.app.auth.domain.usecase.ObserveSessionUseCase
 import amu.wmi.eyelearner.app.repository.story.Story
 import amu.wmi.eyelearner.app.repository.story.StoryRepository
 import amu.wmi.eyelearner.app.repository.user.User
@@ -16,23 +13,21 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 
-data class SearchStoriesScreenState(
+data class MyStoriesScreenState(
     val user: User = User(),
     val stories: MutableList<Story> = mutableListOf<Story>()
 )
 
-sealed interface SearchStoriesIntent {
-    data object Logout : SearchStoriesIntent
-}
+sealed interface MyStoriesIntent {}
 
-class SearchStoriesViewModel(
+class MyStoriesViewModel(
     private val userRepository: UserRepository,
     private val storyRepository: StoryRepository
 
 ) : ViewModel() {
     val defaultUserId = "1"
 
-    private val _state = MutableStateFlow(SearchStoriesScreenState())
+    private val _state = MutableStateFlow(MyStoriesScreenState())
     val state = _state.asStateFlow()
 
     init {
@@ -108,5 +103,5 @@ class SearchStoriesViewModel(
         }
     }
 
-    fun handleIntent(intent: SearchStoriesIntent) {}
+    fun handleIntent(intent: MyStoriesIntent) {}
 }

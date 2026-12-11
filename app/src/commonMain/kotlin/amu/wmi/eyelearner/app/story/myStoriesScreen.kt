@@ -1,18 +1,14 @@
-package amu.wmi.eyelearner.app.stories
+package amu.wmi.eyelearner.app.story
 
 //region imports
-import amu.wmi.eyelearner.app.navigation.GenericMenu
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import org.koin.compose.viewmodel.koinViewModel
 import androidx.compose.ui.BiasAlignment
 
-import amu.wmi.eyelearner.app.navigation.MenuType
-import amu.wmi.eyelearner.app.navigation.NavigationData
 import amu.wmi.eyelearner.app.theme.LocalThemeManager
 import amu.wmi.eyelearner.app.theme.MenuCreature
 import androidx.compose.foundation.background

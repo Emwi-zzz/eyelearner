@@ -23,8 +23,8 @@ import amu.wmi.eyelearner.app.repository.resource.ResourceLocalDataSourceImpl
 import amu.wmi.eyelearner.app.repository.resource.ResourceRepository
 import amu.wmi.eyelearner.app.repository.resource.ResourceRepository_ImplLocal
 import amu.wmi.eyelearner.app.resource.ResourceViewModel
-import amu.wmi.eyelearner.app.stories.MyStoriesViewModel
-import amu.wmi.eyelearner.app.stories.SearchStoriesViewModel
+import amu.wmi.eyelearner.app.story.MyStoriesViewModel
+import amu.wmi.eyelearner.app.story.SearchStoriesViewModel
 //import amu.wmi.eyelearner.app.stories.StoryDetailsViewModel
 //import amu.wmi.eyelearner.app.tasks.TaskViewModel
 
