@@ -3,6 +3,7 @@ package amu.wmi.eyelearner.app.navigation
 //region imports
 import amu.wmi.eyelearner.app.repository.resource.GetFromJson
 import amu.wmi.eyelearner.app.repository.resource.Resource
+import amu.wmi.eyelearner.app.repository.resource.ResourceIntent
 import amu.wmi.eyelearner.app.repository.resource.ResourceType
 import amu.wmi.eyelearner.app.theme.Background
 import amu.wmi.eyelearner.app.theme.LocalThemeManager
@@ -55,10 +56,14 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.offset
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.TextField
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.TextUnit
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 
 //endregion
@@ -465,22 +470,33 @@ fun NavBar(
 
 //#region Resources
 @Composable
-fun GenerateResources(resources : List<Resource>){
-    Column(verticalArrangement = Arrangement.spacedBy(1.dp)){
+fun GenerateResources(resources: List<Resource>, onIntent: (ResourceIntent) -> Unit){
+    Column() {
         for (resource in resources)
-            GenerateResource(resource)
+            GenerateResource(resource, onIntent)
     }
 }
 
-@Composable
-fun GenerateResource(resource : Resource){
-    when (resource.type) {
+    @Composable
+    fun GenerateResource(resource: Resource, onIntent: (ResourceIntent) -> Unit) {
+        when (resource.type) {
+            ResourceType.TITLE        -> GenerateTitle(resource)
+            ResourceType.HEADER       -> GenerateHeader(resource)
+            ResourceType.TEXT         -> GenerateText(resource)
+            ResourceType.INPUT_FIELD  -> GenerateInputField(resource, onIntent)
+            ResourceType.BUTTON       -> GenerateButton(resource, onIntent)
+            ResourceType.RESOURCES    -> GenerateResources(resource, onIntent)
+            ResourceType.BOX          -> GenerateBox(resource)
+            ResourceType.SPACER       -> GenerateSpacer(resource)
+        }
+    }
 
-        ResourceType.TITLE -> {
-            val res : Resource.Title = GetFromJson<Resource.Title>(resource)
+        @Composable
+        private fun GenerateTitle(resource: Resource) {
+            val res: Resource.Title = GetFromJson(resource)
 
             Text(
-                text = res.title,
+                text = res.text,
                 modifier = Modifier.fillMaxWidth(),
                 textAlign = TextAlign.Center,
                 style = LocalThemeManager.current.getTitleFont(
@@ -491,25 +507,26 @@ fun GenerateResource(resource : Resource){
             )
         }
 
-        ResourceType.HEADER -> {
-            val res : Resource.Header = GetFromJson<Resource.Header>(resource)
+        @Composable
+        private fun GenerateHeader(resource: Resource) {
+            val res: Resource.Header = GetFromJson(resource)
 
             Text(
-                text=res.header,
+                text = res.text,
                 style = LocalThemeManager.current.getTitleFont(
                     color = LocalThemeManager.current.getThemeColor(res.textColor),
                     fontSize = res.textSize.sp,
                     fontWeight = FontWeight.Bold
-
                 )
             )
         }
 
-        ResourceType.TEXT -> {
-            val res : Resource.Text = GetFromJson<Resource.Text>(resource)
+        @Composable
+        private fun GenerateText(resource: Resource) {
+            val res: Resource.Text = GetFromJson(resource)
 
             Text(
-                text=res.text,
+                text = res.text,
                 modifier = Modifier.padding(top = 30.dp),
                 style = LocalThemeManager.current.getTextFont(
                     color = LocalThemeManager.current.getThemeColor(res.textColor),
@@ -518,48 +535,74 @@ fun GenerateResource(resource : Resource){
             )
         }
 
-        ResourceType.INPUT_FIELD -> {
-            val res : Resource.InputField = GetFromJson<Resource.InputField>(resource)
+        @Composable
+        private fun GenerateInputField(resource: Resource, onIntent: (ResourceIntent) -> Unit) {
+            val res: Resource.InputField = GetFromJson(resource)
 
             TextField(
                 value = res.placeHolderText,
-                onValueChange = { },
+                onValueChange = { newText ->
+                    onIntent(ResourceIntent.Input(resource.index, newText))
+                },
                 textStyle = LocalThemeManager.current.getTitleFont(
-                    color = LocalThemeManager.current.getThemeColor(res.textColor),
+                    color = LocalThemeManager.current.getThemeColor(res.textColor)
                 ),
-                label = { Text(text=resource.value, style = LocalThemeManager.current.getTextFont(color = LocalThemeManager.current.appTheme.secondaryText_color)) },
-                modifier = Modifier.fillMaxWidth(),
+                label = {
+                    Text(
+                        text = resource.value,
+                        style = LocalThemeManager.current.getTextFont(
+                            color = LocalThemeManager.current.appTheme.secondaryText_color
+                        )
+                    )
+                },
+                modifier = Modifier.fillMaxWidth()
             )
         }
 
-        ResourceType.BUTTON -> {
-            val res : Resource.Button = GetFromJson<Resource.Button>(resource)
+        @Composable
+        private fun GenerateButton(resource: Resource, onIntent: (ResourceIntent) -> Unit) {
+            val res: Resource.Button = GetFromJson(resource)
 
             Button(
-                onClick = {},
-                modifier = Modifier.fillMaxWidth().padding(top=20.dp),
+                onClick = { onIntent(ResourceIntent.Click(resource.index, res.buttonType)) },
+                modifier = Modifier.fillMaxWidth().padding(top = 20.dp),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = LocalThemeManager.current.getThemeColor(res.buttonColor),
-                    contentColor = LocalThemeManager.current.getThemeColor(res.textColor))
+                    contentColor = LocalThemeManager.current.getThemeColor(res.textColor)
+                )
             ) {
                 Text(
                     text = res.buttonText,
-                    style = LocalThemeManager.current.getTitleFont(
-                        fontSize = res.textSize.sp
-                    )
+                    style = LocalThemeManager.current.getTitleFont(fontSize = res.textSize.sp)
                 )
             }
         }
 
-        ResourceType.RESOURCES -> {
-            val resources : Resource.Resources = GetFromJson<Resource.Resources>(resource)
+        @Composable
+        private fun GenerateResources(resource: Resource, onIntent: (ResourceIntent) -> Unit) {
+            val res: Resource.Resources = GetFromJson(resource)
 
-            for (resource in resources.resources)
-                GenerateResource(resource)
+            if (res.putInsideCard) {
+                Card(
+                    modifier = Modifier.fillMaxWidth().padding(20.dp),
+                    shape = RoundedCornerShape(20.dp),
+                    colors = CardDefaults.cardColors(
+                        containerColor = LocalThemeManager.current.getThemeColor(res.cardColor))
+                ) {
+                    Column(modifier = Modifier.padding(20.dp)) {
+                        for (child in res.resources)
+                            GenerateResource(child, onIntent)
+                    }
+                }
+            } else {
+                for (child in res.resources)
+                    GenerateResource(child, onIntent)
+            }
         }
 
-        ResourceType.BOX -> {
-            val res : Resource.Box = GetFromJson<Resource.Box>(resource)
+        @Composable
+        private fun GenerateBox(resource: Resource) {
+            val res: Resource.Box = GetFromJson(resource)
 
             Box(
                 modifier = Modifier
@@ -570,8 +613,9 @@ fun GenerateResource(resource : Resource){
             )
         }
 
-        ResourceType.SPACER -> {
-            val res : Resource.Spacer = GetFromJson<Resource.Spacer>(resource)
+        @Composable
+        private fun GenerateSpacer(resource: Resource) {
+            val res: Resource.Spacer = GetFromJson(resource)
 
             Spacer(
                 modifier = Modifier
@@ -579,9 +623,6 @@ fun GenerateResource(resource : Resource){
                     .height(res.height.dp)
             )
         }
-
-    }
-}
 
 //#endregion
 
@@ -593,17 +634,14 @@ data class RgbColor(
     val blue: Int,
     val alpha: Int = 255,
 ) {
-    fun toComposeColor(): Color = Color(red, green, blue, alpha)
+    constructor(color: Color) : this(
+        red   = (color.toArgb() shr 16) and 0xFF,
+        green = (color.toArgb() shr 8)  and 0xFF,
+        blue  = color.toArgb()          and 0xFF,
+        alpha = (color.toArgb() shr 24) and 0xFF
+    )
 
-    fun fromCompose(color: Color): RgbColor {
-        val argb = color.toArgb()
-        return RgbColor(
-            red   = (argb shr 16) and 0xFF,
-            green = (argb shr 8)  and 0xFF,
-            blue  = argb          and 0xFF,
-            alpha = (argb shr 24) and 0xFF,
-        )
-    }
+    fun toComposeColor(): Color = Color(red, green, blue, alpha)
 }
 
 

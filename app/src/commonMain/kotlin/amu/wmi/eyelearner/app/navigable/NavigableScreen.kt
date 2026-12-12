@@ -22,6 +22,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import amu.wmi.eyelearner.app.home.HomeRoute
+import amu.wmi.eyelearner.app.repository.resource.ResourceNavigator
 import amu.wmi.eyelearner.app.story.MyStoriesRoute
 import amu.wmi.eyelearner.app.story.SearchStoriesRoute
 import amu.wmi.eyelearner.app.story.StoryRoute
@@ -32,6 +33,7 @@ import androidx.navigation.NavBackStackEntry
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.navigation.NavDestination.Companion.hasRoute
+import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
 
 
@@ -48,22 +50,21 @@ fun NavigableRoute(
 
     val innerNavController = rememberNavController()
 
-    val navData = remember(innerNavController) {
-        NavigationData(
-            onHome        = { innerNavController.navigate(Route.Home) },
-            onSearchStory = { innerNavController.navigate(Route.SearchStories) },
-            onMyStories   = { innerNavController.navigate(Route.MyStories) },
-            onCalendar    = { /* TODO */ },
-            onSettings    = { /* TODO */ },
-            onProfile     = { innerNavController.navigate(Route.Profile) },
-            onLoggedOut   = { navigableViewModel.handleIntent(NavigableIntent.Logout) },
-            profileName   = "",
-            profileAvatarUrl = "",
-        )
-    }
+    val navData = NavigationData(
+        onHome        = { innerNavController.navigate(Route.Home) },
+        onSearchStory = { innerNavController.navigate(Route.SearchStories) },
+        onMyStories   = { innerNavController.navigate(Route.MyStories) },
+        onCalendar    = { /* TODO */ },
+        onSettings    = { /* TODO */ },
+        onProfile     = { innerNavController.navigate(Route.Profile) },
+        onLoggedOut   = { navigableViewModel.handleIntent(NavigableIntent.Logout) },
+    )
+
 
     val entry by innerNavController.currentBackStackEntryAsState()
     val openMenu = menuTypeOf(entry)
+
+
 
     NavigableScreen(
         navData = navData,
@@ -84,6 +85,7 @@ fun NavigableRoute(
                     onOpenStory = { id -> innerNavController.navigate(Route.Story(id)) },
                 )
             }
+
             composable<Route.MyStories> {
                 MyStoriesRoute(
                     onOpenStory = { id -> innerNavController.navigate(Route.Story(id)) },
@@ -91,25 +93,42 @@ fun NavigableRoute(
             }
 
 
+//          Resource navigation
             composable<Route.Story> { entry ->
                 val route = entry.toRoute<Route.Story>()
                 StoryRoute(
                     storyId = route.storyId,
-                    onOpenTask = { sid, tid -> innerNavController.navigate(Route.Task(sid, tid)) },
                     onBack = { innerNavController.popBackStack() },
+                    rememberResourceNavigator(route.storyId, innerNavController)::handleIntent,
                 )
             }
+
             composable<Route.Task> { entry ->
                 val route = entry.toRoute<Route.Task>()
                 TaskRoute(
                     storyId = route.storyId,
                     taskId = route.taskId,
                     onBack = { innerNavController.popBackStack() },
+                    rememberResourceNavigator(route.storyId, innerNavController)::handleIntent,
                 )
             }
+
         }
     }
 }
+@Composable
+private fun rememberResourceNavigator(
+    storyId: String,
+    navController: NavHostController,
+): ResourceNavigator = remember(navController, storyId) {
+    ResourceNavigator(
+        storyId,
+        onOpenTask = { taskId ->
+            navController.navigate(Route.Task(storyId, taskId))
+        },
+    )
+}
+
 
 
 @Composable

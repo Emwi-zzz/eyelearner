@@ -27,37 +27,39 @@ class TaskViewModel(
     val state = _state.asStateFlow()
 
 
-    fun loadTask(storyId: String, taskId: String) {
-        viewModelScope.launch {
-            _state.update {
-                it.copy(
-                    errorMessage = null,
-                    answers = emptyMap(),
-                    isAnswerSaved=false
-                )
 
-            }
 
-            _state.update {
-                it.copy()
-            }
-        }
-    }
-
-    fun updateAnswer(resourceIndex: Int, answer: String) {
-        _state.update {
-            it.copy(
-                answers = it.answers + (resourceIndex to answer),
-                isAnswerSaved = false
-            )
-        }
-    }
-
-    fun saveAnswer() {
-        _state.update{
-            it.copy(isAnswerSaved = true)
-        }
-    }
+//    fun loadTask(storyId: String, taskId: String) {
+//        viewModelScope.launch {
+//            _state.update {
+//                it.copy(
+//                    errorMessage = null,
+//                    answers = emptyMap(),
+//                    isAnswerSaved=false
+//                )
+//
+//            }
+//
+//            _state.update {
+//                it.copy()
+//            }
+//        }
+//    }
+//
+//    fun updateAnswer(resourceIndex: Int, answer: String) {
+//        _state.update {
+//            it.copy(
+//                answers = it.answers + (resourceIndex to answer),
+//                isAnswerSaved = false
+//            )
+//        }
+//    }
+//
+//    fun saveAnswer() {
+//        _state.update{
+//            it.copy(isAnswerSaved = true)
+//        }
+//    }
 }
 
 
