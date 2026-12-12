@@ -466,21 +466,14 @@ fun NavBar(
 //#region Resources
 @Composable
 fun GenerateResources(resources : List<Resource>){
-    Column(verticalArrangement = Arrangement.spacedBy(1.dp))
+    Column(verticalArrangement = Arrangement.spacedBy(1.dp)){
         for (resource in resources)
             GenerateResource(resource)
+    }
 }
 
 @Composable
 fun GenerateResource(resource : Resource){
-
-//    Text(
-//        text = resource.value,
-//        modifier = Modifier.fillMaxWidth(),
-//        textAlign = TextAlign.Center,
-//        style = LocalThemeManager.current.getTextFont()
-//    )
-
     when (resource.type) {
 
         ResourceType.TITLE -> {
