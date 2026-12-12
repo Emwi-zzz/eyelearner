@@ -126,8 +126,8 @@ import androidx.compose.foundation.layout.fillMaxHeight
                 ) {
                     UserIconAndUserName(
                         userName = displayedUsername,
-                        fontSize = 50.sp,
-                        circleSize = 100.dp,
+                        fontSize = 18.sp,
+                        circleSize = 40.dp,
                         spacing = 16.dp,
                         imageUrl = if (state.isEditing) state.editedAvatarUri else state.user.avatarUri,
                         modifier = Modifier.offset(x = 10.dp, y = 10.dp)
@@ -178,14 +178,14 @@ import androidx.compose.foundation.layout.fillMaxHeight
                     ) {
                         UserIconAndUserName(
                             userName = displayedUsername,
-                            fontSize = 70.sp,
+                            fontSize = 26.sp,
                             spacing = 30.dp,
-                            circleSize = 200.dp,
+                            circleSize = 72.dp,
                             imageUrl = if (state.isEditing) state.editedAvatarUri else state.user.avatarUri,
 
                         )
 
-                        Spacer(modifier = Modifier.height(30.dp))
+                        Spacer(modifier = Modifier.height(22.dp))
 
                         LabeledInputField(
                             label = "Nazwa Użytkownika",
@@ -194,7 +194,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
                             value = state.editedUsername,
                             onValueChange = { onIntent(ProfileIntent.UpdateUsername(it))},
                             enabled= state.isEditing,
-                            fontSize = 40.sp,
+                            fontSize = 26.sp,
                             modifier = Modifier
                                 .offset(x = 30.dp)
                                 //.fillMaxWidth()
@@ -208,7 +208,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
                             onValueChange = { onIntent(ProfileIntent.UpdateAvatar(it)) },
                             enabled = state.isEditing,
                             placeholder = "https://...",
-                            fontSize = 40.sp,
+                            fontSize = 26.sp,
                             modifier = Modifier
                                 .offset(x = 30.dp)
                                 .width(600.dp)
@@ -240,7 +240,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 
                                 onClick = { onIntent(ProfileIntent.StartEditing) }) {
                                 Text("Edytuj",
-                                    style = theme.getTitleFont(fontSize = 22.sp))
+                                    style = theme.getTitleFont(fontSize = 26.sp))
                             }
 
                             Button(
@@ -262,7 +262,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
                                 onClick = { onIntent(ProfileIntent.SaveProfile) },
                                 enabled = state.isEditing && !state.isSaving
                             ) {
-                                Text(if (state.isSaving) "Zapisywanie…" else "Zapisz", style = theme.getTitleFont(fontSize = 22.sp))
+                                Text(if (state.isSaving) "Zapisywanie…" else "Zapisz", style = theme.getTitleFont(fontSize = 26.sp))
                             }
                         }
 
@@ -290,7 +290,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
                 text="Ustawienia",
                 style = theme.getTitleFont(),
                 color = LocalThemeManager.current.appTheme.tertiaryText_color,
-                fontSize=40.sp
+                fontSize=34.sp
             )
         }
     }
@@ -306,7 +306,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
                 text="Wygląd",
                 style = theme.getTitleFont(),
                 color = LocalThemeManager.current.appTheme.tertiaryText_color,
-                fontSize=40.sp,
+                fontSize=34.sp,
             )
         }
     }
@@ -323,7 +323,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
                 text="Edytor postaci",
                 style = theme.getTitleFont(),
                 color = LocalThemeManager.current.appTheme.tertiaryText_color,
-                fontSize=40.sp,
+                fontSize=34.sp,
             )
         }
     }
@@ -340,7 +340,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
                 text="Dostępność",
                 style = theme.getTitleFont(),
                 color = LocalThemeManager.current.appTheme.tertiaryText_color,
-                fontSize=40.sp,
+                fontSize=34.sp,
             )
         }
     }
@@ -357,7 +357,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
                 text="Profil",
                 style = theme.getTitleFont(),
                 color = LocalThemeManager.current.appTheme.text_color,
-                fontSize=40.sp,
+                fontSize=34.sp,
             )
         }
     }
