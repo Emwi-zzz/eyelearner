@@ -1,4 +1,5 @@
 package amu.wmi.eyelearner.app.repository.story
+
 import amu.wmi.eyelearner.app.navigation.RgbColor
 import androidx.compose.ui.graphics.Color
 import kotlinx.serialization.Serializable
@@ -8,6 +9,7 @@ import kotlinx.serialization.descriptors.PrimitiveSerialDescriptor
 import kotlinx.serialization.descriptors.SerialDescriptor
 import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
+import kotlin.text.toLong
 
 object ColorSerializer : KSerializer<Color> {
     override val descriptor: SerialDescriptor =
