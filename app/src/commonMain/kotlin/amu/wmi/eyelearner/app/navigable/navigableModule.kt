@@ -20,6 +20,7 @@ import io.ktor.client.HttpClient
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
 import amu.wmi.eyelearner.app.home.HomeViewModel
+import amu.wmi.eyelearner.app.calendar.CalendarViewModel
 import amu.wmi.eyelearner.app.stories.MyStoriesViewModel
 import amu.wmi.eyelearner.app.stories.SearchStoriesViewModel
 import amu.wmi.eyelearner.app.stories.StoryDetailsViewModel
@@ -49,6 +50,7 @@ val navigableModule = module {
     viewModel<ProfileViewModel> { ProfileViewModel(userRepository = get())}
 
     viewModel<HomeViewModel> { HomeViewModel() }
+    viewModel<CalendarViewModel> { CalendarViewModel() }
 
     viewModel<MyStoriesViewModel> {
         MyStoriesViewModel(

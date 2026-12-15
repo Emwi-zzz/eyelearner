@@ -95,7 +95,7 @@ fun NavigableRoute(
             onHome        = { innerNavController.navigate(Route.Home) },
             onSearchStory = { innerNavController.navigate(Route.SearchStories) },
             onMyStories   = { innerNavController.navigate(Route.MyStories) },
-            onCalendar    = { /* TODO */ },
+            onCalendar    = { innerNavController.navigate(Route.Calendar) },
             onSettings    = { /* TODO */ },
             onProfile     = { innerNavController.navigate(Route.Profile) },
             onLoggedOut   = { navigableViewModel.handleIntent(NavigableIntent.Logout) },
@@ -132,6 +132,9 @@ fun NavigableRoute(
             }
             composable<Route.Profile> {
                 ProfileRoute()
+            }
+            composable<Route.Calendar> {
+                amu.wmi.eyelearner.app.calendar.CalendarRoute()
             }
             composable<StoryDetails> { entry ->
                 val route = entry.toRoute<StoryDetails>()
@@ -182,6 +185,7 @@ private fun menuTypeOf(entry: NavBackStackEntry?): MenuType {
         dest.hasRoute<Route.SearchStories>() -> MenuType.searchStory
         dest.hasRoute<Route.MyStories>()     -> MenuType.myStories
         dest.hasRoute<Route.Profile>()       -> MenuType.profile
+        dest.hasRoute<Route.Calendar>()      -> MenuType.calendar
         else                                 -> MenuType.home
     }
 }
