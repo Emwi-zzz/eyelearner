@@ -49,16 +49,13 @@ import amu.wmi.eyelearner.app.theme.ThemeManager
 
 
 
-@Composable fun LoginRoute(onNavigateToSignUp: () -> Unit = {}, onLoginSuccess: () -> Unit = {}, viewModel: LoginViewModel = koinViewModel()) {
+@Composable fun LoginRoute(
+    initialError: String? = null,
+    onNavigateToSignUp: () -> Unit = {},
+    onLoginSuccess: () -> Unit = {},
+    viewModel: LoginViewModel = koinViewModel(),
+) {
     val state by viewModel.state.collectAsState()
-
-    LaunchedEffect(Unit) {
-        val (token, verifier) = getAuthCallbackParams()
-        if (!token.isNullOrBlank() && !verifier.isNullOrBlank()) {
-            clearAuthCallbackParams()
-            viewModel.handleIntent(LoginIntent.Finalize(token, verifier))
-        }
-    }
 
     LaunchedEffect(state.isLoginSuccessful) {
         if (state.isLoginSuccessful) {
@@ -67,7 +64,7 @@ import amu.wmi.eyelearner.app.theme.ThemeManager
     }
 
     LoginScreen(
-        state = state,
+        state = if (state.error == null) state.copy(error = initialError) else state,
         onIntent = viewModel::handleIntent,
         onNavigateToSignUp = onNavigateToSignUp
     )

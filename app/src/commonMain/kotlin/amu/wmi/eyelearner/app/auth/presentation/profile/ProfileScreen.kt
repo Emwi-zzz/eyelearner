@@ -90,7 +90,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
         )
     }
 
-    val displayedUsername = state.editedUsername
+    val displayedUsername = state.editedName
     Box(
         modifier = Modifier
             .fillMaxWidth()
@@ -129,7 +129,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
                         fontSize = 50.sp,
                         circleSize = 100.dp,
                         spacing = 16.dp,
-                        imageUrl = if (state.isEditing) state.editedAvatarUri else state.user.avatarUri,
+                        imageUrl = if (state.isEditing) state.editedAvatarUrl else state.user.avatarUrl,
                         modifier = Modifier.offset(x = 10.dp, y = 10.dp)
 
                     )
@@ -181,7 +181,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
                             fontSize = 70.sp,
                             spacing = 30.dp,
                             circleSize = 200.dp,
-                            imageUrl = if (state.isEditing) state.editedAvatarUri else state.user.avatarUri,
+                            imageUrl = if (state.isEditing) state.editedAvatarUrl else state.user.avatarUrl,
 
                         )
 
@@ -191,8 +191,8 @@ import androidx.compose.foundation.layout.fillMaxHeight
                             label = "Nazwa Użytkownika",
                             labelWidth = 260.dp,
                             fieldHeight = 52.dp,
-                            value = state.editedUsername,
-                            onValueChange = { onIntent(ProfileIntent.UpdateUsername(it))},
+                            value = state.editedName,
+                            onValueChange = { onIntent(ProfileIntent.UpdateName(it))},
                             enabled= state.isEditing,
                             fontSize = 40.sp,
                             modifier = Modifier
@@ -204,7 +204,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
                         LabeledInputField(
                             label = "Link do zdjęcia",
                             labelWidth = 260.dp,
-                            value = state.editedAvatarUri.orEmpty(),
+                            value = state.editedAvatarUrl,
                             onValueChange = { onIntent(ProfileIntent.UpdateAvatar(it)) },
                             enabled = state.isEditing,
                             placeholder = "https://...",
@@ -216,6 +216,9 @@ import androidx.compose.foundation.layout.fillMaxHeight
                         )
                         Spacer(modifier = Modifier.weight(1f))
 
+                        state.errorMessage?.let { error ->
+                            Text(error, color = theme.appTheme.buttonRed, modifier = Modifier.padding(16.dp))
+                        }
                         Row(
                             modifier = Modifier.fillMaxWidth(1f),horizontalArrangement = Arrangement.spacedBy(16.dp)
                         )
@@ -231,16 +234,13 @@ import androidx.compose.foundation.layout.fillMaxHeight
                                     disabledContainerColor = theme.appTheme.mainPanel_color,
                                     disabledContentColor = theme.appTheme.tertiaryText_color
                                 ),
-
-                                elevation = ButtonDefaults.buttonElevation(
-                                    defaultElevation = 0.dp,
-                                    pressedElevation = 0.dp,
-                                    hoveredElevation = 0.dp
-                                ),
-
-                                onClick = { onIntent(ProfileIntent.StartEditing) }) {
-                                Text("Edytuj",
-                                    style = theme.getTitleFont(fontSize = 22.sp))
+                                elevation = ButtonDefaults.buttonElevation(defaultElevation = 0.dp),
+                                onClick = {
+                                    onIntent(if (state.isEditing) ProfileIntent.CancelEditing else ProfileIntent.StartEditing)
+                                },
+                                enabled = !state.isSaving
+                            ) {
+                                Text(if (state.isEditing) "Anuluj" else "Edytuj", style = theme.getTitleFont(fontSize = 22.sp))
                             }
 
                             Button(

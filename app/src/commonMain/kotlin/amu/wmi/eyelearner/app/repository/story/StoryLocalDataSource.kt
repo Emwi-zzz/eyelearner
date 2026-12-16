@@ -1,6 +1,5 @@
 package amu.wmi.eyelearner.app.repository.story
 
-import amu.wmi.eyelearner.app.repository.user.User
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow

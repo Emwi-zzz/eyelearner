@@ -3,8 +3,6 @@ package amu.wmi.eyelearner.app.home
 import amu.wmi.eyelearner.app.auth.domain.entities.Session
 import amu.wmi.eyelearner.app.auth.domain.usecase.LogoutUseCase
 import amu.wmi.eyelearner.app.auth.domain.usecase.ObserveSessionUseCase
-import amu.wmi.eyelearner.app.repository.user.User
-import amu.wmi.eyelearner.app.repository.user.UserRepository
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow

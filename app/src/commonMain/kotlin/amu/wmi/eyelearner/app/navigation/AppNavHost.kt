@@ -1,67 +1,67 @@
 package amu.wmi.eyelearner.app.navigation
 
+import amu.wmi.eyelearner.app.auth.presentation.AppAuthViewModel
 import amu.wmi.eyelearner.app.auth.presentation.login.LoginRoute
-import amu.wmi.eyelearner.app.auth.presentation.profile.ProfileRoute
-import amu.wmi.eyelearner.app.auth.presentation.profile.ProfileRoute
-import amu.wmi.eyelearner.app.stories.StoryDetailsRoute
-
-import amu.wmi.eyelearner.app.auth.presentation.profile.ProfileViewModel
+import amu.wmi.eyelearner.app.core.platform.getAuthCallbackParams
+import amu.wmi.eyelearner.app.navigable.NavigableRoute
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import amu.wmi.eyelearner.app.navigation.NavigationData
-import amu.wmi.eyelearner.app.auth.presentation.profile.ProfileIntent
-import amu.wmi.eyelearner.app.home.HomeIntent
-import amu.wmi.eyelearner.app.home.HomeRoute
-import amu.wmi.eyelearner.app.stories.MyStoriesRoute
-import amu.wmi.eyelearner.app.stories.MyStoriesScreen
-import amu.wmi.eyelearner.app.stories.SearchStoriesRoute
-import amu.wmi.eyelearner.app.stories.MyStoriesScreen
-import androidx.navigation.toRoute
-import amu.wmi.eyelearner.app.stories.TaskRoute
-import androidx.navigation.compose.navigation
-import androidx.compose.runtime.remember
-import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.navigation.NavBackStackEntry
 import org.koin.compose.viewmodel.koinViewModel
-import amu.wmi.eyelearner.app.navigable.NavigableViewModel
-import amu.wmi.eyelearner.app.navigable.NavigableIntent
-import amu.wmi.eyelearner.app.navigable.NavigableRoute
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
 
 @Composable
 fun AppNavHost(
     modifier: Modifier = Modifier,
     navController: NavHostController = rememberNavController(),
-    startDestination: Route = Route.Login,
+    authViewModel: AppAuthViewModel = koinViewModel(),
+    onNavHostReady: suspend (NavHostController) -> Unit = {},
 ) {
+    val authState by authViewModel.state.collectAsState()
+
+    if (authState.isRestoring) {
+        Box(modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            CircularProgressIndicator()
+        }
+        return
+    }
+
+    LaunchedEffect(navController) {
+        onNavHostReady(navController)
+    }
+
+    LaunchedEffect(authState.session) {
+        val destination = if (authState.session == null) Route.Login else Route.Navigable
+        navController.navigate(destination) {
+            popUpTo(navController.graph.id) { inclusive = true }
+            launchSingleTop = true
+        }
+    }
+
     NavHost(
         modifier = modifier,
         navController = navController,
-        startDestination = startDestination,
+        startDestination = if (authState.session == null) Route.Login else Route.Navigable,
     ) {
         composable<Route.Login> {
-            LoginRoute(
-                onLoginSuccess = {
-                    navController.navigate(Route.Navigable) {
-                        popUpTo<Route.Login> { inclusive = true }
-                    }
-                }
-            )
+            LoginRoute(initialError = authState.errorMessage)
         }
-
         composable<Route.Navigable> {
             NavigableRoute(
                 onLoggedOut = {
                     navController.navigate(Route.Login) {
                         popUpTo<Route.Navigable> { inclusive = true }
                     }
-                }
+                },
             )
         }
     }

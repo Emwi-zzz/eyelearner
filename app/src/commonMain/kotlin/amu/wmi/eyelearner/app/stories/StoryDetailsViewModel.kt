@@ -12,8 +12,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import amu.wmi.eyelearner.app.repository.user.User
-import amu.wmi.eyelearner.app.repository.user.UserRepository
 
 
 
@@ -24,7 +22,7 @@ data class StoryDetailsScreenState(
 
 )
 
-class StoryDetailsViewModel(val storyRepository : StoryRepository,private val userRepository: UserRepository) :ViewModel()
+class StoryDetailsViewModel(val storyRepository : StoryRepository) :ViewModel()
 {
 
     private val _state = MutableStateFlow(StoryDetailsScreenState())

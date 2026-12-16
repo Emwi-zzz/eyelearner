@@ -3,8 +3,9 @@ package amu.wmi.eyelearner.app.navigable
 import amu.wmi.eyelearner.app.auth.domain.entities.Session
 import amu.wmi.eyelearner.app.auth.domain.usecase.LogoutUseCase
 import amu.wmi.eyelearner.app.auth.domain.usecase.ObserveSessionUseCase
-import amu.wmi.eyelearner.app.repository.user.User
-import amu.wmi.eyelearner.app.repository.user.UserRepository
+import amu.wmi.eyelearner.app.user.domain.model.User
+import amu.wmi.eyelearner.app.user.domain.usecase.ObserveCurrentUserUseCase
+import amu.wmi.eyelearner.app.user.domain.usecase.RefreshCurrentUserUseCase
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -12,12 +13,11 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-
 data class NavigableScreenState(
     val session: Session? = null,
     val isLoading: Boolean = false,
     val isLoggedOut: Boolean = false,
-    val user: User = User()
+    val user: User = User(),
 )
 
 sealed interface NavigableIntent {
@@ -27,40 +27,31 @@ sealed interface NavigableIntent {
 class NavigableViewModel(
     private val observeSessionUseCase: ObserveSessionUseCase,
     private val logoutUseCase: LogoutUseCase,
-    private val userRepository: UserRepository
-
+    observeCurrentUserUseCase: ObserveCurrentUserUseCase,
+    refreshCurrentUserUseCase: RefreshCurrentUserUseCase,
 ) : ViewModel() {
-    val defaultUserId = "1"
-
     private val _state = MutableStateFlow(NavigableScreenState())
     val state = _state.asStateFlow()
 
     init {
-        // Session
         viewModelScope.launch {
             observeSessionUseCase().collect { session ->
-                _state.update { it.copy(session = session) }
-            }
-        }
-
-        // User
-        viewModelScope.launch {
-            var user = userRepository.getUser(defaultUserId)          // suspend or not, depending on your repo
-            if(user == null){
-                userRepository.addUser(User(defaultUserId, "szydab", ""))
-                user = userRepository.getUser(defaultUserId)
-            }
-
-            userRepository.observeUser(defaultUserId)
-                .collect { user ->
-                    _state.update { it.copy(user = user ?: User()) }
+                _state.update {
+                    it.copy(session = session, isLoggedOut = session == null)
                 }
+            }
         }
+        viewModelScope.launch {
+            observeCurrentUserUseCase().collect { user ->
+                _state.update { it.copy(user = user ?: User()) }
+            }
+        }
+        viewModelScope.launch { refreshCurrentUserUseCase() }
     }
 
     fun handleIntent(intent: NavigableIntent) {
         when (intent) {
-            is NavigableIntent.Logout -> viewModelScope.launch { logout() }
+            NavigableIntent.Logout -> viewModelScope.launch { logout() }
         }
     }
 

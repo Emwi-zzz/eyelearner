@@ -12,50 +12,33 @@ import amu.wmi.eyelearner.app.auth.domain.usecase.InitLoginUseCase
 import amu.wmi.eyelearner.app.auth.domain.usecase.LogoutUseCase
 import amu.wmi.eyelearner.app.auth.domain.usecase.ObserveSessionUseCase
 import amu.wmi.eyelearner.app.auth.domain.usecase.RefreshSessionUseCase
+import amu.wmi.eyelearner.app.auth.domain.usecase.RestoreSessionUseCase
+import amu.wmi.eyelearner.app.auth.presentation.AppAuthViewModel
 import amu.wmi.eyelearner.app.auth.presentation.login.LoginViewModel
-import amu.wmi.eyelearner.app.auth.presentation.profile.ProfileViewModel
-import amu.wmi.eyelearner.app.core.network.HttpClientFactory
 import amu.wmi.eyelearner.app.core.platform.openUrl
-import amu.wmi.eyelearner.app.repository.story.StoryLocalDataSource
-import amu.wmi.eyelearner.app.repository.story.StoryRepository
-import amu.wmi.eyelearner.app.repository.story.StoryRepository_ImplLocal
-import amu.wmi.eyelearner.app.repository.user.UserLocalDataSourceImpl
-import amu.wmi.eyelearner.app.repository.user.UserRepository
-import amu.wmi.eyelearner.app.repository.user.UserRepository_ImplLocal
-import io.ktor.client.HttpClient
+import org.koin.core.module.dsl.bind
+import org.koin.core.module.dsl.factoryOf
+import org.koin.core.module.dsl.singleOf
 import org.koin.core.module.dsl.viewModel
+import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.module
-import amu.wmi.eyelearner.app.repository.story.StoryLocalDataSourceImpl
-import amu.wmi.eyelearner.app.repository.user.UserLocalDataSource
 
 val authModule = module {
-    single<HttpClient> { HttpClientFactory.create("https://eyelearner.projektstudencki.pl/") }
-    single<AuthRemoteDataSource> { AuthRemoteDataSourceImpl(get()) }
+    includes(sessionStorageModule)
+    singleOf(::AuthRemoteDataSourceImpl) { bind<AuthRemoteDataSource>() }
+    singleOf(::SessionLocalDataSourceImpl) { bind<SessionLocalDataSource>() }
+    singleOf(::SessionRepositoryImpl) { bind<SessionRepository>() }
 
-    single<SessionLocalDataSource> { SessionLocalDataSourceImpl() }
-    single<SessionRepository> { SessionRepositoryImpl(get(), get()) }
+    factoryOf(::InitLoginUseCase)
+    factoryOf(::FinalizeLoginUseCase)
+    factoryOf(::GetSessionUseCase)
+    factoryOf(::ObserveSessionUseCase)
+    factoryOf(::LogoutUseCase)
+    factoryOf(::RefreshSessionUseCase)
+    factoryOf(::RestoreSessionUseCase)
 
-    single<UserLocalDataSource> { UserLocalDataSourceImpl() }
-    single<UserRepository> { UserRepository_ImplLocal(get()) }
-
-    factory<InitLoginUseCase> { InitLoginUseCase(get()) }
-    factory<FinalizeLoginUseCase> { FinalizeLoginUseCase(get()) }
-    factory<GetSessionUseCase> { GetSessionUseCase(get()) }
-    factory<ObserveSessionUseCase> { ObserveSessionUseCase(get()) }
-    factory<LogoutUseCase> { LogoutUseCase(get()) }
-    factory<RefreshSessionUseCase> { RefreshSessionUseCase(get()) }
-
-
-
-    viewModel<LoginViewModel> {
-        LoginViewModel(
-            initLoginUseCase = get(),
-            finalizeLoginUseCase = get(),
-            observeSessionUseCase = get(),
-            onOpenUrl = { url -> openUrl(url) }
-        )
+    viewModel { AppAuthViewModel(get(), get(), get()) }
+    viewModel {
+        LoginViewModel(get(), get(), get()) { url -> openUrl(url) }
     }
-
-
-
 }

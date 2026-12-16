@@ -48,7 +48,6 @@ import androidx.navigation.NavBackStackEntry
 import org.koin.compose.viewmodel.koinViewModel
 import amu.wmi.eyelearner.app.navigable.NavigableViewModel
 import amu.wmi.eyelearner.app.navigable.NavigableIntent
-import amu.wmi.eyelearner.app.navigable.NavigableRoute
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -90,7 +89,7 @@ fun NavigableRoute(
 
     val innerNavController = rememberNavController()
 
-    val navData = remember(innerNavController) {
+    val navData = remember(innerNavController, state.user) {
         NavigationData(
             onHome        = { innerNavController.navigate(Route.Home) },
             onSearchStory = { innerNavController.navigate(Route.SearchStories) },
@@ -99,8 +98,8 @@ fun NavigableRoute(
             onSettings    = { /* TODO */ },
             onProfile     = { innerNavController.navigate(Route.Profile) },
             onLoggedOut   = { navigableViewModel.handleIntent(NavigableIntent.Logout) },
-            profileName   = "",
-            profileAvatarUrl = "",
+            profileName = state.user.name,
+            profileAvatarUrl = state.user.avatarUrl.orEmpty(),
         )
     }
 
@@ -109,7 +108,7 @@ fun NavigableRoute(
 
     NavigableScreen(
         navData = navData,
-        userName = state.user.userName,
+        userName = state.user.name,
         openMenu = openMenu
     ) { padding ->
         NavHost(

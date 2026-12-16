@@ -1,5 +1,27 @@
 import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
+val apiBaseUrl = providers.gradleProperty("apiBaseUrl")
+    .orElse("http://localhost:8080")
+val generatedConfigDir = layout.buildDirectory.dir("generated/webConfig")
+val generateWebConfig by tasks.registering {
+    val url = apiBaseUrl
+    val outputDir = generatedConfigDir
+    outputs.dir(outputDir)
+    inputs.property("apiBaseUrl", url)
+
+    doLast {
+        val file = outputDir.get().file("amu/wmi/eyelearner/app/WebConfig.kt").asFile
+        file.parentFile.mkdirs()
+        file.writeText(
+            """
+            package amu.wmi.eyelearner.app
+
+            internal const val API_BASE_URL: String = ${url.get().let { "\"${it.replace("\\", "\\\\").replace("\"", "\\\"")}\"" }}
+
+            """.trimIndent()
+        )
+    }
+}
 
 plugins {
     alias(libs.plugins.composeMultiplatform)
@@ -54,8 +76,23 @@ kotlin {
             implementation(libs.coil.compose)
             implementation(libs.coil.network.ktor3)
         }
+        commonTest.dependencies {
+            implementation(libs.kotlin.test)
+            implementation(libs.kotlinx.coroutines.core)
+            implementation(libs.kotlinx.coroutines.test)
+            implementation(libs.ktor.client.core)
+            implementation(libs.ktor.client.contentNegotiation)
+            implementation(libs.ktor.serialization.json)
+            implementation(libs.ktor.client.mock)
+            implementation(libs.koin.test)
+        }
         wasmJsMain.dependencies {
             implementation(libs.ktor.client.js)
         }
+        getByName("wasmJsMain").kotlin.srcDir(generateWebConfig)
     }
+}
+
+tasks.matching { it.name.startsWith("compile") && it.name.contains("WasmJs") }.configureEach {
+    dependsOn(generateWebConfig)
 }
