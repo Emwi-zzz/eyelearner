@@ -3,7 +3,7 @@ package amu.wmi.eyelearner.app
 import amu.wmi.eyelearner.app.core.di.appModule
 import amu.wmi.eyelearner.app.navigation.AppNavHost
 import amu.wmi.eyelearner.app.network.DEFAULT_API_BASE_URL
-import amu.wmi.eyelearner.app.theme.AppThemeProvider
+import amu.wmi.eyelearner.app.presentation.theme.AppThemeProvider
 import androidx.compose.runtime.Composable
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController

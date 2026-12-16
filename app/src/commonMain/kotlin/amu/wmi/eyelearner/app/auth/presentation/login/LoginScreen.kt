@@ -2,8 +2,6 @@ package amu.wmi.eyelearner.app.auth.presentation.login
 
 
 //region imports
-import amu.wmi.eyelearner.app.core.platform.clearAuthCallbackParams
-import amu.wmi.eyelearner.app.core.platform.getAuthCallbackParams
 import amu.wmi.eyelearner.app.core.platform.getCurrentUrl
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -40,11 +38,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 
 //My imports
-import amu.wmi.eyelearner.app.theme.LocalThemeManager
-import amu.wmi.eyelearner.app.theme.CreatureBody
-import amu.wmi.eyelearner.app.theme.DoubleEye
-import amu.wmi.eyelearner.app.theme.Background
-import amu.wmi.eyelearner.app.theme.ThemeManager
+import amu.wmi.eyelearner.app.presentation.theme.LocalThemeManager
+import amu.wmi.eyelearner.app.presentation.theme.CreatureBody
+import amu.wmi.eyelearner.app.presentation.theme.DoubleEye
+import amu.wmi.eyelearner.app.presentation.theme.Background
+import amu.wmi.eyelearner.app.presentation.theme.ThemeManager
 //endregion
 
 
