@@ -1,5 +1,6 @@
 package amu.wmi.eyelearner.app.repository.story
 
+import amu.wmi.eyelearner.app.navigation.RgbColor
 import androidx.compose.ui.graphics.Color
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.KSerializer
@@ -29,9 +30,9 @@ data class Story(
     val name: String,
     val authors: String,
     val semester: String,
-    @Serializable(with = ColorSerializer::class)
-    val color: Color,
+    val color: RgbColor,
     val category: String = "Kurs",
-    val tasks : MutableList<Task> = mutableListOf()
+
+    val tasks : MutableList<String> = mutableListOf()
 )
 

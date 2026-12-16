@@ -7,3 +7,4 @@ object AuthEndpoints {
     const val REFRESH = "$BASE/refresh"
     const val LOGOUT = "$BASE/logout"
 }
+

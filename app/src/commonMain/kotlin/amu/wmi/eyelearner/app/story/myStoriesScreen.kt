@@ -1,18 +1,14 @@
-package amu.wmi.eyelearner.app.stories
+package amu.wmi.eyelearner.app.story
 
 //region imports
-import amu.wmi.eyelearner.app.navigation.GenericMenu
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import org.koin.compose.viewmodel.koinViewModel
 import androidx.compose.ui.BiasAlignment
 
-import amu.wmi.eyelearner.app.navigation.MenuType
-import amu.wmi.eyelearner.app.navigation.NavigationData
 import amu.wmi.eyelearner.app.theme.LocalThemeManager
 import amu.wmi.eyelearner.app.theme.MenuCreature
 import androidx.compose.foundation.background
@@ -178,7 +174,7 @@ fun MyStoriesScreen(
                 colors = CardDefaults.cardColors(containerColor = theme.secondaryPanel_color)
         ) {
                 Column(Modifier.fillMaxWidth().padding(9.dp)) {
-                    Box(Modifier.fillMaxWidth().height(92.dp).clip(RoundedCornerShape(10.dp)).background(story.color))
+                    Box(Modifier.fillMaxWidth().height(92.dp).clip(RoundedCornerShape(10.dp)).background(story.color.toComposeColor()))
                     Spacer(Modifier.height(7.dp))
                     Text(story.name, color = theme.text_color, style = LocalThemeManager.current.getTextFont(fontSize = 13.sp), maxLines = 2, overflow = TextOverflow.Ellipsis, minLines = 2)
                     Spacer(Modifier.height(5.dp))
