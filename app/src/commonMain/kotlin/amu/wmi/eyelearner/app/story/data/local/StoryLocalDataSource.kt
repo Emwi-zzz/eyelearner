@@ -23,16 +23,8 @@ interface StoryLocalDataSource {
 
 class StoryLocalDataSourceImpl : StoryLocalDataSource {
     //private val _stories = MutableStateFlow<MutableList<Story>>(mutableListOf())
-    private val _stories = MutableStateFlow(mutableListOf(
-        Story(
-            id = "1",
-            name = "Zbieranie grzybów",
-            authors = "Tomasz Grzybialski",
-            semester = "2026/2027",
-            color = RgbColor(82, 210, 126),
-            tasks = mutableListOf()
-        )
-    ))
+    private val _stories = MutableStateFlow(mutableListOf<Story>())
+
     override val storiesFlow: Flow<MutableList<Story>> = _stories.asStateFlow()
 
     override suspend fun getStories(): MutableList<Story> =

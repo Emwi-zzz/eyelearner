@@ -8,7 +8,7 @@ data class StoryDto(
     val name: String,
     val authors: String,
     val semester: String,
-    val color: Int,
+    val color: String,
     val category: String,
     val tasks: List<String> = emptyList()
 )

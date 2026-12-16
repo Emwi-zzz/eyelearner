@@ -1,6 +1,7 @@
 package amu.wmi.eyelearner.app.story.domain.model
 
 import amu.wmi.eyelearner.app.presentation.RgbColor
+import amu.wmi.eyelearner.story.dto.StoryDto
 import androidx.compose.ui.graphics.Color
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.KSerializer
@@ -32,7 +33,14 @@ data class Story(
     val semester: String,
     val color: RgbColor,
     val category: String = "Kurs",
-
-    val tasks : MutableList<String> = mutableListOf()
 )
 
+
+fun StoryDto.toDomain() = Story(
+    id = id.orEmpty(),
+    name = name,
+    authors = authors,
+    semester = semester,
+    color = RgbColor.fromStorableString(color),
+    category = category,
+)

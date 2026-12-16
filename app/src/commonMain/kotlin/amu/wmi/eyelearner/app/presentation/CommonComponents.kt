@@ -657,24 +657,4 @@ fun GenerateResources(resources: List<Resource>, onIntent: (ResourceIntent) -> U
 //#endregion
 
 
-@Serializable
-data class RgbColor(
-    val red: Int,
-    val green: Int,
-    val blue: Int,
-    val alpha: Int = 255,
-) {
-    constructor(color: Color) : this(
-        red   = (color.toArgb() shr 16) and 0xFF,
-        green = (color.toArgb() shr 8)  and 0xFF,
-        blue  = color.toArgb()          and 0xFF,
-        alpha = (color.toArgb() shr 24) and 0xFF
-    )
-
-    fun toComposeColor(): Color = Color(red, green, blue, alpha)
-}
-
-
-
-
 

@@ -9,6 +9,7 @@ import amu.wmi.eyelearner.app.user.domain.model.User
 import amu.wmi.eyelearner.story.dto.StoryDto
 import amu.wmi.eyelearner.user.dto.UserDto
 
+import amu.wmi.eyelearner.app.story.domain.model.toDomain
 
 class StoryRepositoryImpl(
     private val localDataSource: StoryLocalDataSource,
@@ -16,7 +17,6 @@ class StoryRepositoryImpl(
 ) : StoryRepository {
 
     override suspend fun getStory(storyID: String): Story? {
-        // 1. Try local first, fallback to remote (or fetch remote directly depending on your strategy)
         return localDataSource.getStory(storyID) ?: remoteDataSource.getStoryById(storyID).toDomain()
     }
 
@@ -32,11 +32,3 @@ class StoryRepositoryImpl(
     }
 }
 
-private fun StoryDto.toDomain() = Story(
-    id = id.orEmpty(),
-    name = name,
-    authors = authors,
-    semester = semester,
-    color = RgbColor(color, color, color),
-    category = category,
-)

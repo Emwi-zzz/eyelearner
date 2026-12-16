@@ -6,8 +6,8 @@ data class Story(
     val name: String,
     val authors: String,
     val semester: String,
-    val color: Int,
-    val category: String,
+    val color: String,
+    val category: String = "Kurs",
 
 )
 
