@@ -7,12 +7,12 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import amu.wmi.eyelearner.app.repository.story.StoryRepository
 import amu.wmi.eyelearner.app.repository.story.Story
+import amu.wmi.eyelearner.app.user.domain.repository.UserRepository
 import androidx.lifecycle.ViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import amu.wmi.eyelearner.app.repository.user.UserRepository
 
 
 

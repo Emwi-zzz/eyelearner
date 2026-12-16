@@ -31,6 +31,7 @@ import androidx.compose.ui.unit.dp
 import org.koin.compose.viewmodel.koinViewModel
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Surface
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.graphics.Color
 
@@ -76,40 +77,28 @@ fun TaskScreen(
     )
 
 
-    Box(modifier = Modifier.fillMaxSize()){
-
-        Column(
+    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+        Surface(
             modifier = Modifier
-                .fillMaxSize()
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 20.dp, vertical = 18.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
+                .widthIn(max = 920.dp)
+                .fillMaxWidth()
+                .padding(horizontal = 20.dp, vertical = 18.dp)
+            ,shape = RoundedCornerShape(18.dp)
+            ,color = theme.mainPanel_color
+            ,shadowElevation = 2.dp
         ) {
-            Card(
+            Column(
                 modifier = Modifier
-                    .widthIn(max = 920.dp)
-                    .fillMaxWidth(),
-
-                shape = RoundedCornerShape(18.dp),
-                colors = CardDefaults.cardColors(
-                    containerColor = theme.mainPanel_color
-                )
+                    .padding(20.dp)
+                    .verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                Column(
-                    modifier = Modifier.padding(horizontal=10.dp,vertical =20.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
+                TextButton(onClick = onBack) { Text(text = "Powrót", style = themeManager.getTextFont(color = theme.text_color)) }
 
-                    TextButton(onClick = onBack) {
-                        Text(
-                            "Powrót",
-                            style = themeManager.getTextFont(color = theme.text_color)
-                        )
-                    }
-                }
 
                 GenerateResources(resources, onResourceIntent)
             }
+
         }
 
         MenuCreature(
@@ -118,6 +107,7 @@ fun TaskScreen(
             modifier = Modifier.align(Alignment.BottomEnd)
         )
     }
+
 }
 
 

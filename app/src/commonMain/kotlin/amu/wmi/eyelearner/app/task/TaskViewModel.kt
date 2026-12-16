@@ -9,7 +9,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-import amu.wmi.eyelearner.app.repository.user.UserRepository
+import amu.wmi.eyelearner.app.user.domain.repository.UserRepository
 
 
 data class TaskScreenState(
@@ -25,8 +25,6 @@ class TaskViewModel(
 ) : ViewModel() {
     private val _state = MutableStateFlow(TaskScreenState())
     val state = _state.asStateFlow()
-
-
 
 
 //    fun loadTask(storyId: String, taskId: String) {

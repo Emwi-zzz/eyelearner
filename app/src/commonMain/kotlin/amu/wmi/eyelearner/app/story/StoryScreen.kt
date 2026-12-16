@@ -96,6 +96,7 @@ fun StoryScreen(
             modifier = Modifier.align(Alignment.BottomEnd)
         )
     }
+
 }
 
 
@@ -121,18 +122,6 @@ private fun StoryContent(
     val theme = themeManager.appTheme
 
 
-    val task: List<Resource> = getResources(
-        listOf<Resourcable>(
-            Resource.Header(text = "Task 1", textSize = 28f, textColor = ThemeColor.MAIN_TEXT),
-            Resource.Text(text = "zadanie do zrobienia", textColor = ThemeColor.TEXT),
-            Resource.Button(
-                ButtonType.OPEN_TASK,
-                "open task",
-                buttonColor = ThemeColor.CREATURE_BODY,
-            )
-        )
-    )
-
     val resources: List<Resource> = getResources(
         listOf<Resourcable>(
             Resource.Box(height = 150f, color = story.color),
@@ -140,7 +129,19 @@ private fun StoryContent(
             Resource.Text(text = "Autorzy: ${story.authors}", textColor = ThemeColor.TEXT),
             Resource.Text(text = "Semestr: ${story.semester}", textColor = ThemeColor.TEXT),
             Resource.Spacer(20f),
-            Resource.Resources(task, putInsideCard = true)
+            Resource.Resources(
+                getResources(
+                    listOf<Resourcable>(
+                        Resource.Header(text = "Task 1", textSize = 28f, textColor = ThemeColor.MAIN_TEXT),
+                        Resource.Text(text = "zadanie do zrobienia", textColor = ThemeColor.TEXT),
+                        Resource.Button(
+                            ButtonType.OPEN_TASK,
+                            "open task",
+                            buttonColor = ThemeColor.CREATURE_BODY,
+                        )
+                    )
+                ),
+                putInsideCard = true)
         )
     )
 

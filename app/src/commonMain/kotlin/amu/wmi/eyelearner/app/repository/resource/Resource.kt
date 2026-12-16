@@ -136,10 +136,11 @@ sealed interface Resourcable {
             var next = index + 1                    // this Resources node takes `index`
             val children = mutableListOf<Resource>()
             for (child in resources) {
-                val [after, r] = child.toResource(next)
+                val (after, r) = child.toResource(next)
                 next = after
                 children += r
             }
+
             return next to Resource(
                 id = "",
                 type = resourceType,
@@ -175,7 +176,7 @@ fun getResources(resourcables : List<Resourcable>) : List<Resource>{
 
     var i = 0
     for (resourcable in resourcables){
-        var [index, resource] = resourcable.toResource(i)
+        var (index, resource) = resourcable.toResource(i)
         resources = resources + resource
         i++
     }
