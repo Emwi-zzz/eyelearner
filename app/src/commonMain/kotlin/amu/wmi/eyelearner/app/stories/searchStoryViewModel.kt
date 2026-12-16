@@ -5,8 +5,6 @@ import amu.wmi.eyelearner.app.auth.domain.usecase.LogoutUseCase
 import amu.wmi.eyelearner.app.auth.domain.usecase.ObserveSessionUseCase
 import amu.wmi.eyelearner.app.repository.story.Story
 import amu.wmi.eyelearner.app.repository.story.StoryRepository
-import amu.wmi.eyelearner.app.repository.user.User
-import amu.wmi.eyelearner.app.repository.user.UserRepository
 import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -17,7 +15,6 @@ import kotlinx.coroutines.launch
 
 
 data class SearchStoriesScreenState(
-    val user: User = User(),
     val stories: MutableList<Story> = mutableListOf<Story>()
 )
 
@@ -26,33 +23,12 @@ sealed interface SearchStoriesIntent {
 }
 
 class SearchStoriesViewModel(
-    private val userRepository: UserRepository,
     private val storyRepository: StoryRepository
-
 ) : ViewModel() {
-    val defaultUserId = "1"
-
     private val _state = MutableStateFlow(SearchStoriesScreenState())
     val state = _state.asStateFlow()
 
     init {
-        // User
-        viewModelScope.launch {
-            var user = userRepository.getUser(defaultUserId)          // suspend or not, depending on your repo
-            if(user == null){
-                userRepository.addUser(User(defaultUserId, "szydab", ""))
-                user = userRepository.getUser(defaultUserId)
-            }
-            if(user == null)
-                user = User()
-
-            _state.update {
-                it.copy(
-                    user = user ?: User(),
-                )
-            }
-        }
-
         // Stories
         viewModelScope.launch {
             var stories = storyRepository.getStories()          // suspend or not, depending on your repo

@@ -7,6 +7,8 @@ data class User(
     val usosId: String,
     val firstName: String,
     val lastName: String,
+    val displayName: String = "$firstName $lastName".trim(),
+    val avatarUrl: String? = null,
     val createdAt: Instant = Instant.now(),
-    val updatedAt: Instant = Instant.now()
+    val updatedAt: Instant = Instant.now(),
 )

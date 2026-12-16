@@ -27,8 +27,9 @@ options:
 - Android app: `./gradlew :app:androidApp:assembleDebug`
 - Server: `./gradlew :server:run`
 - Web app:
-    - Wasm target (faster, modern browsers): `./gradlew :app:webApp:wasmJsBrowserDevelopmentRun`
-    - JS target (slower, supports older browsers): `./gradlew :app:webApp:jsBrowserDevelopmentRun`
+    - Wasm target (faster, modern browsers): `./gradlew :app:wasmJsBrowserDevelopmentRun`
+    - The API defaults to `http://localhost:8080`. Set `-PapiBaseUrl=https://your-api.example.com` on any web build or run task to use a different backend.
+    - GitHub Pages uses `https://eyelearner.projektstudencki.pl`; the repository variable `API_BASE_URL` can override it in the deployment workflow.
 - iOS app: open the [/app/iosApp](./app/iosApp) directory in Xcode and run it from there.
 
 ### Running tests

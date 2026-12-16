@@ -36,7 +36,9 @@ jobs:
         uses: actions/configure-pages@v5
 
       - name: Build wasmJs distribution
-        run: ./gradlew :app:wasmJsBrowserDistribution --no-daemon
+        env:
+          API_BASE_URL: ${{ vars.API_BASE_URL || 'https://eyelearner.projektstudencki.pl' }}
+        run: ./gradlew :app:wasmJsBrowserDistribution -PapiBaseUrl="$API_BASE_URL" --no-daemon
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

@@ -2,7 +2,6 @@ package amu.wmi.eyelearner.app.stories
 
 import amu.wmi.eyelearner.app.repository.story.StoryRepository
 import amu.wmi.eyelearner.app.repository.story.Task
-import amu.wmi.eyelearner.app.repository.user.User
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -10,7 +9,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-import amu.wmi.eyelearner.app.repository.user.UserRepository
 
 data class TaskScreenState(
     val task: Task? = null,
@@ -20,7 +18,7 @@ data class TaskScreenState(
 )
 
 class TaskViewModel(
-    private val storyRepository: StoryRepository, private val userRepository: UserRepository
+    private val storyRepository: StoryRepository
 ) : ViewModel() {
     private val _state = MutableStateFlow(TaskScreenState())
     val state = _state.asStateFlow()

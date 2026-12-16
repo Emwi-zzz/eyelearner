@@ -11,7 +11,8 @@ fun main() {
     val body = document.body ?: return
     ComposeViewport(body) {
         App(
-            onNavHostReady = { it.bindToBrowserNavigation() }
+            apiBaseUrl = API_BASE_URL,
+            onNavHostReady = { it.bindToBrowserNavigation() },
         )
     }
 
