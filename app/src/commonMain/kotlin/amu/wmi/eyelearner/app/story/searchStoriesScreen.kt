@@ -1,10 +1,8 @@
-package amu.wmi.eyelearner.app.stories
+package amu.wmi.eyelearner.app.story
 
 //region imports
-import amu.wmi.eyelearner.app.navigation.GenericMenu
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -12,8 +10,6 @@ import org.koin.compose.viewmodel.koinViewModel
 import androidx.compose.ui.BiasAlignment
 import androidx.compose.foundation.clickable
 
-import amu.wmi.eyelearner.app.navigation.MenuType
-import amu.wmi.eyelearner.app.navigation.NavigationData
 import amu.wmi.eyelearner.app.theme.LocalThemeManager
 import amu.wmi.eyelearner.app.theme.MenuCreature
 import androidx.compose.foundation.background
@@ -113,17 +109,44 @@ fun SearchBarAndResults(state: SearchStoriesScreenState,onOpenStory:(String)->Un
                         .clip(RoundedCornerShape(18.dp)).background(theme.secondaryPanel_color).padding(18.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    Text("Wyszukiwarka fabuł/kursów", style = LocalThemeManager.current.getTitleFont(fontSize = 28.sp, fontWeight = FontWeight.Bold))
+                    Text("Wyszukiwarka fabuł/kursów", style = LocalThemeManager.current.getTitleFont(fontSize = 32.sp, fontWeight = FontWeight.Bold))
                     Spacer(Modifier.height(12.dp))
                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         SearchInput(query, { query = it }, Modifier.weight(1f), "Wyszukaj fabułę lub kurs...")
                         Box {
-                            Button(onClick = { filterExpanded = true }, colors = ButtonDefaults.buttonColors(containerColor = theme.interactiblePanel_color), contentPadding = PaddingValues(horizontal = 22.dp, vertical = 8.dp)) {
-                                Text("Filtruj", color = theme.text_color)
+                            Button(
+                                onClick = { filterExpanded = true },
+                                shape = RoundedCornerShape(12.dp),
+                                colors = ButtonDefaults.buttonColors(
+                                    containerColor = theme.interactiblePanel_color,
+                                    contentColor = theme.text_color
+                                ),
+                                contentPadding = PaddingValues(horizontal = 26.dp, vertical = 12.dp)
+                            ) {
+                                Text("Filtruj", style = LocalThemeManager.current.getTextFont(fontSize = 18.sp, fontWeight = FontWeight.SemiBold))
                             }
-                            DropdownMenu(expanded = filterExpanded, onDismissRequest = { filterExpanded = false }) {
+                            DropdownMenu(
+                                expanded = filterExpanded,
+                                onDismissRequest = { filterExpanded = false },
+                                shape = RoundedCornerShape(14.dp),
+                                containerColor = theme.secondaryPanel_color,
+                                tonalElevation = 0.dp,
+                                shadowElevation = 8.dp
+                            ) {
                                 listOf("Wszystkie", "Kurs", "Fabuła").forEach { option ->
-                                    DropdownMenuItem(text = { Text(option) }, onClick = { selectedFilter = option; filterExpanded = false })
+                                    DropdownMenuItem(
+                                        text = {
+                                            Text(
+                                                option,
+                                                style = LocalThemeManager.current.getTextFont(
+                                                    color = if (selectedFilter == option) theme.mainText_color else theme.text_color,
+                                                    fontSize = 17.sp,
+                                                    fontWeight = if (selectedFilter == option) FontWeight.Bold else FontWeight.Medium
+                                                )
+                                            )
+                                        },
+                                        onClick = { selectedFilter = option; filterExpanded = false }
+                                    )
                                 }
                             }
                         }
@@ -153,9 +176,9 @@ private fun SearchResultRow(item: Story, onClick: ()->Unit) {
         Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).padding(horizontal = 8.dp, vertical = 9.dp).clickable(onClick = onClick),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Text(item.name, modifier = Modifier.weight(1f), color = theme.text_color, style = LocalThemeManager.current.getTextFont(fontSize = 16.sp), maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(item.name, modifier = Modifier.weight(1f), color = theme.text_color, style = LocalThemeManager.current.getTextFont(fontSize = 18.sp, fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis)
         Spacer(Modifier.width(12.dp))
-        Text(item.authors, color = theme.secondaryText_color, style = LocalThemeManager.current.getTextFont(fontSize = 11.sp), maxLines = 1)
+        Text(item.authors, color = theme.secondaryText_color, style = LocalThemeManager.current.getTextFont(fontSize = 14.sp), maxLines = 1)
     }
 }
 
@@ -163,8 +186,8 @@ private fun SearchResultRow(item: Story, onClick: ()->Unit) {
 @Composable
 private fun SearchInput(value: String, onValueChange: (String) -> Unit, modifier: Modifier, placeholder: String) {
     val theme = LocalThemeManager.current.appTheme
-    Box(modifier.height(40.dp).clip(RoundedCornerShape(9.dp)).background(theme.interactiblePanel_color).padding(horizontal = 12.dp), contentAlignment = Alignment.CenterStart) {
-        if (value.isEmpty()) Text(placeholder, color = theme.tertiaryText_color, fontSize = 14.sp)
-        BasicTextField(value = value, onValueChange = onValueChange, singleLine = true, textStyle = LocalThemeManager.current.getTextFont(color = theme.text_color, fontSize = 15.sp), modifier = Modifier.fillMaxWidth())
+    Box(modifier.height(52.dp).clip(RoundedCornerShape(12.dp)).background(theme.interactiblePanel_color).padding(horizontal = 16.dp), contentAlignment = Alignment.CenterStart) {
+        if (value.isEmpty()) Text(placeholder, color = theme.tertiaryText_color, style = LocalThemeManager.current.getTextFont(fontSize = 17.sp))
+        BasicTextField(value = value, onValueChange = onValueChange, singleLine = true, textStyle = LocalThemeManager.current.getTextFont(color = theme.text_color, fontSize = 18.sp), modifier = Modifier.fillMaxWidth())
     }
 }
