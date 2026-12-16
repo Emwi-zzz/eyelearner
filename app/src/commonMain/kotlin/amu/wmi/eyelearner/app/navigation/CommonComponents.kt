@@ -53,6 +53,7 @@ import androidx.compose.ui.unit.Dp
 //my imports
 import amu.wmi.eyelearner.app.theme.ThemeManager
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -151,10 +152,10 @@ fun NavBar(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .fillMaxHeight(1f / 12f)
+            .heightIn(min = 64.dp)
 //            .background(LocalThemeManager.current.creatureTheme.body_color)
             .background(LocalThemeManager.current.appTheme.mainPanel_color)
-            .padding(horizontal = 24.dp),
+            .padding(horizontal = 30.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(4.dp)
     ) {
@@ -210,7 +211,7 @@ fun NavBar(
             ) {
                 Box(
                     modifier = Modifier
-                        .size(32.dp)
+                        .size(38.dp)
                         .clip(CircleShape)
                         .background(
                             if (profileHovered || profileMenuExpanded) openedMenuColor
@@ -222,7 +223,7 @@ fun NavBar(
                                     contentDescription = "Zdjęcie profilowe",
                                     contentScale = ContentScale.Crop,
                                     modifier = Modifier
-                                        .size(32.dp)
+                                        .size(38.dp)
                                         .clip(CircleShape)
                                 )
                             }
@@ -233,7 +234,7 @@ fun NavBar(
                     text = userName,
                     color = if (profileHovered || profileMenuExpanded) openedMenuColor
                     else otherMenuColor,
-                    style = LocalThemeManager.current.getTitleFont(fontSize = 20.sp),
+                    style = LocalThemeManager.current.getTitleFont(fontSize = 22.sp, fontWeight = FontWeight.SemiBold),
                     overflow = TextOverflow.Ellipsis
                 )
             }
@@ -327,14 +328,15 @@ fun NavBar(
                     onClick = onClick
                 )
                 .background(Color.Transparent)
-                .padding(horizontal = 16.dp, vertical = 8.dp),
+                .padding(horizontal = 18.dp, vertical = 10.dp),
             contentAlignment = Alignment.Center
         ) {
             Text(
                 text = text,
                 style = LocalThemeManager.current.getTitleFont(
                     color = textColor,
-                    fontSize = 20.sp,
+                    fontSize = 22.sp,
+                    fontWeight = FontWeight.SemiBold
                 ),
                 overflow = TextOverflow.Ellipsis
             )

@@ -126,8 +126,8 @@ import androidx.compose.foundation.layout.fillMaxHeight
                 ) {
                     UserIconAndUserName(
                         userName = displayedUsername,
-                        fontSize = 50.sp,
-                        circleSize = 100.dp,
+                        fontSize = 18.sp,
+                        circleSize = 40.dp,
                         spacing = 16.dp,
                         imageUrl = if (state.isEditing) state.editedAvatarUrl else state.user.avatarUrl,
                         modifier = Modifier.offset(x = 10.dp, y = 10.dp)
@@ -185,7 +185,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 
                         )
 
-                        Spacer(modifier = Modifier.height(30.dp))
+                        Spacer(modifier = Modifier.height(22.dp))
 
                         LabeledInputField(
                             label = "Nazwa Użytkownika",

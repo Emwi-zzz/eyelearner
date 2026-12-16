@@ -21,6 +21,9 @@ sealed interface Route {
     @Serializable
     data object MyStories : Route
 
+    @Serializable
+    data object Calendar : Route
+
 
     @Serializable
     data class Story (val storyId: String) : Route
