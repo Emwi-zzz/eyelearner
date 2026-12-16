@@ -59,7 +59,9 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.TextField
+import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.TextUnit
@@ -540,24 +542,18 @@ fun GenerateResources(resources: List<Resource>, onIntent: (ResourceIntent) -> U
         @Composable
         private fun GenerateInputField(resource: Resource, onIntent: (ResourceIntent) -> Unit) {
             val res: Resource.InputField = GetFromJson(resource)
+            val themeManager = LocalThemeManager.current
 
-            TextField(
+            OutlinedTextField(
                 value = res.placeHolderText,
                 onValueChange = { newText ->
-                    onIntent(ResourceIntent.Input(resource.index, newText))
+//                    onIntent(ResourceIntent.Input(resource.index, newText))
                 },
-                textStyle = LocalThemeManager.current.getTitleFont(
-                    color = LocalThemeManager.current.getThemeColor(res.textColor)
+                textStyle = themeManager.getTitleFont(
+                    color = LocalThemeManager.current.getThemeColor(res.textColor),
                 ),
-                label = {
-                    Text(
-                        text = resource.value,
-                        style = LocalThemeManager.current.getTextFont(
-                            color = LocalThemeManager.current.appTheme.secondaryText_color
-                        )
-                    )
-                },
-                modifier = Modifier.fillMaxWidth()
+                label = { Text(text=resource.value, style = themeManager.getTextFont(color = LocalThemeManager.current.getThemeColor(res.textColor),)) },
+                modifier = Modifier.fillMaxWidth(),
             )
         }
 

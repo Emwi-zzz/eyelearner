@@ -6,6 +6,7 @@ import amu.wmi.eyelearner.app.navigation.RgbColor
 import amu.wmi.eyelearner.app.repository.resource.getResources
 import amu.wmi.eyelearner.app.repository.resource.Resourcable
 import amu.wmi.eyelearner.app.repository.resource.Resource
+import amu.wmi.eyelearner.app.repository.resource.Resource.ButtonType
 import amu.wmi.eyelearner.app.repository.resource.ResourceIntent
 import amu.wmi.eyelearner.app.theme.LocalThemeManager
 import amu.wmi.eyelearner.app.theme.MenuCreature
@@ -66,12 +67,17 @@ fun TaskScreen(
 
     val resources: List<Resource> = getResources(
         listOf<Resourcable>(
-            Resource.Box(height = 50f, color = RgbColor(Color.Blue)),
+//            Resource.Box(height = 50f, color = RgbColor(Color.Blue)),
             Resource.Title(text = "Zadanie", textSize = 28f, textColor = ThemeColor.MAIN_TEXT),
-            Resource.Text(text = "treść zadania", textColor = ThemeColor.TEXT),
+            Resource.Text(text = "Celem zadania jest zaprojektowanie i zaimplementowanie aplikacji webowej służącej do rezerwacji sal konferencyjnych w budynku uczelni. System ma obsługiwać trzy role użytkowników: Studenta, Pracownika oraz Administratora. Każda rola posiada odrębny zestaw uprawnień i widoków. Aplikacja musi zapewniać spójny mechanizm uwierzytelniania, walidacji danych oraz raportowania.\n" +
+                    "\n" +
+                    "Projekt powinien zostać zrealizowany z wykorzystaniem nowoczesnego stosu technologicznego (np. Kotlin + Ktor/Spring Boot + PostgreSQL, frontend w React/Vue lub Compose Multiplatform). Wymagane jest zastosowanie architektury warstwowej (controller → service → repository) oraz pokrycie kluczowej logiki testami jednostkowymi.",
+                textColor = ThemeColor.TEXT, textSize = 15f),
             Resource.Spacer(20f),
+            Resource.InputField(""),
             Resource.Resources(),
 
+            Resource.Button(ButtonType.SAVE_CHANGES ,"Prześlij odpowiedź", buttonColor = ThemeColor.CREATURE_BODY),
     //      Button zakończ
         )
     )

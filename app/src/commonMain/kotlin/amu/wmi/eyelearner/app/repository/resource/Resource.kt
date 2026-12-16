@@ -84,8 +84,9 @@ sealed interface Resourcable {
 
     @Serializable data class InputField(
         val placeHolderText: String,
-        val textSize: Float = 100f,
-        val textColor: ThemeColor = ThemeColor.SECONDARY_TEXT
+        val textSize: Float = 10f,
+        val textColor: ThemeColor = ThemeColor.SECONDARY_TEXT,
+        val inputFieldColor: ThemeColor = ThemeColor.MAIN_PANEL
     ) : Resourcable {
         override val resourceType get() = ResourceType.INPUT_FIELD
     }
