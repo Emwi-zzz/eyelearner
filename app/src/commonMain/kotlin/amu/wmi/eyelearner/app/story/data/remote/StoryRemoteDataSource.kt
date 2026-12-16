@@ -1,5 +1,9 @@
 package amu.wmi.eyelearner.app.story.data.remote
 
+import amu.wmi.eyelearner.story.StoryEndpoints
+import amu.wmi.eyelearner.story.dto.GetStoriesResponse
+import amu.wmi.eyelearner.story.dto.GetStoryResponse
+import amu.wmi.eyelearner.story.dto.StoryDto
 import amu.wmi.eyelearner.user.UserEndpoints
 import amu.wmi.eyelearner.user.dto.UpdateUserRequest
 import amu.wmi.eyelearner.user.dto.UserDto
@@ -16,37 +20,47 @@ import io.ktor.http.isSuccess
 
 
 interface StoryRemoteDataSource {
-    suspend fun getCurrentUser(accessToken: String): UserDto
-    suspend fun updateCurrentUser(accessToken: String, request: UpdateUserRequest): UserDto
+    suspend fun getStoryById(storyId: String): StoryDto
+    suspend fun getStories(): List<StoryDto>
+    suspend fun getUserStories(userId : String): List<StoryDto>
 }
 
-class UserRemoteDataSourceImpl(
+class StoryRemoteDataSourceImpl(
     private val httpClient: HttpClient,
-) : UserRemoteDataSource {
-    override suspend fun getCurrentUser(accessToken: String): UserDto =
-        httpClient.get(UserEndpoints.ME) {
-            header(HttpHeaders.Authorization, "Bearer $accessToken")
-        }.userBody()
+) : StoryRemoteDataSource {
 
-    override suspend fun updateCurrentUser(
-        accessToken: String,
-        request: UpdateUserRequest,
-    ): UserDto = httpClient.put(UserEndpoints.ME) {
-        header(HttpHeaders.Authorization, "Bearer $accessToken")
-        setBody(request)
-    }.userBody()
+    override suspend fun getStoryById(storyId: String): StoryDto =
+        httpClient.get(StoryEndpoints.BY_ID.replace("{storyId}", storyId)) {
+        }.storyBody()
 
-    private suspend fun io.ktor.client.statement.HttpResponse.userBody(): UserDto {
+    override suspend fun getStories(): List<StoryDto> =
+        httpClient.get(StoryEndpoints.ALL) {}.storiesBody()
+
+    override suspend fun getUserStories(userId: String): List<StoryDto> =
+        httpClient.get(StoryEndpoints.BY_USER.replace("{userId}", userId)) {}.storiesBody()
+
+
+
+    private suspend fun io.ktor.client.statement.HttpResponse.storyBody(): StoryDto {
+        ensureSuccess()
+        return body<GetStoryResponse.Success>().story
+    }
+
+    private suspend fun io.ktor.client.statement.HttpResponse.storiesBody(): List<StoryDto> {
+        ensureSuccess()
+        return body<GetStoriesResponse.Success>().stories
+    }
+
+    private suspend fun io.ktor.client.statement.HttpResponse.ensureSuccess() {
         if (!status.isSuccess()) {
-            if (status == HttpStatusCode.Unauthorized) throw UserUnauthorizedException()
-            val message = runCatching { body<UserProfileResponse.InvalidProfile>().message }
-                .getOrDefault("User request failed (${status.value})")
-            throw UserRequestException(message)
+            if (status == HttpStatusCode.Unauthorized) throw StoryUnauthorizedException()
+            val message = runCatching { body<GetStoryResponse.Error>().message }
+                .getOrDefault("Story request failed (${status.value})")
+            throw StoryRequestException(message)
         }
-        return body<UserProfileResponse.Success>().user
     }
 }
 
-class UserRequestException(message: String) : Exception(message)
 
-class UserUnauthorizedException : Exception("Session expired")
+class StoryRequestException(message: String) : Exception(message)
+class StoryUnauthorizedException : Exception("Session expired")

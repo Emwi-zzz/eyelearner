@@ -32,9 +32,9 @@ data class ResourceDto(
 @Serializable
 sealed interface GetStoryResponse {
     @Serializable
-    data class Success(val user: StoryDto) : GetStoryResponse
+    data class Success(val story: StoryDto) : GetStoryResponse
 
-    data class Failure(val error: String) : GetStoryResponse
+    data class Error(val message: String) : GetStoryResponse
 
 }
 

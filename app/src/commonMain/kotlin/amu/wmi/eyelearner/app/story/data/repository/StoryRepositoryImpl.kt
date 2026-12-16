@@ -17,10 +17,10 @@ class StoryRepositoryImpl(
 
     override suspend fun getStory(storyID: String): Story? {
         // 1. Try local first, fallback to remote (or fetch remote directly depending on your strategy)
-        return localDataSource.getStory(storyID) ?: remoteDataSource.getStory(storyID)?.toDomain()
+        return localDataSource.getStory(storyID) ?: remoteDataSource.getStoryById(storyID).toDomain()
     }
 
-    override suspend fun getStories(): List<Story> {
+    override suspend fun getStories(): MutableList<Story> {
         val remoteStories: MutableList<Story> = remoteDataSource
             .getStories()
             .map { it.toDomain() }
