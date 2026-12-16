@@ -8,15 +8,23 @@ import amu.wmi.eyelearner.app.story.data.local.StoryLocalDataSource
 import amu.wmi.eyelearner.app.story.data.local.StoryLocalDataSourceImpl
 import amu.wmi.eyelearner.app.story.domain.repository.StoryRepository
 import amu.wmi.eyelearner.app.story.data.repository.StoryRepositoryImpl
+import amu.wmi.eyelearner.app.user.domain.usecase.RefreshCurrentUserUseCase
+import amu.wmi.eyelearner.app.user.domain.usecase.UpdateCurrentUserUseCase
 import org.koin.core.module.dsl.bind
+import org.koin.core.module.dsl.factoryOf
 import org.koin.core.module.dsl.singleOf
 import org.koin.dsl.module
 
+
 val storyModule = module {
+
     singleOf(::StoryLocalDataSourceImpl) { bind<StoryLocalDataSource>() }
     singleOf(::StoryRepositoryImpl) { bind<StoryRepository>() }
 
     singleOf(::ResourceLocalDataSourceImpl) { bind<ResourceLocalDataSource>() }
     singleOf(::ResourceRepository_ImplLocal) { bind<ResourceRepository>() }
 
+
+    factoryOf(::GetAllStoriesUseCase)
+    factoryOf(::UpdateCurrentUserUseCase)
 }

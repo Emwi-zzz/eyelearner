@@ -8,7 +8,7 @@ import amu.wmi.eyelearner.app.user.domain.model.User
 import amu.wmi.eyelearner.app.user.domain.repository.UserRepository
 import amu.wmi.eyelearner.auth.dto.AuthSessionResponse
 import amu.wmi.eyelearner.user.dto.UpdateUserRequest
-import amu.wmi.eyelearner.user.dto.UserResponse
+import amu.wmi.eyelearner.user.dto.UserDto
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -36,7 +36,7 @@ class UserRepositoryImpl(
         }
     }
 
-    private suspend fun executeWithSession(request: suspend (String) -> UserResponse): User {
+    private suspend fun executeWithSession(request: suspend (String) -> UserDto): User {
         val session = sessionRepository.getSession() ?: error("No active session")
         val response = try {
             request(session.accessToken)
@@ -52,4 +52,4 @@ class UserRepositoryImpl(
     }
 }
 
-private fun UserResponse.toDomain() = User(id = id, name = name, avatarUrl = avatarUrl)
+private fun UserDto.toDomain() = User(id = id, name = name, avatarUrl = avatarUrl)

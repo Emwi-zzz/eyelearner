@@ -39,7 +39,7 @@ class UpdateCurrentUserUseCase(
                 updatedAt = Instant.now(),
             )
         )
-        return UserProfileResponse.Success(updated.toResponse())
+        return UserProfileResponse.Success(updated.toDto())
     }
 
     private fun String.isHttpUrl(): Boolean = runCatching {

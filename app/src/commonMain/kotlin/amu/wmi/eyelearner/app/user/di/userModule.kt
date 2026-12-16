@@ -18,6 +18,7 @@ val userModule = module {
     singleOf(::UserRemoteDataSourceImpl) { bind<UserRemoteDataSource>() }
     singleOf(::InMemoryUserLocalDataSource) { bind<UserLocalDataSource>() }
     singleOf(::UserRepositoryImpl) { bind<UserRepository>() }
+
     factoryOf(::ObserveCurrentUserUseCase)
     factoryOf(::RefreshCurrentUserUseCase)
     factoryOf(::UpdateCurrentUserUseCase)

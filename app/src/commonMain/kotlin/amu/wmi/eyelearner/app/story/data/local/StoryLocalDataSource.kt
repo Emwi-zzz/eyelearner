@@ -11,7 +11,8 @@ interface StoryLocalDataSource {
     suspend fun getStory(storyID : String): Story?
     suspend fun getStories(): MutableList<Story>
 
-    suspend fun addStories(stories : MutableList<Story>){
+
+    suspend fun setStories(stories : MutableList<Story>){
         for (story in stories)
             addStory(story)
     }
@@ -36,6 +37,10 @@ class StoryLocalDataSourceImpl : StoryLocalDataSource {
 
     override suspend fun getStories(): MutableList<Story> =
         _stories.value
+
+    override suspend fun setStories(stories: MutableList<Story>) {
+        _stories.value = stories
+    }
 
     override suspend fun getStory(storyID : String): Story? {
         for (story in _stories.value)

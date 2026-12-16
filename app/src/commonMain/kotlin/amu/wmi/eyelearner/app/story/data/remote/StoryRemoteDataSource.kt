@@ -1,56 +1,52 @@
 package amu.wmi.eyelearner.app.story.data.remote
 
+import amu.wmi.eyelearner.user.UserEndpoints
+import amu.wmi.eyelearner.user.dto.UpdateUserRequest
+import amu.wmi.eyelearner.user.dto.UserDto
+import amu.wmi.eyelearner.user.dto.UserProfileResponse
+import io.ktor.client.HttpClient
+import io.ktor.client.call.body
+import io.ktor.client.request.get
+import io.ktor.client.request.header
+import io.ktor.client.request.put
+import io.ktor.client.request.setBody
+import io.ktor.http.HttpHeaders
+import io.ktor.http.HttpStatusCode
+import io.ktor.http.isSuccess
 
-//interface StoryRemoteDataSource {
-//    suspend fun getStories(): ApiResponse<List<StoryDto>>
-//    suspend fun getStory(id: String): ApiResponse<StoryDto>
-//    suspend fun createStory(story: StoryDto): ApiResponse<StoryDto>
-//    suspend fun updateStory(id: String, story: StoryDto): ApiResponse<StoryDto>
-//    suspend fun deleteStory(id: String): ApiResponse<Unit>
-//}
-//
-//
-//class StoryRemoteDataSourceImpl(
-//    private val httpClient: HttpClient
-//) : StoryRemoteDataSource {
-//
-//    override suspend fun getStories(): ApiResponse<List<StoryDto>> {
-//        return safeApiCall {
-//            val response = httpClient.get(StoryEndpoints.GET_ALL)
-//            response.body()
-//        }
-//    }
-//
-//    override suspend fun getStory(id: String): ApiResponse<StoryDto> {
-//        return safeApiCall {
-//            val response = httpClient.get(StoryEndpoints.GET_BY_ID.replace("{id}", id))
-//            response.body()
-//        }
-//    }
-//
-//    override suspend fun createStory(story: StoryDto): ApiResponse<StoryDto> {
-//        return safeApiCall {
-//            val response = httpClient.post(StoryEndpoints.CREATE) {
-//                setBody(story)
-//            }
-//            response.body()
-//        }
-//    }
-//
-//    override suspend fun updateStory(id: String, story: StoryDto): ApiResponse<StoryDto> {
-//        return safeApiCall {
-//            val response = httpClient.put(StoryEndpoints.UPDATE.replace("{id}", id)) {
-//                setBody(story)
-//            }
-//            response.body()
-//        }
-//    }
-//
-//    override suspend fun deleteStory(id: String): ApiResponse<Unit> {
-//        return safeApiCall {
-//            val response = httpClient.delete(StoryEndpoints.DELETE.replace("{id}", id))
-//            // Usually a 204 No Content, so we don't parse the body
-//            if (response.status.isSuccess()) Unit else throw Exception("Failed to delete (${response.status.value})")
-//        }
-//    }
-//}
+
+interface StoryRemoteDataSource {
+    suspend fun getCurrentUser(accessToken: String): UserDto
+    suspend fun updateCurrentUser(accessToken: String, request: UpdateUserRequest): UserDto
+}
+
+class UserRemoteDataSourceImpl(
+    private val httpClient: HttpClient,
+) : UserRemoteDataSource {
+    override suspend fun getCurrentUser(accessToken: String): UserDto =
+        httpClient.get(UserEndpoints.ME) {
+            header(HttpHeaders.Authorization, "Bearer $accessToken")
+        }.userBody()
+
+    override suspend fun updateCurrentUser(
+        accessToken: String,
+        request: UpdateUserRequest,
+    ): UserDto = httpClient.put(UserEndpoints.ME) {
+        header(HttpHeaders.Authorization, "Bearer $accessToken")
+        setBody(request)
+    }.userBody()
+
+    private suspend fun io.ktor.client.statement.HttpResponse.userBody(): UserDto {
+        if (!status.isSuccess()) {
+            if (status == HttpStatusCode.Unauthorized) throw UserUnauthorizedException()
+            val message = runCatching { body<UserProfileResponse.InvalidProfile>().message }
+                .getOrDefault("User request failed (${status.value})")
+            throw UserRequestException(message)
+        }
+        return body<UserProfileResponse.Success>().user
+    }
+}
+
+class UserRequestException(message: String) : Exception(message)
+
+class UserUnauthorizedException : Exception("Session expired")

@@ -9,6 +9,5 @@ data class Story(
     val color: Int,
     val category: String,
 
-    val tasks : List<String>
 )
 
