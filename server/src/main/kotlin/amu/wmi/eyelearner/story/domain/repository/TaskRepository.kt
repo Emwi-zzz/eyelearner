@@ -1,10 +1,9 @@
 package amu.wmi.eyelearner.story.domain.repository
 
-import amu.wmi.eyelearner.story.domain.model.Story
-import amu.wmi.eyelearner.story.domain.model.Task
+import amu.wmi.eyelearner.story.domain.model.TaskDb
 
 interface TaskRepository {
-    suspend fun findById(id: String): Task?
-    suspend fun save(task: Task): Task
+    suspend fun findById(id: String): TaskDb?
+    suspend fun save(task: TaskDb): TaskDb
     suspend fun deleteById(id: String): Boolean
 }

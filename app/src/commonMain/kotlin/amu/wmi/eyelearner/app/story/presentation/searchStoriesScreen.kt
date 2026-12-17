@@ -98,7 +98,7 @@ fun SearchBarAndResults(state: SearchStoriesScreenState,onOpenStory:(String)->Un
     val theme = LocalThemeManager.current.appTheme
     val results = state.stories.filter {
         (it.name.contains(query, ignoreCase = true) || it.authors.contains(query, ignoreCase = true)) &&
-                (selectedFilter == "Wszystkie" || it.category == selectedFilter)
+                (selectedFilter == "Wszystkie")
     }
 
     Box(modifier = Modifier.fillMaxSize()) {

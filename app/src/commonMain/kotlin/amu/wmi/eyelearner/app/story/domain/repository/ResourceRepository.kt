@@ -4,7 +4,8 @@ import amu.wmi.eyelearner.app.story.domain.model.Resource
 
 
 interface ResourceRepository {
-    suspend fun getResource(storyID : String): Resource?
-    suspend fun getResources(): List<Resource>
-    suspend fun addResource(story: Resource)
+
+    suspend fun getResources(resourcesIds : List<String>): List<Resource>
+    suspend fun getResources(ownerId : String): List<Resource>
+
 }

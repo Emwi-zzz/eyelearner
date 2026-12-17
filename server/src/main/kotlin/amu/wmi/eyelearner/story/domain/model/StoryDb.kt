@@ -1,8 +1,10 @@
 package amu.wmi.eyelearner.story.domain.model
 
+import amu.wmi.eyelearner.story.dto.StoryDto
 
-data class Story(
-    val id: String,
+
+data class StoryDb(
+    val id: String = "",
     val name: String,
     val authors: String,
     val semester: String,
@@ -10,4 +12,6 @@ data class Story(
     val category: String = "Kurs",
 
 )
+
+
 

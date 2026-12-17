@@ -109,7 +109,7 @@ fun MyStoriesScreen(
         val results = state.stories.filter {
             it.name.contains(query, ignoreCase = true) &&
                     (!favoritesOnly || it.name in favoriteTitles) &&
-                    (selectedFilter == "Wszystkie" || it.category == selectedFilter)
+                    (selectedFilter == "Wszystkie")
         }
 
         Box(modifier = Modifier.fillMaxSize()) {

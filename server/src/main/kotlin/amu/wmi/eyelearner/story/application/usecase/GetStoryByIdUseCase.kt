@@ -1,7 +1,9 @@
 package amu.wmi.eyelearner.story.application.usecase
 
+import amu.wmi.eyelearner.story.domain.model.StoryDb
 import amu.wmi.eyelearner.story.dto.GetStoryResponse
 import amu.wmi.eyelearner.story.domain.repository.StoryRepository
+import amu.wmi.eyelearner.story.dto.StoryDto
 import org.springframework.stereotype.Component
 
 @Component
@@ -15,3 +17,11 @@ class GetStoryByIdUseCase(private val storyRepository: StoryRepository) {
     }
 }
 
+internal fun StoryDb.toDto() = StoryDto(
+    id = id,
+    name = name,
+    authors = authors,
+    semester = semester,
+    color = color,
+    category = category,
+)

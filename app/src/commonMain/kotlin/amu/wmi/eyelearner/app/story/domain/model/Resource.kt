@@ -2,39 +2,12 @@ package amu.wmi.eyelearner.app.story.domain.model
 
 import amu.wmi.eyelearner.app.presentation.RgbColor
 import amu.wmi.eyelearner.app.presentation.theme.ThemeColor
+import amu.wmi.eyelearner.story.dto.ResourceDto
 import kotlinx.serialization.json.Json
 import kotlin.String
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.Transient
 
-@Serializable // Add this annotation
-sealed interface Resourcable {
-    @Transient
-    val resourceType: ResourceType
-
-    fun toResource(index: Int): Pair<Int, Resource> {
-        val next = index + 1
-        return next to Resource(
-            id = "",
-            type = resourceType,
-            value = Json.encodeToString(serializer(), this),
-            index = index,
-        )
-    }
-
-
-}
-
-@Serializable enum class ResourceType {
-    TITLE,
-    HEADER,
-    TEXT,
-    INPUT_FIELD,
-    RESOURCES,
-    BUTTON,
-    BOX,
-    SPACER,
-}
 
 @Serializable data class Resource(
     val id: String,
@@ -49,8 +22,6 @@ sealed interface Resourcable {
         val next = index + 1
         return next to this
     }
-
-
 
 
 //    Resources
@@ -96,16 +67,7 @@ sealed interface Resourcable {
     ) : Resourcable {
         override val resourceType get() = ResourceType.BUTTON
     }
-        enum class ButtonType{
-            NONE,
 
-            CHECK_PREVIOUS_INPUT,
-
-            SAVE_CHANGES,
-            FINISH_TASK,
-            OPEN_TASK,            // Task
-            OPEN_STORY,            // Story
-        }
 
     @Serializable data class Box(
         val height: Float = 130f,
@@ -125,9 +87,12 @@ sealed interface Resourcable {
 
         val putInsideCard: Boolean = false,
         val cardColor: ThemeColor = ThemeColor.SECONDARY_PANEL,
+
+        val isButton: Boolean = false,
+        val buttonType: ButtonType = ButtonType.NONE
+
     ) : Resourcable {
         override val resourceType get() = ResourceType.RESOURCES
-
 
         override fun toResource(index: Int): Pair<Int, Resource> {
             var next = index + 1                    // this Resources node takes `index`
@@ -146,7 +111,60 @@ sealed interface Resourcable {
             )
         }
     }
+
+
+
+    enum class ButtonType{
+        NONE,
+
+        CHECK_PREVIOUS_INPUT,
+
+        SAVE_CHANGES,
+        FINISH_TASK,
+        OPEN_TASK,            // Task
+        OPEN_STORY,            // Story
+    }
+
 }
 
+    @Serializable
+    enum class ResourceType {
+        TITLE,
+        HEADER,
+        TEXT,
+        INPUT_FIELD,
+        RESOURCES,
+        BUTTON,
+        BOX,
+        SPACER;
+
+        companion object {
+            fun fromString(value: String): ResourceType? =
+                entries.firstOrNull { it.name.equals(value, ignoreCase = true) }
+        }
+    }
+
+    @Serializable sealed interface Resourcable {
+        @Transient
+        val resourceType: ResourceType
+
+        fun toResource(index: Int): Pair<Int, Resource> {
+            val next = index + 1
+            return next to Resource(
+                id = "",
+                type = resourceType,
+                value = Json.encodeToString(serializer(), this),
+                index = index,
+            )
+        }
+    }
 
 
+fun ResourceDto.toDomain(index : Int):  Resource =
+    Resource(
+        id = id ?: "",
+        type = ResourceType.fromString(type) ?: ResourceType.TEXT,
+        value = value,
+
+        index = index,
+    )

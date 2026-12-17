@@ -14,16 +14,6 @@ data class StoryDto(
 )
 
 
-data class TaskDto(
-    val id: String? = null,
-    val name: String,
-)
-
-data class ResourceDto(
-    val id: String? = null,
-    val type: String,
-    val value: String,
-)
 
 
 
@@ -41,7 +31,8 @@ sealed interface GetStoryResponse {
 
 @Serializable
 sealed interface GetStoriesResponse {
-    @Serializable
-    data class Success(val stories: List<StoryDto>) : GetStoriesResponse
-    data class NotImplemented(val stories: List<StoryDto>) : GetStoriesResponse
+
+    @Serializable data class Success(val stories: List<StoryDto>) : GetStoriesResponse
+    @Serializable data class NotImplemented(val stories: List<StoryDto>) : GetStoriesResponse
+
 }

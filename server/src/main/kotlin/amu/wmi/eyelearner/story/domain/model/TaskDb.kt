@@ -1,10 +1,7 @@
 package amu.wmi.eyelearner.story.domain.model
 
 
-
-data class Resource(
+data class TaskDb(
     val id: String,
-    val type: Int,
-    val value: String,
+    val name: String,
 )
-
