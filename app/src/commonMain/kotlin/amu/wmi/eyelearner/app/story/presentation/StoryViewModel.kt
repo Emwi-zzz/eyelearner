@@ -17,9 +17,11 @@ data class StoryScreenState(
     val isLoading: Boolean = false,
     val errorMessage: String? = null,
 
+
     val story: Story? = null,
     val resources: List<Resource> = listOf(),
 )
+
 
 class StoryViewModel(
     val storyRepository : StoryRepository,
@@ -51,8 +53,6 @@ class StoryViewModel(
 
         }
     }
-
-
 }
 
 

@@ -23,24 +23,28 @@ import kotlinx.serialization.json.Json
 
     @Serializable data class Title(
         val text: String,
-        val textSize: Float = 28f,
-        val textColor: ThemeColor = ThemeColor.MAIN_TEXT
+        val textSize: Float = 40f,
+        val textColor: ThemeColor = ThemeColor.MAIN_TEXT,
+        val horizontalAlligment: HorizontalAlligment = HorizontalAlligment.START
     ) : Resourcable {
         override val resourceType get() = ResourceType.TITLE
     }
 
     @Serializable data class Header(
         val text: String,
-        val textSize: Float = 100f,
-        val textColor: ThemeColor = ThemeColor.TEXT
+        val textSize: Float = 30f,
+        val textColor: ThemeColor = ThemeColor.TEXT,
+        val horizontalAlligment: HorizontalAlligment = HorizontalAlligment.START
     ) : Resourcable {
         override val resourceType get() = ResourceType.HEADER
     }
 
     @Serializable data class Text(
         val text: String,
-        val textSize: Float = 30f,
-        val textColor: ThemeColor = ThemeColor.SECONDARY_TEXT
+        val textSize: Float = 20f,
+        val textColor: ThemeColor = ThemeColor.SECONDARY_TEXT,
+        val horizontalAlligment: HorizontalAlligment = HorizontalAlligment.START
+
     ) : Resourcable {
         override val resourceType get() = ResourceType.TEXT
     }
@@ -84,8 +88,12 @@ import kotlinx.serialization.json.Json
         val putInsideCard: Boolean = false,
         val cardColor: ThemeColor = ThemeColor.SECONDARY_PANEL,
 
+        val useCustomColor:Boolean = false,
+        val customColor: RgbColor = RgbColor(0,0,0),
+
+
         val isButton: Boolean = false,
-        val buttonType: ButtonType = ButtonType.NONE
+        val buttonData: ButtonData = ButtonData(ButtonType.NONE, "")
 
     ) : Resourcable {
         override val resourceType get() = ResourceType.RESOURCES
@@ -125,6 +133,9 @@ import kotlinx.serialization.json.Json
             OPEN_TASK,            // Task
             OPEN_STORY,            // Story
         }
+
+
+        enum class HorizontalAlligment{ START, CENTER, END }
 }
 
 @Serializable
@@ -166,6 +177,7 @@ enum class ResourceType {
             index = 0
         )
     }
+
 }
 
 

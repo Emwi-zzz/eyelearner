@@ -70,11 +70,7 @@ fun NavigableRoute(
 
 
 
-    NavigableScreen(
-        navData = navData,
-        userName = state.user.name,
-        openMenu = openMenu
-    ) { padding ->
+    NavigableScreen(navData = navData, userName = state.user.name, openMenu = openMenu) { padding ->
         NavHost(
             navController = innerNavController,
             startDestination = Route.Home,

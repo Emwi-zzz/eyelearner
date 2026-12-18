@@ -1,3 +1,4 @@
+import amu.wmi.eyelearner.common.Resourcable
 import amu.wmi.eyelearner.common.Resource
 import kotlinx.serialization.Serializable
 
@@ -24,3 +25,8 @@ fun Resource.toDb(uuid : String, ownerId : String, ownerType : ResourceOwnerType
     ownerId = ownerId,
     ownerType = ownerType.toString()
 )
+
+
+
+fun Resourcable.toDb(id:String, ownerId:String, ownerType:ResourceOwnerType) =
+    this.toResource().toDb(id,ownerId,ownerType)

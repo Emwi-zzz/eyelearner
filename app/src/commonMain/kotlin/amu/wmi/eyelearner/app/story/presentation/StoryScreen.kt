@@ -97,6 +97,7 @@ fun StoryScreen(
 
 
 
+
 @Composable
 private fun GenerateStoryContent(
     state: StoryScreenState,
@@ -109,43 +110,29 @@ private fun GenerateStoryContent(
     }
 }
 
+
 @Composable
 private fun StoryContent(
     story: Story,
     storyResources: List<Resource>,
     onResourceIntent : (ResourceIntent) -> Unit,
 ) {
-    val theme = LocalThemeManager.current
 
-
-    val resources: List<Resource> = getResources(
-        listOf<Resourcable>(
+    GenerateResources(
+        getResources(
             Resource.Box(height = 150f, color = story.color),
+            Resource.Spacer(30f),
             Resource.Title(text = story.name, textSize = 28f, textColor = ThemeColor.MAIN_TEXT),
-            Resource.Text(text = "Autorzy: ${story.authors}", textColor = ThemeColor.TEXT),
-            Resource.Text(text = "Semestr: ${story.semester}", textColor = ThemeColor.TEXT),
-            Resource.Spacer(20f),
-
-//            Resource.Resources(
-//                getResources(
-//                    listOf<Resourcable>(
-//                        Resource.Header(text = "Task 1", textSize = 28f, textColor = ThemeColor.MAIN_TEXT),
-//                        Resource.Text(text = "zadanie do zrobienia", textColor = ThemeColor.TEXT),
-//                        Resource.Button(
-//                            ButtonType.OPEN_TASK,
-//                            "open task",
-//                            buttonColor = ThemeColor.CREATURE_BODY,
-//                        )
-//                    )
-//                ),
-//                putInsideCard = true)
+            Resource.Spacer(15f),
+            Resource.Text(text = "Autorzy: ${story.authors}", textSize = 21f, textColor = ThemeColor.SECONDARY_TEXT),
+            Resource.Spacer(15f),
+            Resource.Text(text = "Semestr: ${story.semester}", textSize = 21f, textColor = ThemeColor.SECONDARY_TEXT),
+            Resource.Spacer(40f),
         )
-    )
+        + storyResources,
 
 
-
-    GenerateResources(resources + storyResources, onResourceIntent)
-
+        onResourceIntent)
 }
 
 

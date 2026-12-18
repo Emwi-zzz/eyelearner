@@ -20,16 +20,22 @@ val wdmp_task1_Id = getUUID()
 val wdmp_task2_Id = getUUID()
 
 
+val zg_Task1 = TaskDb(id = zg_task1_Id, name = "Zbieranie podgrzybków")
+val zg_Task2 = TaskDb(id = zg_task2_Id, name = "Zbieranie kurek")
+val zg_Task3 = TaskDb(id = zg_task3_Id, name = "Zbieranie muchomorów")
+val ap_Task1 = TaskDb(id = ap_task1_Id, name = "Rozwiązywanie macierzy za pomocą intuicji")
+val ap_Task2 = TaskDb(id = ap_task2_Id, name = "Operacje mnożenia za pomocą humoru")
+val wdmp_Task1 = TaskDb(id = wdmp_task1_Id, name = "Zamienianie w żaby")
+val wdmp_Task2 = TaskDb(id = wdmp_task2_Id, name = "Wymazywanie pamięci")
+
 private val _initialTasks = listOf(
-    TaskDb(id = zg_task1_Id, name = "Zbieranie podgrzybków"),
-    TaskDb(id = zg_task2_Id, name = "Zbieranie kurek"),
-    TaskDb(id = zg_task3_Id, name = "Zbieranie muchomorów"),
-
-    TaskDb(id = ap_task1_Id, name = "Rozwiązywanie macierzy za pomocą intuicji"),
-    TaskDb(id = ap_task2_Id, name = "Operacje mnożenia za pomocą humoru"),
-
-    TaskDb(id = wdmp_task1_Id, name = "Zamienianie w żaby"),
-    TaskDb(id = wdmp_task2_Id, name = "Wymazywanie pamięci"),
+    zg_Task1,
+    zg_Task2,
+    zg_Task3,
+    ap_Task1,
+    ap_Task2,
+    wdmp_Task1,
+    wdmp_Task2,
 )
 //#endregion
 
