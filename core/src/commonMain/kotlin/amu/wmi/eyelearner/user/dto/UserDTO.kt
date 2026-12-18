@@ -4,7 +4,7 @@ import amu.wmi.eyelearner.common.contract.ContractError
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class UserResponse(
+data class UserDto(
     val id: String,
     val name: String,
     val avatarUrl: String? = null,
@@ -19,7 +19,7 @@ data class UpdateUserRequest(
 @Serializable
 sealed interface UserProfileResponse {
     @Serializable
-    data class Success(val user: UserResponse) : UserProfileResponse
+    data class Success(val user: UserDto) : UserProfileResponse
 
     @Serializable
     data object Unauthorized : UserProfileResponse, ContractError.Unauthorized {

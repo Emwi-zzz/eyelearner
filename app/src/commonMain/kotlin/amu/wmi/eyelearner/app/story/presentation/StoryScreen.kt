@@ -1,0 +1,148 @@
+package amu.wmi.eyelearner.app.story.presentation
+
+
+import amu.wmi.eyelearner.app.presentation.GenerateResources
+import amu.wmi.eyelearner.app.presentation.ResourceIntent
+import amu.wmi.eyelearner.app.story.domain.model.Story
+import amu.wmi.eyelearner.app.presentation.theme.LocalThemeManager
+import amu.wmi.eyelearner.app.presentation.theme.MenuCreature
+import amu.wmi.eyelearner.app.presentation.theme.ThemeColor
+import amu.wmi.eyelearner.common.Resourcable
+import amu.wmi.eyelearner.common.Resource
+import amu.wmi.eyelearner.common.getResources
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import org.koin.compose.viewmodel.koinViewModel
+
+
+@Composable
+fun StoryRoute(
+    storyId: String,
+    onBack: () -> Unit,
+    onResourceIntent: (ResourceIntent) -> Unit,
+    viewModel: StoryViewModel = koinViewModel(),
+) {
+    val state by viewModel.state.collectAsState()
+
+    LaunchedEffect(storyId) {
+        viewModel.loadStory(storyId)
+    }
+
+    StoryScreen(
+        state = state,
+        onBack = onBack,
+        onResourceIntent = onResourceIntent
+    )
+}
+
+@Composable
+fun StoryScreen(
+    state: StoryScreenState,
+    onBack: () -> Unit,
+    onResourceIntent: (ResourceIntent) -> Unit,
+) {
+    val theme = LocalThemeManager.current
+
+
+    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+        Surface(
+            modifier = Modifier
+                .widthIn(max = 920.dp)
+                .fillMaxWidth()
+                .padding(horizontal = 20.dp, vertical = 18.dp)
+            ,shape = RoundedCornerShape(18.dp)
+            ,color = theme.getColor(ThemeColor.MAIN_PANEL)
+            ,shadowElevation = 2.dp
+        ) {
+            Column(
+                modifier = Modifier
+                    .padding(20.dp)
+                    .verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                TextButton(onClick = onBack) { Text(text = "Powrót", style = theme.getTextFont(color = theme.getColor(ThemeColor.TEXT))) }
+
+
+                GenerateStoryContent(state, onResourceIntent)
+            }
+
+        }
+
+        MenuCreature(
+            heightMin = 0.290f,
+            heightMax = 0.3f,
+            modifier = Modifier.align(Alignment.BottomEnd)
+        )
+    }
+
+}
+
+
+
+
+@Composable
+private fun GenerateStoryContent(
+    state: StoryScreenState,
+    onResourceIntent : (ResourceIntent) -> Unit,
+) {
+    when {
+        state.isLoading -> { /* Text */ }
+        state.errorMessage != null -> { /* Text */ }
+        state.story != null -> { StoryContent(story = state.story, state.resources, onResourceIntent = onResourceIntent) }
+    }
+}
+
+
+@Composable
+private fun StoryContent(
+    story: Story,
+    storyResources: List<Resource>,
+    onResourceIntent : (ResourceIntent) -> Unit,
+) {
+
+    GenerateResources(
+        getResources(
+            Resource.Box(height = 150f, color = story.color),
+            Resource.Spacer(30f),
+            Resource.Title(text = story.name, textSize = 28f, textColor = ThemeColor.MAIN_TEXT),
+            Resource.Spacer(15f),
+            Resource.Text(text = "Autorzy: ${story.authors}", textSize = 21f, textColor = ThemeColor.SECONDARY_TEXT),
+            Resource.Spacer(15f),
+            Resource.Text(text = "Semestr: ${story.semester}", textSize = 21f, textColor = ThemeColor.SECONDARY_TEXT),
+            Resource.Spacer(40f),
+        )
+        + storyResources,
+
+
+        onResourceIntent)
+}
+
+
+
+
+
+
+
+
+
+
+
+

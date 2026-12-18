@@ -2,8 +2,6 @@ package amu.wmi.eyelearner.app.auth.presentation.login
 
 
 //region imports
-import amu.wmi.eyelearner.app.core.platform.clearAuthCallbackParams
-import amu.wmi.eyelearner.app.core.platform.getAuthCallbackParams
 import amu.wmi.eyelearner.app.core.platform.getCurrentUrl
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -40,11 +38,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 
 //My imports
-import amu.wmi.eyelearner.app.theme.LocalThemeManager
-import amu.wmi.eyelearner.app.theme.CreatureBody
-import amu.wmi.eyelearner.app.theme.DoubleEye
-import amu.wmi.eyelearner.app.theme.Background
-import amu.wmi.eyelearner.app.theme.ThemeManager
+import amu.wmi.eyelearner.app.presentation.theme.LocalThemeManager
+import amu.wmi.eyelearner.app.presentation.theme.CreatureBody
+import amu.wmi.eyelearner.app.presentation.theme.DoubleEye
+import amu.wmi.eyelearner.app.presentation.theme.Background
+import amu.wmi.eyelearner.app.presentation.theme.ThemeColor
+import amu.wmi.eyelearner.app.presentation.theme.ThemeManager
 //endregion
 
 
@@ -76,7 +75,7 @@ import amu.wmi.eyelearner.app.theme.ThemeManager
     Background(
         modifier = Modifier
             .fillMaxSize()
-            .background(color = theme.creatureTheme.background_color)
+            .background(color = theme.getColor(ThemeColor.CREATURE_BACKGROUND))
     ){
 
         LocalCreature(modifier = Modifier.align(Alignment.BottomCenter), theme = theme) {
@@ -84,7 +83,7 @@ import amu.wmi.eyelearner.app.theme.ThemeManager
 
                 DoubleEye(
                     diameter = 120.dp,
-                    insideColor = theme.creatureTheme.eye_color,
+                    insideColor = theme.getColor(ThemeColor.CREATURE_EYE),
 
                     offsetY = 20.dp
                 )
@@ -123,8 +122,8 @@ import amu.wmi.eyelearner.app.theme.ThemeManager
     @Composable fun LoginError(theme: ThemeManager, state: LoginScreenState){
         Card(
             colors = CardDefaults.cardColors(
-                containerColor = theme.appTheme.buttonRed,
-                contentColor = theme.appTheme.mainText_color
+                containerColor = theme.getColor(ThemeColor.BUTTON_RED),
+                contentColor = theme.getColor(ThemeColor.MAIN_TEXT)
             ),
             modifier = Modifier
                 .width(300.dp)
@@ -144,13 +143,13 @@ import amu.wmi.eyelearner.app.theme.ThemeManager
     @Composable fun LoginLoading(theme: ThemeManager, state: LoginScreenState){
         CircularProgressIndicator(
             modifier = Modifier.size(48.dp),
-            color = theme.appTheme.mainText_color,
+            color = theme.getColor(ThemeColor.MAIN_TEXT),
         )
 
         Spacer(modifier = Modifier.height(16.dp))
         Text(
             text = "Authenticating...",
-            style = theme.getTitleFont(theme.appTheme.mainText_color)
+            style = theme.getTitleFont(theme.getColor(ThemeColor.MAIN_TEXT))
         )
     }
 
@@ -170,7 +169,7 @@ import amu.wmi.eyelearner.app.theme.ThemeManager
                     val handWidth  = 50.dp.toPx()
                     val handHeight = 45.dp.toPx()
                     val offset     = handWidth
-                    val color      = theme.creatureTheme.body_color
+                    val color      = theme.getColor(ThemeColor.CREATURE_BODY)
 
                     drawTopRoundedRect(
                         color   = color,
@@ -190,8 +189,8 @@ import amu.wmi.eyelearner.app.theme.ThemeManager
                 },
 
             colors = ButtonDefaults.buttonColors(
-                containerColor = theme.appTheme.buttonGreen,
-                contentColor = theme.appTheme.mainText_color
+                containerColor = theme.getColor(ThemeColor.BUTTON_GREEN),
+                contentColor = theme.getColor(ThemeColor.MAIN_TEXT)
             ),
             contentPadding = PaddingValues(0.dp)
         ) {

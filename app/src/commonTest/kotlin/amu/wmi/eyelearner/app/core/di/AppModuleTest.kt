@@ -3,7 +3,7 @@ package amu.wmi.eyelearner.app.core.di
 import amu.wmi.eyelearner.app.auth.domain.repository.SessionRepository
 import amu.wmi.eyelearner.app.network.DEFAULT_API_BASE_URL
 import amu.wmi.eyelearner.app.network.apiBaseUrlQualifier
-import amu.wmi.eyelearner.app.repository.story.StoryRepository
+import amu.wmi.eyelearner.app.story.domain.repository.StoryRepository
 import amu.wmi.eyelearner.app.user.domain.repository.UserRepository
 import org.koin.core.context.startKoin
 import org.koin.core.context.stopKoin

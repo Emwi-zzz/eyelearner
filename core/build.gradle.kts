@@ -21,22 +21,7 @@ kotlin {
     wasmJs {
         browser()
     }
-//
-//    android {
-//        namespace = "amu.wmi.eyelearner.core"
-//        compileSdk = libs.versions.android.compileSdk.get().toInt()
-//        minSdk = libs.versions.android.minSdk.get().toInt()
-//
-//        compilerOptions {
-//            jvmTarget = JvmTarget.JVM_11
-//        }
-//        androidResources {
-//            enable = true
-//        }
-//        withHostTest {
-//            isIncludeAndroidResources = true
-//        }
-//    }
+
 
     sourceSets {
         commonMain.dependencies {

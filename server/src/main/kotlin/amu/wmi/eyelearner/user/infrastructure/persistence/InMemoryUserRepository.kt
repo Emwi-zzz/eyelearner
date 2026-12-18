@@ -5,6 +5,7 @@ import amu.wmi.eyelearner.user.domain.repository.UserRepository
 import org.springframework.stereotype.Repository
 import java.util.concurrent.ConcurrentHashMap
 
+
 @Repository
 class InMemoryUserRepository : UserRepository {
 

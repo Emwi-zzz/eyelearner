@@ -11,7 +11,7 @@ import amu.wmi.eyelearner.auth.dto.AuthSessionResponse
 import amu.wmi.eyelearner.auth.dto.InitLoginResponse
 import amu.wmi.eyelearner.auth.dto.LogoutResponse
 import amu.wmi.eyelearner.user.dto.UpdateUserRequest
-import amu.wmi.eyelearner.user.dto.UserResponse
+import amu.wmi.eyelearner.user.dto.UserDto
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
@@ -58,9 +58,9 @@ class UserRepositoryImplTest {
             )
         }
         val remote = object : UserRemoteDataSource by FakeUserRemoteDataSource() {
-            override suspend fun getCurrentUser(accessToken: String): UserResponse {
+            override suspend fun getCurrentUser(accessToken: String): UserDto {
                 if (accessToken == "expired-token") throw UserUnauthorizedException()
-                return UserResponse("user-1", "Student")
+                return UserDto("user-1", "Student")
             }
         }
         val repository = UserRepositoryImpl(
@@ -77,15 +77,15 @@ class UserRepositoryImplTest {
         var lastAccessToken: String? = null
         var lastUpdate: UpdateUserRequest? = null
 
-        override suspend fun getCurrentUser(accessToken: String): UserResponse {
+        override suspend fun getCurrentUser(accessToken: String): UserDto {
             lastAccessToken = accessToken
-            return UserResponse("user-1", "Jan Kowalski")
+            return UserDto("user-1", "Jan Kowalski")
         }
 
-        override suspend fun updateCurrentUser(accessToken: String, request: UpdateUserRequest): UserResponse {
+        override suspend fun updateCurrentUser(accessToken: String, request: UpdateUserRequest): UserDto {
             lastAccessToken = accessToken
             lastUpdate = request
-            return UserResponse("user-1", request.name, request.avatarUrl)
+            return UserDto("user-1", request.name, request.avatarUrl)
         }
     }
 

@@ -3,11 +3,8 @@ package amu.wmi.eyelearner.app.auth.presentation.profile
 
 //region imports
 
-import amu.wmi.eyelearner.app.theme.Background
-import amu.wmi.eyelearner.app.theme.CreatureBody
-import amu.wmi.eyelearner.app.theme.DoubleEye
-import amu.wmi.eyelearner.app.theme.ThemeManager
-import androidx.compose.foundation.background
+import amu.wmi.eyelearner.app.presentation.theme.ThemeManager
+import amu.wmi.eyelearner.app.presentation.theme.ThemeColor
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -18,7 +15,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.Row
@@ -27,33 +23,22 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.layout.height
 import org.koin.compose.viewmodel.koinViewModel
 
-import amu.wmi.eyelearner.app.navigation.LabeledInputField
-import amu.wmi.eyelearner.app.navigation.UserIconAndUserName
+import amu.wmi.eyelearner.app.presentation.LabeledInputField
+import amu.wmi.eyelearner.app.presentation.UserIconAndUserName
 
-import amu.wmi.eyelearner.app.theme.MenuCreature
-import amu.wmi.eyelearner.app.navigation.MenuType
-import amu.wmi.eyelearner.app.navigation.NavBar
-import amu.wmi.eyelearner.app.navigation.NavigationData
-import amu.wmi.eyelearner.app.navigation.GenericMenu
-import amu.wmi.eyelearner.app.navigation.Route
-import amu.wmi.eyelearner.app.theme.LocalThemeManager
+import amu.wmi.eyelearner.app.presentation.theme.MenuCreature
+import amu.wmi.eyelearner.app.presentation.theme.LocalThemeManager
 import androidx.compose.foundation.layout.fillMaxHeight
 
 //endregion
@@ -79,92 +64,92 @@ import androidx.compose.foundation.layout.fillMaxHeight
 
     Box(modifier = Modifier.fillMaxSize()) {
 
-    val creature = @Composable {
-        MenuCreature(
-            heightMin = 0.290f, heightMax = 0.3f,
-            //modifier = Modifier.align(
-            modifier = Modifier
-                // BiasAlignment(
-                //horizontalBias = 0.85f, verticalBias = 0.7f
-                .align(Alignment.BottomEnd)
-        )
-    }
-
-    val displayedUsername = state.editedName
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .fillMaxHeight()
-            .padding(16.dp),
-        contentAlignment = Alignment.Center
-    ) {
-        Row(
-            modifier = Modifier
-                .widthIn(min = 800.dp, max = 1400.dp)
-                .fillMaxWidth()
-                .heightIn(max = 400.dp),
-            // remove the fixed height so it can shrink:
-            //.heightIn(min = 600.dp, max = 800.dp),
-            horizontalArrangement = Arrangement.spacedBy(16.dp)
-        ) {
-            Card(
+        val creature = @Composable {
+            MenuCreature(
+                heightMin = 0.290f, heightMax = 0.3f,
+                //modifier = Modifier.align(
                 modifier = Modifier
-                    .weight(0.3f)
-                    .aspectRatio(0.6f),
-                colors = CardDefaults.cardColors(
-                    containerColor = theme.appTheme.mainPanel_color
-                ),
-                elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
+                    // BiasAlignment(
+                    //horizontalBias = 0.85f, verticalBias = 0.7f
+                    .align(Alignment.BottomEnd)
             )
-            {
-                Column(
+        }
+
+        val displayedUsername = state.editedName
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .fillMaxHeight()
+                .padding(16.dp),
+            contentAlignment = Alignment.Center
+        ) {
+            Row(
+                modifier = Modifier
+                    .widthIn(min = 800.dp, max = 1400.dp)
+                    .fillMaxWidth()
+                    .heightIn(max = 400.dp),
+                // remove the fixed height so it can shrink:
+                //.heightIn(min = 600.dp, max = 800.dp),
+                horizontalArrangement = Arrangement.spacedBy(16.dp)
+            ) {
+                Card(
                     modifier = Modifier
-                        .width(400.dp)
-                        .padding(8.dp),
-                    horizontalAlignment = Alignment.Start,
-                    verticalArrangement = Arrangement.Center
-                ) {
-                    UserIconAndUserName(
-                        userName = displayedUsername,
-                        fontSize = 18.sp,
-                        circleSize = 40.dp,
-                        spacing = 16.dp,
-                        imageUrl = if (state.isEditing) state.editedAvatarUrl else state.user.avatarUrl,
-                        modifier = Modifier.offset(x = 10.dp, y = 10.dp)
+                        .weight(0.3f)
+                        .aspectRatio(0.6f),
+                    colors = CardDefaults.cardColors(
+                        containerColor = theme.getColor(ThemeColor.MAIN_PANEL)
+                    ),
+                    elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
+                )
+                {
+                    Column(
+                        modifier = Modifier
+                            .width(400.dp)
+                            .padding(8.dp),
+                        horizontalAlignment = Alignment.Start,
+                        verticalArrangement = Arrangement.Center
+                    ) {
+                        UserIconAndUserName(
+                            userName = displayedUsername,
+                            fontSize = 18.sp,
+                            circleSize = 40.dp,
+                            spacing = 16.dp,
+                            imageUrl = if (state.isEditing) state.editedAvatarUrl else state.user.avatarUrl,
+                            modifier = Modifier.offset(x = 10.dp, y = 10.dp)
 
-                    )
-                    Profile(
-                        theme=theme,
-                        modifier = Modifier.offset(x=30.dp,y=40.dp)
-                    )
-                    UserSettings(
-                        theme = theme,
-                        modifier = Modifier.offset(x=30.dp,y=40.dp)
+                        )
+                        Profile(
+                            theme=theme,
+                            modifier = Modifier.offset(x=30.dp,y=40.dp)
+                        )
+                        UserSettings(
+                            theme = theme,
+                            modifier = Modifier.offset(x=30.dp,y=40.dp)
 
-                    )
-                    ViewSettings(
-                        theme=theme,
-                        modifier = Modifier.offset(x=30.dp,y=40.dp)
+                        )
+                        ViewSettings(
+                            theme=theme,
+                            modifier = Modifier.offset(x=30.dp,y=40.dp)
 
-                    )
-                    CreatureSettings(
-                        theme=theme,
-                        modifier=Modifier.offset(x=30.dp,y=40.dp)
-                    )
-                    AccesibilitySettings(
-                        theme=theme,
-                        modifier = Modifier.offset(x=30.dp,y=40.dp)
-                    )
+                        )
+                        CreatureSettings(
+                            theme=theme,
+                            modifier=Modifier.offset(x=30.dp,y=40.dp)
+                        )
+                        AccesibilitySettings(
+                            theme=theme,
+                            modifier=Modifier.offset(x=30.dp,y=40.dp)
+                        )
 
 
+                    }
                 }
-            }
                 Card(
                     modifier = Modifier
                         .weight(0.7f)
                         .aspectRatio(1.5f),
                     colors = CardDefaults.cardColors(
-                        containerColor = theme.appTheme.mainPanel_color
+                        containerColor = theme.getColor(ThemeColor.MAIN_PANEL)
                     ),
                     elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
                 ) {
@@ -217,7 +202,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
                         Spacer(modifier = Modifier.weight(1f))
 
                         state.errorMessage?.let { error ->
-                            Text(error, color = theme.appTheme.buttonRed, modifier = Modifier.padding(16.dp))
+                            Text(error, color = theme.getColor(ThemeColor.BUTTON_RED), modifier = Modifier.padding(16.dp))
                         }
                         Row(
                             modifier = Modifier.fillMaxWidth(1f),horizontalArrangement = Arrangement.spacedBy(16.dp)
@@ -229,10 +214,10 @@ import androidx.compose.foundation.layout.fillMaxHeight
                                     .height(82.dp)
                                     .widthIn(min = 200.dp),
                                 colors = ButtonDefaults.buttonColors(
-                                    containerColor = theme.creatureTheme.backgroundBody_color,
-                                    contentColor = theme.appTheme.text_color,
-                                    disabledContainerColor = theme.appTheme.mainPanel_color,
-                                    disabledContentColor = theme.appTheme.tertiaryText_color
+                                    containerColor = theme.getColor(ThemeColor.CREATURE_BACKGROUND_BODY),
+                                    contentColor = theme.getColor(ThemeColor.TEXT),
+                                    disabledContainerColor = theme.getColor(ThemeColor.MAIN_PANEL),
+                                    disabledContentColor = theme.getColor(ThemeColor.TERTIARY_TEXT)
                                 ),
                                 elevation = ButtonDefaults.buttonElevation(defaultElevation = 0.dp),
                                 onClick = {
@@ -248,10 +233,10 @@ import androidx.compose.foundation.layout.fillMaxHeight
                                     .height(82.dp)
                                     .widthIn(min = 200.dp),
                                 colors = ButtonDefaults.buttonColors(
-                                    containerColor = theme.creatureTheme.backgroundBody_color,
-                                    contentColor = theme.appTheme.text_color,
-                                    disabledContainerColor = theme.appTheme.mainPanel_color,
-                                    disabledContentColor = theme.appTheme.tertiaryText_color
+                                    containerColor = theme.getColor(ThemeColor.CREATURE_BACKGROUND_BODY),
+                                    contentColor = theme.getColor(ThemeColor.TEXT),
+                                    disabledContainerColor = theme.getColor(ThemeColor.MAIN_PANEL),
+                                    disabledContentColor = theme.getColor(ThemeColor.TERTIARY_TEXT)
                                 ),
 
                                 elevation = ButtonDefaults.buttonElevation(
@@ -279,88 +264,85 @@ import androidx.compose.foundation.layout.fillMaxHeight
 }
 
 
-    @Composable private fun UserSettings(theme: ThemeManager, modifier: Modifier = Modifier)
+@Composable private fun UserSettings(theme: ThemeManager, modifier: Modifier = Modifier)
+{
+    Column(
+        modifier = modifier,
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    )
     {
-        Column(
-            modifier = modifier,
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+        Text(
+            text="Ustawienia",
+            style = theme.getTitleFont(),
+            color = theme.getColor(ThemeColor.TERTIARY_TEXT),
+            fontSize=40.sp
         )
-        {
-            Text(
-                text="Ustawienia",
-                style = theme.getTitleFont(),
-                color = LocalThemeManager.current.appTheme.tertiaryText_color,
-                fontSize=40.sp
-            )
-        }
     }
+}
 
-    @Composable private fun ViewSettings(theme: ThemeManager, modifier: Modifier = Modifier)
+@Composable private fun ViewSettings(theme: ThemeManager, modifier: Modifier = Modifier)
+{
+    Column(
+        modifier = modifier,
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    )
     {
-        Column(
-            modifier = modifier,
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+        Text(
+            text="Wygląd",
+            style = theme.getTitleFont(),
+            color = theme.getColor(ThemeColor.TERTIARY_TEXT),
+            fontSize=40.sp,
         )
-        {
-            Text(
-                text="Wygląd",
-                style = theme.getTitleFont(),
-                color = LocalThemeManager.current.appTheme.tertiaryText_color,
-                fontSize=40.sp,
-            )
-        }
     }
+}
 
-    @Composable private fun CreatureSettings(theme: ThemeManager, modifier: Modifier = Modifier)
+@Composable private fun CreatureSettings(theme: ThemeManager, modifier: Modifier = Modifier)
+{
+    Column(
+        modifier = modifier,
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+
+    )
     {
-        Column(
-            modifier = modifier,
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-
+        Text(
+            text="Edytor postaci",
+            style = theme.getTitleFont(),
+            color = theme.getColor(ThemeColor.TERTIARY_TEXT),
+            fontSize=40.sp,
         )
-        {
-            Text(
-                text="Edytor postaci",
-                style = theme.getTitleFont(),
-                color = LocalThemeManager.current.appTheme.tertiaryText_color,
-                fontSize=40.sp,
-            )
-        }
     }
+}
 
-    @Composable private fun AccesibilitySettings(theme: ThemeManager, modifier: Modifier = Modifier)
+@Composable private fun AccesibilitySettings(theme: ThemeManager, modifier: Modifier = Modifier)
+{
+    Column(
+        modifier = modifier,
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+
+    )
     {
-        Column(
-            modifier = modifier,
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-
+        Text(
+            text="Dostępność",
+            style = theme.getTitleFont(),
+            color = theme.getColor(ThemeColor.TERTIARY_TEXT),
+            fontSize=40.sp,
         )
-        {
-            Text(
-                text="Dostępność",
-                style = theme.getTitleFont(),
-                color = LocalThemeManager.current.appTheme.tertiaryText_color,
-                fontSize=40.sp,
-            )
-        }
     }
+}
 
-    @Composable private fun Profile(theme: ThemeManager, modifier: Modifier = Modifier)
+@Composable private fun Profile(theme: ThemeManager, modifier: Modifier = Modifier)
+{
+    Column(
+        modifier = modifier,
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+
+    )
     {
-        Column(
-            modifier = modifier,
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-
+        Text(
+            text="Profil",
+            style = theme.getTitleFont(),
+            color = theme.getColor(ThemeColor.TEXT),
+            fontSize=40.sp,
         )
-        {
-            Text(
-                text="Profil",
-                style = theme.getTitleFont(),
-                color = LocalThemeManager.current.appTheme.text_color,
-                fontSize=40.sp,
-            )
-        }
     }
-
-
-
+}

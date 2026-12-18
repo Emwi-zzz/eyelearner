@@ -2,8 +2,7 @@ package amu.wmi.eyelearner.app.navigation
 
 import amu.wmi.eyelearner.app.auth.presentation.AppAuthViewModel
 import amu.wmi.eyelearner.app.auth.presentation.login.LoginRoute
-import amu.wmi.eyelearner.app.core.platform.getAuthCallbackParams
-import amu.wmi.eyelearner.app.navigable.NavigableRoute
+import amu.wmi.eyelearner.app.presentation.navigable.NavigableRoute
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.CircularProgressIndicator
