@@ -139,9 +139,9 @@ enum class ThemeColor {
     @Transient
     val resourceType: ResourceType
 
-    fun toResource(ownerId: String, ownerType : ResourceOwnerType): ResourceDb {
+    fun toResource(resourceId : String, ownerId: String, ownerType : ResourceOwnerType): ResourceDb {
         return ResourceDb(
-            id = "",
+            id = resourceId,
             type = resourceType.toString(),
             value = Json.encodeToString(serializer(), this),
 

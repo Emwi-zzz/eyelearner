@@ -10,6 +10,7 @@ import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.request.get
 import io.ktor.http.HttpStatusCode
+import io.ktor.http.encodeURLPathPart
 import io.ktor.http.isSuccess
 
 
@@ -24,13 +25,15 @@ class ResourceRemoteDataSourceImpl(
 ) : ResourceRemoteDataSource {
 
 
+    override suspend fun getResources(resourcesIds: List<String>): List<ResourceDto> {
+        val idsSegment = resourcesIds.joinToString(",") { it.encodeURLPathPart() }
+        return httpClient.get(ResourceEndpoints.BY_IDS.replace("{ids}", idsSegment)) {}
+            .resourcesBody()
+    }
 
-    override suspend fun getResources(resourcesIds : List<String>): List<ResourceDto> =
-        httpClient.get(ResourceEndpoints.BY_IDS) {}.resourcesBody()
-
-    override suspend fun getResources(ownerId : String): List<ResourceDto> =
-        httpClient.get(ResourceEndpoints.BY_OWNER) {}.resourcesBody()
-
+    override suspend fun getResources(ownerId: String): List<ResourceDto> =
+        httpClient.get(ResourceEndpoints.BY_OWNER.replace("{ownerId}", ownerId)) {}
+            .resourcesBody()
 
 
     private suspend fun io.ktor.client.statement.HttpResponse.resourcesBody(): List<ResourceDto> {

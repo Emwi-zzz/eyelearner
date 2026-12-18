@@ -22,8 +22,8 @@ class TaskRemoteDataSourceImpl(
 ) : TaskRemoteDataSource {
 
 
-    override suspend fun getTask(taskIds : String): TaskDto =
-        httpClient.get(TaskEndpoints.BY_ID) {}.taskBody()
+    override suspend fun getTask(taskId : String): TaskDto =
+        httpClient.get(TaskEndpoints.BY_ID.replace("{taskId}", taskId)) {}.taskBody()
 
 
         private suspend fun io.ktor.client.statement.HttpResponse.taskBody(): TaskDto {

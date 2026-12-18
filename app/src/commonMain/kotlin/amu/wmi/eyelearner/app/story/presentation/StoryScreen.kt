@@ -107,13 +107,14 @@ private fun GenerateStoryContent(
     when {
         state.isLoading -> { /* Text */ }
         state.errorMessage != null -> { /* Text */ }
-        state.story != null -> { StoryContent(story = state.story, onResourceIntent = onResourceIntent) }
+        state.story != null -> { StoryContent(story = state.story, state.resources, onResourceIntent = onResourceIntent) }
     }
 }
 
 @Composable
 private fun StoryContent(
     story: Story,
+    storyResources: List<Resource>,
     onResourceIntent : (ResourceIntent) -> Unit,
 ) {
     val themeManager = LocalThemeManager.current
@@ -127,24 +128,32 @@ private fun StoryContent(
             Resource.Text(text = "Autorzy: ${story.authors}", textColor = ThemeColor.TEXT),
             Resource.Text(text = "Semestr: ${story.semester}", textColor = ThemeColor.TEXT),
             Resource.Spacer(20f),
-            Resource.Resources(
-                getResources(
-                    listOf<Resourcable>(
-                        Resource.Header(text = "Task 1", textSize = 28f, textColor = ThemeColor.MAIN_TEXT),
-                        Resource.Text(text = "zadanie do zrobienia", textColor = ThemeColor.TEXT),
-                        Resource.Button(
-                            ButtonType.OPEN_TASK,
-                            "open task",
-                            buttonColor = ThemeColor.CREATURE_BODY,
-                        )
-                    )
-                ),
-                putInsideCard = true)
+
+//            Resource.Resources(
+//                getResources(
+//                    listOf<Resourcable>(
+//                        Resource.Header(text = "Task 1", textSize = 28f, textColor = ThemeColor.MAIN_TEXT),
+//                        Resource.Text(text = "zadanie do zrobienia", textColor = ThemeColor.TEXT),
+//                        Resource.Button(
+//                            ButtonType.OPEN_TASK,
+//                            "open task",
+//                            buttonColor = ThemeColor.CREATURE_BODY,
+//                        )
+//                    )
+//                ),
+//                putInsideCard = true)
         )
     )
 
+    Text(
+        text = story.id  + " <- story Id",
+        modifier = Modifier.padding(top = 30.dp),
+        style = LocalThemeManager.current.getTextFont(
+            color = LocalThemeManager.current.getThemeColor(ThemeColor.SECONDARY_TEXT),
+        )
+    )
 
-    GenerateResources(resources, onResourceIntent)
+    GenerateResources(resources + storyResources, onResourceIntent)
 
 }
 

@@ -5,6 +5,7 @@ import amu.wmi.eyelearner.app.story.domain.model.Resource
 import amu.wmi.eyelearner.app.story.domain.model.ResourceType
 import amu.wmi.eyelearner.app.presentation.theme.Background
 import amu.wmi.eyelearner.app.presentation.theme.LocalThemeManager
+import amu.wmi.eyelearner.app.presentation.theme.ThemeColor
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
