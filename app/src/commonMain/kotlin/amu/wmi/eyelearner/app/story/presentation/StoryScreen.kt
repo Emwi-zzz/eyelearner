@@ -3,13 +3,13 @@ package amu.wmi.eyelearner.app.story.presentation
 
 import amu.wmi.eyelearner.app.presentation.GenerateResources
 import amu.wmi.eyelearner.app.presentation.ResourceIntent
-import amu.wmi.eyelearner.app.presentation.getResources
 import amu.wmi.eyelearner.app.story.domain.model.Story
 import amu.wmi.eyelearner.app.presentation.theme.LocalThemeManager
 import amu.wmi.eyelearner.app.presentation.theme.MenuCreature
 import amu.wmi.eyelearner.app.presentation.theme.ThemeColor
 import amu.wmi.eyelearner.common.Resourcable
 import amu.wmi.eyelearner.common.Resource
+import amu.wmi.eyelearner.common.getResources
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column

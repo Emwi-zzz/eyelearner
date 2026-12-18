@@ -113,7 +113,6 @@ fun NavigableRoute(
             composable<Route.Task> { entry ->
                 val route = entry.toRoute<Route.Task>()
                 TaskRoute(
-                    storyId = route.storyId,
                     taskId = route.taskId,
                     onBack = { innerNavController.popBackStack() },
                     rememberResourceNavigator(route.storyId, innerNavController)::handleIntent,

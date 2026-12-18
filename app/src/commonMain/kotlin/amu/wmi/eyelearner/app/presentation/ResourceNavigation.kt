@@ -15,7 +15,7 @@ class ResourceNavigator(
                 val (index, buttonType, value) = intent
 
 
-                if (buttonType == Resource.ButtonType.OPEN_TASK)
+                if (buttonType == Resource.ClickType.OPEN_TASK)
                     onOpenTask(value)
 
             }
@@ -24,6 +24,6 @@ class ResourceNavigator(
 
 }
 sealed interface ResourceIntent {
-    data class Interaction(val index: Int, val buttonType: Resource.ButtonType, val value : String) : ResourceIntent
+    data class Interaction(val resourceId: String, val buttonType: Resource.ClickType, val value : String) : ResourceIntent
 }
 
