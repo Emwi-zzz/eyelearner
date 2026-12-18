@@ -1,8 +1,8 @@
 package amu.wmi.eyelearner.app.story.presentation
 
-import amu.wmi.eyelearner.app.presentation.RgbColor
 import amu.wmi.eyelearner.app.story.domain.model.Story
 import amu.wmi.eyelearner.app.story.domain.repository.StoryRepository
+import amu.wmi.eyelearner.common.RgbColor
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow

@@ -1,6 +1,7 @@
 package amu.wmi.eyelearner.app.presentation.calendar
 
 import amu.wmi.eyelearner.app.presentation.theme.LocalThemeManager
+import amu.wmi.eyelearner.app.presentation.theme.ThemeColor
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -51,18 +52,18 @@ fun CalendarScreen(state: CalendarScreenState, onIntent: (CalendarIntent) -> Uni
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(24.dp),
-                colors = CardDefaults.cardColors(containerColor = theme.appTheme.mainPanel_color)
+                colors = CardDefaults.cardColors(containerColor = theme.getColor(ThemeColor.MAIN_PANEL))
             ) {
                 Column(modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text("${state.selectedDate.day}.${state.selectedDate.month.toString().padStart(2, '0')}.${state.selectedDate.year}", fontFamily = theme.appTheme.titleFontFamily, color = theme.appTheme.text_color, fontSize = 21.sp, fontWeight = FontWeight.Bold, letterSpacing = 2.sp)
-                    Text(weekdayName(state.selectedDate), fontFamily = theme.appTheme.textFontFamily, color = theme.appTheme.secondaryText_color, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                    Text("${state.selectedDate.day}.${state.selectedDate.month.toString().padStart(2, '0')}.${state.selectedDate.year}", style = theme.getTitleFont(color = theme.getColor(ThemeColor.TEXT), fontSize = 21.sp, fontWeight = FontWeight.Bold, letterSpacing = 2.sp))
+                    Text(weekdayName(state.selectedDate), style = theme.getTextFont(color = theme.getColor(ThemeColor.SECONDARY_TEXT), fontSize = 12.sp, fontWeight = FontWeight.SemiBold))
                 }
             }
             Column(modifier = Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 val selectedEvents = state.events.filter { it.date == state.selectedDate }
                 if (selectedEvents.isEmpty()) {
-                    Card(colors = CardDefaults.cardColors(containerColor = theme.appTheme.secondaryPanel_color), shape = RoundedCornerShape(18.dp)) {
-                        Text("Brak wydarzeń w tym dniu.", fontFamily = theme.appTheme.textFontFamily, modifier = Modifier.padding(18.dp), color = theme.appTheme.secondaryText_color)
+                    Card(colors = CardDefaults.cardColors(containerColor = theme.getColor(ThemeColor.SECONDARY_PANEL)), shape = RoundedCornerShape(18.dp)) {
+                        Text("Brak wydarzeń w tym dniu.", style = theme.getTextFont(color = theme.getColor(ThemeColor.SECONDARY_TEXT)), modifier = Modifier.padding(18.dp))
                     }
                 }
                 selectedEvents.forEach { event -> EventCard(event) }
@@ -70,18 +71,18 @@ fun CalendarScreen(state: CalendarScreenState, onIntent: (CalendarIntent) -> Uni
         }
 
         Column(
-            modifier = Modifier.weight(0.68f).fillMaxHeight().clip(RoundedCornerShape(26.dp)).background(theme.appTheme.mainPanel_color).padding(horizontal = 20.dp, vertical = 14.dp),
+            modifier = Modifier.weight(0.68f).fillMaxHeight().clip(RoundedCornerShape(26.dp)).background(theme.getColor(ThemeColor.MAIN_PANEL)).padding(horizontal = 20.dp, vertical = 14.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center) {
-                Text("‹", fontFamily = theme.appTheme.titleFontFamily, modifier = Modifier.clip(CircleShape).clickable { onIntent(CalendarIntent.PreviousMonth) }.padding(horizontal = 16.dp, vertical = 2.dp), color = theme.appTheme.secondaryText_color, fontSize = 34.sp)
-                Text("${monthName(state.displayedMonth)} ${state.displayedYear}", fontFamily = theme.appTheme.titleFontFamily, color = theme.appTheme.text_color, fontSize = 21.sp, fontWeight = FontWeight.Bold, letterSpacing = 2.sp)
-                Text("›", fontFamily = theme.appTheme.titleFontFamily, modifier = Modifier.clip(CircleShape).clickable { onIntent(CalendarIntent.NextMonth) }.padding(horizontal = 16.dp, vertical = 2.dp), color = theme.appTheme.secondaryText_color, fontSize = 34.sp)
+                Text("‹", style = theme.getTitleFont(color = theme.getColor(ThemeColor.SECONDARY_TEXT), fontSize = 34.sp), modifier = Modifier.clip(CircleShape).clickable { onIntent(CalendarIntent.PreviousMonth) }.padding(horizontal = 16.dp, vertical = 2.dp))
+                Text("${monthName(state.displayedMonth)} ${state.displayedYear}", style = theme.getTitleFont(color = theme.getColor(ThemeColor.TEXT), fontSize = 21.sp, fontWeight = FontWeight.Bold, letterSpacing = 2.sp))
+                Text("›", style = theme.getTitleFont(color = theme.getColor(ThemeColor.SECONDARY_TEXT), fontSize = 34.sp), modifier = Modifier.clip(CircleShape).clickable { onIntent(CalendarIntent.NextMonth) }.padding(horizontal = 16.dp, vertical = 2.dp))
             }
             val weekdays = listOf("PON", "WT", "ŚR", "CZW", "PIĄT", "SOB", "NIEDZ")
             Row(modifier = Modifier.fillMaxWidth()) {
                 weekdays.forEach { day ->
-                    Text(day, fontFamily = theme.appTheme.textFontFamily, modifier = Modifier.weight(1f), color = theme.appTheme.tertiaryText_color, fontSize = 11.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+                    Text(day, style = theme.getTextFont(color = theme.getColor(ThemeColor.TERTIARY_TEXT), fontSize = 11.sp, fontWeight = FontWeight.Bold), modifier = Modifier.weight(1f), textAlign = TextAlign.Center)
                 }
             }
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -95,7 +96,7 @@ fun CalendarScreen(state: CalendarScreenState, onIntent: (CalendarIntent) -> Uni
                                 val date = CalendarDate(state.displayedYear, state.displayedMonth, dayNumber)
                                 DayCell(date, state.events.filter { it.date == date }, date == state.selectedDate, onClick = { onIntent(CalendarIntent.SelectDate(date)) }, modifier = Modifier.weight(1f).fillMaxHeight())
                             } else {
-                                Box(modifier = Modifier.weight(1f).fillMaxHeight().clip(RoundedCornerShape(14.dp)).background(theme.appTheme.secondaryPanel_color))
+                                Box(modifier = Modifier.weight(1f).fillMaxHeight().clip(RoundedCornerShape(14.dp)).background(theme.getColor(ThemeColor.SECONDARY_PANEL)))
                             }
                         }
                     }
@@ -109,16 +110,16 @@ fun CalendarScreen(state: CalendarScreenState, onIntent: (CalendarIntent) -> Uni
 private fun DayCell(date: CalendarDate, events: List<CalendarEvent>, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val theme = LocalThemeManager.current
     Column(
-        modifier = modifier.clip(RoundedCornerShape(14.dp)).background(if (selected) theme.appTheme.mainPanel_color else theme.appTheme.interactiblePanel_color).clickable(onClick = onClick).padding(7.dp),
+        modifier = modifier.clip(RoundedCornerShape(14.dp)).background(if (selected) theme.getColor(ThemeColor.MAIN_PANEL) else theme.getColor(ThemeColor.INTERACTIBLE_PANEL)).clickable(onClick = onClick).padding(7.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp)
     ) {
-        Text(date.day.toString(), fontFamily = theme.appTheme.textFontFamily, color = if (selected) theme.appTheme.mainText_color else theme.appTheme.text_color, fontSize = 13.sp, fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium)
+        Text(date.day.toString(), style = theme.getTextFont(color = if (selected) theme.getColor(ThemeColor.MAIN_TEXT) else theme.getColor(ThemeColor.TEXT), fontSize = 13.sp, fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium))
         events.take(3).forEach { event ->
             Box(modifier = Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(50)).background(parseColor(event.colorHex)))
         }
         if (events.isNotEmpty()) {
             Row(horizontalArrangement = Arrangement.spacedBy(3.dp), verticalAlignment = Alignment.CenterVertically) {
-                repeat(events.size.coerceAtMost(3)) { Box(Modifier.size(6.dp).clip(CircleShape).background(theme.appTheme.secondaryText_color)) }
+                repeat(events.size.coerceAtMost(3)) { Box(Modifier.size(6.dp).clip(CircleShape).background(theme.getColor(ThemeColor.SECONDARY_TEXT))) }
             }
         }
     }
@@ -127,13 +128,13 @@ private fun DayCell(date: CalendarDate, events: List<CalendarEvent>, selected: B
 @Composable
 private fun EventCard(event: CalendarEvent) {
     val theme = LocalThemeManager.current
-    Card(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(18.dp), colors = CardDefaults.cardColors(containerColor = theme.appTheme.secondaryPanel_color)) {
+    Card(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(18.dp), colors = CardDefaults.cardColors(containerColor = theme.getColor(ThemeColor.SECONDARY_PANEL))) {
         Column(modifier = Modifier.padding(15.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
-            Text(event.title, fontFamily = theme.appTheme.titleFontFamily, color = parseColor(event.colorHex), fontSize = 16.sp, fontWeight = FontWeight.Bold)
-            Text(event.description, fontFamily = theme.appTheme.textFontFamily, color = theme.appTheme.text_color, fontSize = 11.sp, lineHeight = 16.sp)
+            Text(event.title, style = theme.getTitleFont(color = parseColor(event.colorHex), fontSize = 16.sp, fontWeight = FontWeight.Bold))
+            Text(event.description, style = theme.getTextFont(color = theme.getColor(ThemeColor.TEXT), fontSize = 11.sp), lineHeight = 16.sp)
             Row {
-                Text("źródło: ", fontFamily = theme.appTheme.textFontFamily, color = theme.appTheme.tertiaryText_color, fontSize = 10.sp)
-                Text(event.source, fontFamily = theme.appTheme.textFontFamily, color = theme.appTheme.secondaryText_color, fontSize = 10.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text("źródło: ", style = theme.getTextFont(color = theme.getColor(ThemeColor.TERTIARY_TEXT), fontSize = 10.sp))
+                Text(event.source, style = theme.getTextFont(color = theme.getColor(ThemeColor.SECONDARY_TEXT), fontSize = 10.sp, fontWeight = FontWeight.SemiBold), maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
     }

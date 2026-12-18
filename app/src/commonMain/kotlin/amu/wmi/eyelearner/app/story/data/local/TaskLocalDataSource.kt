@@ -1,6 +1,5 @@
 package amu.wmi.eyelearner.app.story.data.local
 
-import amu.wmi.eyelearner.app.story.domain.model.Resource
 import amu.wmi.eyelearner.app.story.domain.model.Task
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow

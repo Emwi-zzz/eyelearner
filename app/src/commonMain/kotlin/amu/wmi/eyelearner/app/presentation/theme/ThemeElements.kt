@@ -67,7 +67,7 @@ import androidx.compose.foundation.layout.padding
             ) {
                 DoubleEye(
                     diameter = 60.dp,
-                    insideColor = LocalThemeManager.current.creatureTheme.eye_color,
+                    insideColor = LocalThemeManager.current.getColor(ThemeColor.CREATURE_EYE),
                     offsetX = -(4.dp),
                     offsetY = -(4.dp),
                     modifier = Modifier.offset(x = -(15.dp))
@@ -178,7 +178,7 @@ private val SineInOut = Easing { t -> (1f - cos(PI_F * t)) / 2f}
                 topEnd   = topRightRadius.dp,
             ),
 
-            colors = CardDefaults.cardColors(containerColor = LocalThemeManager.current.creatureTheme.body_color),
+            colors = CardDefaults.cardColors(containerColor = LocalThemeManager.current.getColor(ThemeColor.CREATURE_BODY)),
 
             elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
         ) {
@@ -322,12 +322,12 @@ fun Background(
     modifier: Modifier = Modifier,
     content: @Composable BoxScope.() -> Unit
 ) {
-    val squareColors = LocalThemeManager.current.creatureTheme.backgroundBody_color
+    val squareColors = LocalThemeManager.current.getColor(ThemeColor.CREATURE_BACKGROUND_BODY)
 
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(LocalThemeManager.current.creatureTheme.background_color)
+            .background(LocalThemeManager.current.getColor(ThemeColor.CREATURE_BACKGROUND))
     ) {
         Canvas(modifier = Modifier.matchParentSize()) {
 

@@ -17,7 +17,7 @@ import io.ktor.http.isSuccess
 
 interface ResourceRemoteDataSource {
     suspend fun getResources(resourcesIds : List<String>): List<ResourceDto>
-    suspend fun getResources(ownerIds : String): List<ResourceDto>
+    suspend fun getResources(ownerId : String): List<ResourceDto>
 }
 
 class ResourceRemoteDataSourceImpl(

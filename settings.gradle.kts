@@ -1,4 +1,4 @@
-rootProject.name = "Eyelearner"
+   rootProject.name = "Eyelearner"
 
 pluginManagement {
     repositories {

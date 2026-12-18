@@ -1,6 +1,5 @@
 package amu.wmi.eyelearner.app.story.data.local
 
-import amu.wmi.eyelearner.app.presentation.RgbColor
 import amu.wmi.eyelearner.app.story.domain.model.Story
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow

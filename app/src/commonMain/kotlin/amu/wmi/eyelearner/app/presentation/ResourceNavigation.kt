@@ -1,6 +1,6 @@
 package amu.wmi.eyelearner.app.presentation
 
-import amu.wmi.eyelearner.app.story.domain.model.Resource
+import amu.wmi.eyelearner.common.Resource
 
 
 class ResourceNavigator(

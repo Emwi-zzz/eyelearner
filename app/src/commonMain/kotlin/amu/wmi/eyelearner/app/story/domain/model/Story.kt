@@ -1,6 +1,6 @@
 package amu.wmi.eyelearner.app.story.domain.model
 
-import amu.wmi.eyelearner.app.presentation.RgbColor
+import amu.wmi.eyelearner.common.RgbColor
 import amu.wmi.eyelearner.story.dto.StoryDto
 import androidx.compose.ui.graphics.Color
 import kotlinx.serialization.Serializable

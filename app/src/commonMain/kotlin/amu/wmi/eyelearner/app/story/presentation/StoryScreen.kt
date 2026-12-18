@@ -4,13 +4,12 @@ package amu.wmi.eyelearner.app.story.presentation
 import amu.wmi.eyelearner.app.presentation.GenerateResources
 import amu.wmi.eyelearner.app.presentation.ResourceIntent
 import amu.wmi.eyelearner.app.presentation.getResources
-import amu.wmi.eyelearner.app.story.domain.model.Resourcable
-import amu.wmi.eyelearner.app.story.domain.model.Resource
-import amu.wmi.eyelearner.app.story.domain.model.Resource.ButtonType
 import amu.wmi.eyelearner.app.story.domain.model.Story
 import amu.wmi.eyelearner.app.presentation.theme.LocalThemeManager
 import amu.wmi.eyelearner.app.presentation.theme.MenuCreature
 import amu.wmi.eyelearner.app.presentation.theme.ThemeColor
+import amu.wmi.eyelearner.common.Resourcable
+import amu.wmi.eyelearner.common.Resource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -60,8 +59,7 @@ fun StoryScreen(
     onBack: () -> Unit,
     onResourceIntent: (ResourceIntent) -> Unit,
 ) {
-    val themeManager = LocalThemeManager.current
-    val theme = themeManager.appTheme
+    val theme = LocalThemeManager.current
 
 
     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
@@ -71,7 +69,7 @@ fun StoryScreen(
                 .fillMaxWidth()
                 .padding(horizontal = 20.dp, vertical = 18.dp)
             ,shape = RoundedCornerShape(18.dp)
-            ,color = theme.mainPanel_color
+            ,color = theme.getColor(ThemeColor.MAIN_PANEL)
             ,shadowElevation = 2.dp
         ) {
             Column(
@@ -80,7 +78,7 @@ fun StoryScreen(
                     .verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                TextButton(onClick = onBack) { Text(text = "Powrót", style = themeManager.getTextFont(color = theme.text_color)) }
+                TextButton(onClick = onBack) { Text(text = "Powrót", style = theme.getTextFont(color = theme.getColor(ThemeColor.TEXT))) }
 
 
                 GenerateStoryContent(state, onResourceIntent)
@@ -117,8 +115,7 @@ private fun StoryContent(
     storyResources: List<Resource>,
     onResourceIntent : (ResourceIntent) -> Unit,
 ) {
-    val themeManager = LocalThemeManager.current
-    val theme = themeManager.appTheme
+    val theme = LocalThemeManager.current
 
 
     val resources: List<Resource> = getResources(
@@ -145,17 +142,16 @@ private fun StoryContent(
         )
     )
 
-    Text(
-        text = story.id  + " <- story Id",
-        modifier = Modifier.padding(top = 30.dp),
-        style = LocalThemeManager.current.getTextFont(
-            color = LocalThemeManager.current.getThemeColor(ThemeColor.SECONDARY_TEXT),
-        )
-    )
+
 
     GenerateResources(resources + storyResources, onResourceIntent)
 
 }
+
+
+
+
+
 
 
 

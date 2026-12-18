@@ -1,6 +1,5 @@
 package amu.wmi.eyelearner.app.story.presentation
 
-import amu.wmi.eyelearner.app.story.domain.model.Resource
 import amu.wmi.eyelearner.app.story.domain.repository.ResourceRepository
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.update
@@ -8,6 +7,7 @@ import kotlinx.coroutines.launch
 import amu.wmi.eyelearner.app.story.domain.repository.StoryRepository
 import amu.wmi.eyelearner.app.story.domain.model.Story
 import amu.wmi.eyelearner.app.user.domain.repository.UserRepository
+import amu.wmi.eyelearner.common.Resource
 import androidx.lifecycle.ViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow

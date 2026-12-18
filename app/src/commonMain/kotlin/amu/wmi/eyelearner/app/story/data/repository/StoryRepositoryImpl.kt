@@ -1,6 +1,5 @@
 package amu.wmi.eyelearner.app.story.data.repository
 
-import amu.wmi.eyelearner.app.presentation.RgbColor
 import amu.wmi.eyelearner.app.story.domain.model.Story
 import amu.wmi.eyelearner.app.story.data.local.StoryLocalDataSource
 import amu.wmi.eyelearner.app.story.data.remote.StoryRemoteDataSource

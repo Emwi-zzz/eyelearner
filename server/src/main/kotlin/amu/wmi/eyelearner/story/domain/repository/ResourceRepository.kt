@@ -1,6 +1,6 @@
 package amu.wmi.eyelearner.story.domain.repository
 
-import amu.wmi.eyelearner.story.domain.model.ResourceDb
+import ResourceDb
 
 interface ResourceRepository {
     suspend fun findById(id: String): ResourceDb?

@@ -4,7 +4,6 @@ import amu.wmi.eyelearner.app.story.data.local.ResourceLocalDataSource
 import amu.wmi.eyelearner.app.story.data.local.TaskLocalDataSource
 import amu.wmi.eyelearner.app.story.data.remote.ResourceRemoteDataSource
 import amu.wmi.eyelearner.app.story.data.remote.TaskRemoteDataSource
-import amu.wmi.eyelearner.app.story.domain.model.Resource
 import amu.wmi.eyelearner.app.story.domain.model.Story
 import amu.wmi.eyelearner.app.story.domain.model.Task
 import amu.wmi.eyelearner.app.story.domain.model.toDomain

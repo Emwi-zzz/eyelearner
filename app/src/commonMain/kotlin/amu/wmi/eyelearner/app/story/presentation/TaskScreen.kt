@@ -4,12 +4,11 @@ package amu.wmi.eyelearner.app.story.presentation
 import amu.wmi.eyelearner.app.presentation.GenerateResources
 import amu.wmi.eyelearner.app.presentation.ResourceIntent
 import amu.wmi.eyelearner.app.presentation.getResources
-import amu.wmi.eyelearner.app.story.domain.model.Resourcable
-import amu.wmi.eyelearner.app.story.domain.model.Resource
-import amu.wmi.eyelearner.app.story.domain.model.Resource.ButtonType
 import amu.wmi.eyelearner.app.presentation.theme.LocalThemeManager
 import amu.wmi.eyelearner.app.presentation.theme.MenuCreature
 import amu.wmi.eyelearner.app.presentation.theme.ThemeColor
+import amu.wmi.eyelearner.common.Resourcable
+import amu.wmi.eyelearner.common.Resource
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -58,8 +57,7 @@ fun TaskScreen(
     onBack:()->Unit,
     onResourceIntent: (ResourceIntent) -> Unit,
 ){
-    val themeManager = LocalThemeManager.current
-    val theme = themeManager.appTheme
+    val theme = LocalThemeManager.current
 
     val resources: List<Resource> = getResources(
         listOf<Resourcable>(
@@ -73,7 +71,9 @@ fun TaskScreen(
             Resource.InputField(""),
             Resource.Resources(),
 
-            Resource.Button(ButtonType.SAVE_CHANGES ,"Prześlij odpowiedź", buttonColor = ThemeColor.CREATURE_BODY),
+            Resource.Button(
+                Resource.ButtonData(Resource.ButtonType.SAVE_CHANGES, "")
+                ,"Prześlij odpowiedź", buttonColor = ThemeColor.CREATURE_BODY),
     //      Button zakończ
         )
     )
@@ -86,7 +86,7 @@ fun TaskScreen(
                 .fillMaxWidth()
                 .padding(horizontal = 20.dp, vertical = 18.dp)
             ,shape = RoundedCornerShape(18.dp)
-            ,color = theme.mainPanel_color
+            ,color = theme.getColor(ThemeColor.MAIN_PANEL)
             ,shadowElevation = 2.dp
         ) {
             Column(
@@ -95,7 +95,7 @@ fun TaskScreen(
                     .verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                TextButton(onClick = onBack) { Text(text = "Powrót", style = themeManager.getTextFont(color = theme.text_color)) }
+                TextButton(onClick = onBack) { Text(text = "Powrót", style = theme.getTextFont(color = theme.getColor(ThemeColor.TEXT))) }
 
 
                 GenerateResources(resources, onResourceIntent)

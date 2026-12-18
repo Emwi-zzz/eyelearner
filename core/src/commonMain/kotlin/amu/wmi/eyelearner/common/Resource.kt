@@ -1,12 +1,10 @@
-package amu.wmi.eyelearner.app.story.domain.model
+package amu.wmi.eyelearner.common
 
-import amu.wmi.eyelearner.app.presentation.RgbColor
 import amu.wmi.eyelearner.app.presentation.theme.ThemeColor
 import amu.wmi.eyelearner.story.dto.ResourceDto
-import kotlinx.serialization.json.Json
-import kotlin.String
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.Transient
+import kotlinx.serialization.json.Json
 
 
 @Serializable data class Resource(
@@ -14,7 +12,6 @@ import kotlinx.serialization.Transient
     val type: ResourceType,
     val value: String,
 
-//    this is local id and is defined by order in which element will be crated
     val index: Int
 ){
 
@@ -24,7 +21,6 @@ import kotlinx.serialization.Transient
     }
 
 
-//    Resources
     @Serializable data class Title(
         val text: String,
         val textSize: Float = 28f,
@@ -59,7 +55,7 @@ import kotlinx.serialization.Transient
     }
 
     @Serializable data class Button(
-        val buttonType: ButtonType,
+        val buttonData: ButtonData,
         val buttonText: String,
         val textSize: Float =20f,
         val textColor: ThemeColor = ThemeColor.SECONDARY_TEXT,
@@ -114,50 +110,63 @@ import kotlinx.serialization.Transient
 
 
 
-    enum class ButtonType{
-        NONE,
+        @Serializable  class ButtonData(
+            val buttonType : ButtonType,
+            val value : String, // for example storyId or taskId that will be opened
 
-        CHECK_PREVIOUS_INPUT,
+        )
+        enum class ButtonType{
+            NONE,
 
-        SAVE_CHANGES,
-        FINISH_TASK,
-        OPEN_TASK,            // Task
-        OPEN_STORY,            // Story
-    }
+            CHECK_PREVIOUS_INPUT,
 
+            SAVE_CHANGES,
+            FINISH_TASK,
+            OPEN_TASK,            // Task
+            OPEN_STORY,            // Story
+        }
 }
 
-    @Serializable
-    enum class ResourceType {
-        TITLE,
-        HEADER,
-        TEXT,
-        INPUT_FIELD,
-        RESOURCES,
-        BUTTON,
-        BOX,
-        SPACER;
+@Serializable
+enum class ResourceType {
+    TITLE,
+    HEADER,
+    TEXT,
+    INPUT_FIELD,
+    RESOURCES,
+    BUTTON,
+    BOX,
+    SPACER;
 
-        companion object {
-            fun fromString(value: String): ResourceType? =
-                entries.firstOrNull { it.name.equals(value, ignoreCase = true) }
-        }
+    companion object {
+        fun fromString(value: String): ResourceType? =
+            entries.firstOrNull { it.name.equals(value, ignoreCase = true) }
+    }
+}
+
+@Serializable sealed interface Resourcable {
+    @Transient
+    val resourceType: ResourceType
+
+    fun toResource(index: Int): Pair<Int, Resource> {
+        val next = index + 1
+        return next to Resource(
+            id = "",
+            type = resourceType,
+            value = Json.encodeToString(serializer(), this),
+            index = index,
+        )
     }
 
-    @Serializable sealed interface Resourcable {
-        @Transient
-        val resourceType: ResourceType
-
-        fun toResource(index: Int): Pair<Int, Resource> {
-            val next = index + 1
-            return next to Resource(
-                id = "",
-                type = resourceType,
-                value = Json.encodeToString(serializer(), this),
-                index = index,
-            )
-        }
+    fun toResource(): Resource {
+        return Resource(
+            id = "",
+            type = resourceType,
+            value = Json.encodeToString(serializer(), this),
+            index = 0
+        )
     }
+}
 
 
 fun ResourceDto.toDomain(index : Int):  Resource =

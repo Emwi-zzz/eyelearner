@@ -5,7 +5,8 @@ import amu.wmi.eyelearner.app.story.data.remote.ResourceRemoteDataSource
 import amu.wmi.eyelearner.app.story.domain.model.Story
 import amu.wmi.eyelearner.app.story.domain.model.toDomain
 import amu.wmi.eyelearner.app.story.domain.repository.ResourceRepository
-import amu.wmi.eyelearner.app.story.domain.model.Resource
+import amu.wmi.eyelearner.common.Resource
+import amu.wmi.eyelearner.common.toDomain
 
 
 class ResourceRepositoryImpl(

@@ -1,6 +1,6 @@
 package amu.wmi.eyelearner.story.application.usecase
 
-import amu.wmi.eyelearner.story.domain.model.ResourceDb
+import ResourceDb
 import amu.wmi.eyelearner.story.domain.model.TaskDb
 import amu.wmi.eyelearner.story.domain.repository.ResourceRepository
 import amu.wmi.eyelearner.story.domain.repository.StoryRepository

@@ -2,6 +2,8 @@ package amu.wmi.eyelearner.common
 
 import kotlinx.serialization.Serializable
 
+
+
 @Serializable
 data class RgbColor(
     val red: Int,
@@ -9,7 +11,6 @@ data class RgbColor(
     val blue: Int,
     val alpha: Int = 255,
 ) {
-
     private fun toStorableInt(): Int =
         (alpha shl 24) or (red shl 16) or (green shl 8) or blue
     fun toStorableString(): String =
@@ -25,8 +26,21 @@ data class RgbColor(
 
         fun fromStorableString(hex: String): RgbColor {
             val clean = hex.removePrefix("#")
-            val argb = clean.toLong(16).toInt()
-            return fromStorableInt(argb)
+            return if (clean.length <= 6) {
+                val rgb = clean.toLong(16).toInt()
+                RgbColor(
+                    red   = (rgb shr 16) and 0xFF,
+                    green = (rgb shr 8)  and 0xFF,
+                    blue  = rgb           and 0xFF,
+                    alpha = 255
+                )
+            } else {
+                val argb = clean.toLong(16).toInt()
+                fromStorableInt(argb)
+            }
         }
     }
 }
+
+
+fun String.toRgbColor(): RgbColor = RgbColor.fromStorableString(this)

@@ -12,6 +12,7 @@ import androidx.compose.foundation.clickable
 
 import amu.wmi.eyelearner.app.presentation.theme.LocalThemeManager
 import amu.wmi.eyelearner.app.presentation.theme.MenuCreature
+import amu.wmi.eyelearner.app.presentation.theme.ThemeColor
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -95,7 +96,7 @@ fun SearchBarAndResults(state: SearchStoriesScreenState,onOpenStory:(String)->Un
     var query by remember { mutableStateOf("") }
     var selectedFilter by remember { mutableStateOf("Wszystkie") }
     var filterExpanded by remember { mutableStateOf(false) }
-    val theme = LocalThemeManager.current.appTheme
+    val theme = LocalThemeManager.current
     val results = state.stories.filter {
         (it.name.contains(query, ignoreCase = true) || it.authors.contains(query, ignoreCase = true)) &&
                 (selectedFilter == "Wszystkie")
@@ -106,7 +107,7 @@ fun SearchBarAndResults(state: SearchStoriesScreenState,onOpenStory:(String)->Un
             Box(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 18.dp)) {
                 Column(
                     modifier = Modifier.align(Alignment.TopCenter).widthIn(max = 920.dp).fillMaxWidth()
-                        .clip(RoundedCornerShape(18.dp)).background(theme.secondaryPanel_color).padding(18.dp),
+                        .clip(RoundedCornerShape(18.dp)).background(theme.getColor(ThemeColor.SECONDARY_PANEL)).padding(18.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Text("Wyszukiwarka fabuł/kursów", style = LocalThemeManager.current.getTitleFont(fontSize = 32.sp, fontWeight = FontWeight.Bold))
@@ -118,8 +119,8 @@ fun SearchBarAndResults(state: SearchStoriesScreenState,onOpenStory:(String)->Un
                                 onClick = { filterExpanded = true },
                                 shape = RoundedCornerShape(12.dp),
                                 colors = ButtonDefaults.buttonColors(
-                                    containerColor = theme.interactiblePanel_color,
-                                    contentColor = theme.text_color
+                                    containerColor = theme.getColor(ThemeColor.SECONDARY_PANEL),
+                                    contentColor = theme.getColor(ThemeColor.TEXT)
                                 ),
                                 contentPadding = PaddingValues(horizontal = 26.dp, vertical = 12.dp)
                             ) {
@@ -129,7 +130,7 @@ fun SearchBarAndResults(state: SearchStoriesScreenState,onOpenStory:(String)->Un
                                 expanded = filterExpanded,
                                 onDismissRequest = { filterExpanded = false },
                                 shape = RoundedCornerShape(14.dp),
-                                containerColor = theme.secondaryPanel_color,
+                                containerColor = theme.getColor(ThemeColor.SECONDARY_PANEL),
                                 tonalElevation = 0.dp,
                                 shadowElevation = 8.dp
                             ) {
@@ -139,7 +140,7 @@ fun SearchBarAndResults(state: SearchStoriesScreenState,onOpenStory:(String)->Un
                                             Text(
                                                 option,
                                                 style = LocalThemeManager.current.getTextFont(
-                                                    color = if (selectedFilter == option) theme.mainText_color else theme.text_color,
+                                                    color = if (selectedFilter == option) theme.getColor(ThemeColor.MAIN_TEXT) else theme.getColor(ThemeColor.TEXT),
                                                     fontSize = 17.sp,
                                                     fontWeight = if (selectedFilter == option) FontWeight.Bold else FontWeight.Medium
                                                 )
@@ -152,9 +153,10 @@ fun SearchBarAndResults(state: SearchStoriesScreenState,onOpenStory:(String)->Un
                         }
                     }
                     Spacer(Modifier.height(14.dp))
-                    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(theme.mainPanel_color).padding(horizontal = 12.dp, vertical = 6.dp)) {
+
+                    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(theme.getColor(ThemeColor.MAIN_PANEL)).padding(horizontal = 12.dp, vertical = 6.dp)) {
                         if (results.isEmpty()) {
-                            Text("Brak wyników. Spróbuj zmienić wyszukiwaną frazę.", modifier = Modifier.fillMaxWidth().padding(18.dp), color = theme.secondaryText_color)
+                            Text("Brak wyników. Spróbuj zmienić wyszukiwaną frazę.", modifier = Modifier.fillMaxWidth().padding(18.dp), color = theme.getColor(ThemeColor.SECONDARY_TEXT))
                         } else {
                             results.forEachIndexed { index, item ->
                                 SearchResultRow(item=item, onClick = {onOpenStory(item.id)})
@@ -170,24 +172,69 @@ fun SearchBarAndResults(state: SearchStoriesScreenState,onOpenStory:(String)->Un
 }
 
 @Composable
-private fun SearchResultRow(item: Story, onClick: ()->Unit) {
-    val theme = LocalThemeManager.current.appTheme
+private fun SearchResultRow(item: Story, onClick: () -> Unit) {
+    val theme = LocalThemeManager.current
+
     Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).padding(horizontal = 8.dp, vertical = 9.dp).clickable(onClick = onClick),
-        verticalAlignment = Alignment.CenterVertically
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(8.dp))
+            .padding(horizontal = 8.dp, vertical = 9.dp)
+            .clickable(onClick = onClick),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(item.name, modifier = Modifier.weight(1f), color = theme.text_color, style = LocalThemeManager.current.getTextFont(fontSize = 18.sp, fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(
+            text = item.name,
+            modifier = Modifier.weight(1f),
+            color = theme.getColor(ThemeColor.SECONDARY_TEXT),
+            style = theme.getTextFont(fontSize = 18.sp, fontWeight = FontWeight.Medium),
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
         Spacer(Modifier.width(12.dp))
-        Text(item.authors, color = theme.secondaryText_color, style = LocalThemeManager.current.getTextFont(fontSize = 14.sp), maxLines = 1)
+        Text(
+            text = item.authors,
+            color = theme.getColor(ThemeColor.SECONDARY_TEXT),
+            style = theme.getTextFont(fontSize = 14.sp),
+            maxLines = 1,
+        )
     }
 }
 
 
 @Composable
-private fun SearchInput(value: String, onValueChange: (String) -> Unit, modifier: Modifier, placeholder: String) {
-    val theme = LocalThemeManager.current.appTheme
-    Box(modifier.height(52.dp).clip(RoundedCornerShape(12.dp)).background(theme.interactiblePanel_color).padding(horizontal = 16.dp), contentAlignment = Alignment.CenterStart) {
-        if (value.isEmpty()) Text(placeholder, color = theme.tertiaryText_color, style = LocalThemeManager.current.getTextFont(fontSize = 17.sp))
-        BasicTextField(value = value, onValueChange = onValueChange, singleLine = true, textStyle = LocalThemeManager.current.getTextFont(color = theme.text_color, fontSize = 18.sp), modifier = Modifier.fillMaxWidth())
+private fun SearchInput(
+    value: String,
+    onValueChange: (String) -> Unit,
+    modifier: Modifier,
+    placeholder: String,
+) {
+    val theme = LocalThemeManager.current
+
+    Box(
+        modifier = modifier
+            .height(52.dp)
+            .clip(RoundedCornerShape(12.dp))
+            .background(theme.getColor(ThemeColor.INTERACTIBLE_PANEL))
+            .padding(horizontal = 16.dp),
+        contentAlignment = Alignment.CenterStart,
+    ) {
+        if (value.isEmpty()) {
+            Text(
+                text = placeholder,
+                color = theme.getColor(ThemeColor.TERTIARY_TEXT),
+                style = theme.getTextFont(fontSize = 17.sp),
+            )
+        }
+        BasicTextField(
+            value = value,
+            onValueChange = onValueChange,
+            singleLine = true,
+            textStyle = theme.getTextFont(
+                color = theme.getColor(ThemeColor.TEXT),
+                fontSize = 18.sp,
+            ),
+            modifier = Modifier.fillMaxWidth(),
+        )
     }
 }

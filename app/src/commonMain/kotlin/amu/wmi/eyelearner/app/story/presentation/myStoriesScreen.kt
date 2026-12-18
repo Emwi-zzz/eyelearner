@@ -11,6 +11,8 @@ import androidx.compose.ui.BiasAlignment
 
 import amu.wmi.eyelearner.app.presentation.theme.LocalThemeManager
 import amu.wmi.eyelearner.app.presentation.theme.MenuCreature
+import amu.wmi.eyelearner.app.presentation.theme.ThemeColor
+import amu.wmi.eyelearner.app.presentation.toComposeColor
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -104,7 +106,7 @@ fun MyStoriesScreen(
         var selectedFilter by remember { mutableStateOf("Wszystkie") }
         var filterExpanded by remember { mutableStateOf(false) }
         var favoriteTitles by remember { mutableStateOf(setOf("Algebra psychiczna 2026/2027")) }
-        val theme = LocalThemeManager.current.appTheme
+        val theme = LocalThemeManager.current
 
         val results = state.stories.filter {
             it.name.contains(query, ignoreCase = true) &&
@@ -117,7 +119,7 @@ fun MyStoriesScreen(
             Column(Modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 Column(
                     Modifier.widthIn(max = 1160.dp).fillMaxWidth().clip(RoundedCornerShape(20.dp))
-                        .background(theme.secondaryPanel_color).padding(horizontal = 22.dp, vertical = 20.dp),
+                        .background(theme.getColor(ThemeColor.SECONDARY_PANEL)).padding(horizontal = 22.dp, vertical = 20.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Text("Moje fabuły", style = LocalThemeManager.current.getTitleFont(fontSize = 32.sp, fontWeight = FontWeight.Bold))
@@ -129,8 +131,8 @@ fun MyStoriesScreen(
                                 onClick = { filterExpanded = true },
                                 shape = RoundedCornerShape(12.dp),
                                 colors = ButtonDefaults.buttonColors(
-                                    containerColor = theme.interactiblePanel_color,
-                                    contentColor = theme.text_color
+                                    containerColor = theme.getColor(ThemeColor.INTERACTIBLE_PANEL),
+                                    contentColor = theme.getColor(ThemeColor.TEXT)
                                 ),
                                 contentPadding = PaddingValues(horizontal = 26.dp, vertical = 12.dp)
                             ) {
@@ -140,7 +142,7 @@ fun MyStoriesScreen(
                                 expanded = filterExpanded,
                                 onDismissRequest = { filterExpanded = false },
                                 shape = RoundedCornerShape(14.dp),
-                                containerColor = theme.secondaryPanel_color,
+                                containerColor = theme.getColor(ThemeColor.SECONDARY_PANEL),
                                 tonalElevation = 0.dp,
                                 shadowElevation = 8.dp
                             ) {
@@ -150,7 +152,7 @@ fun MyStoriesScreen(
                                             Text(
                                                 option,
                                                 style = LocalThemeManager.current.getTextFont(
-                                                    color = if (selectedFilter == option) theme.mainText_color else theme.text_color,
+                                                    color = if (selectedFilter == option) theme.getColor(ThemeColor.MAIN_TEXT) else theme.getColor(ThemeColor.TEXT),
                                                     fontSize = 17.sp,
                                                     fontWeight = if (selectedFilter == option) FontWeight.Bold else FontWeight.Medium
                                                 )
@@ -187,28 +189,28 @@ fun MyStoriesScreen(
                         )
                     }
                 }
-                if (results.isEmpty()) Text("Nie znaleziono fabuł ani kursów.", color = theme.secondaryText_color)
+                if (results.isEmpty()) Text("Nie znaleziono fabuł ani kursów.", color = theme.getColor(ThemeColor.SECONDARY_PANEL))
             }
         }
     }
 
         @Composable
         private fun MyStoryCard(story: Story, isFavorite: Boolean, onOpenStory:(String)->Unit, onFavorite: () -> Unit) {
-            val theme = LocalThemeManager.current.appTheme
+            val theme = LocalThemeManager.current
             Card(
                 modifier = Modifier.fillMaxWidth().heightIn(min = 166.dp).clickable { onOpenStory(story.id)},
                 shape = RoundedCornerShape(15.dp),
-                colors = CardDefaults.cardColors(containerColor = theme.secondaryPanel_color)
+                colors = CardDefaults.cardColors(containerColor = theme.getColor(ThemeColor.SECONDARY_PANEL))
         ) {
                 Column(Modifier.fillMaxWidth().padding(9.dp)) {
                     Box(Modifier.fillMaxWidth().height(92.dp).clip(RoundedCornerShape(10.dp)).background(story.color.toComposeColor()))
                     Spacer(Modifier.height(7.dp))
-                    Text(story.name, color = theme.text_color, style = LocalThemeManager.current.getTextFont(fontSize = 16.sp, fontWeight = FontWeight.Medium), maxLines = 2, overflow = TextOverflow.Ellipsis, minLines = 2)
+                    Text(story.name, color = theme.getColor(ThemeColor.TEXT), style = LocalThemeManager.current.getTextFont(fontSize = 16.sp, fontWeight = FontWeight.Medium), maxLines = 2, overflow = TextOverflow.Ellipsis, minLines = 2)
                     Spacer(Modifier.height(5.dp))
                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                        Text(story.authors, modifier = Modifier.weight(1f), color = theme.secondaryText_color, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(story.authors, modifier = Modifier.weight(1f), color = theme.getColor(ThemeColor.SECONDARY_TEXT), fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         Text(if (isFavorite) "♥" else "♡", modifier = Modifier.clickable(onClick = onFavorite).padding(horizontal = 4.dp), color = Color(0xFFD93668), fontSize = 22.sp)
-                        Text("⚙", color = theme.tertiaryText_color, style = LocalThemeManager.current.getTextFont(fontSize = 21.sp, fontWeight = FontWeight.Medium))
+                        Text("⚙", color = theme.getColor(ThemeColor.TERTIARY_TEXT), style = LocalThemeManager.current.getTextFont(fontSize = 21.sp, fontWeight = FontWeight.Medium))
                     }
                 }
             }
@@ -216,9 +218,9 @@ fun MyStoriesScreen(
 
         @Composable
         private fun SearchInput(value: String, onValueChange: (String) -> Unit, modifier: Modifier, placeholder: String) {
-            val theme = LocalThemeManager.current.appTheme
-            Box(modifier.height(52.dp).clip(RoundedCornerShape(12.dp)).background(theme.interactiblePanel_color).padding(horizontal = 16.dp), contentAlignment = Alignment.CenterStart) {
-                if (value.isEmpty()) Text(placeholder, color = theme.tertiaryText_color, style = LocalThemeManager.current.getTextFont(fontSize = 17.sp))
-                BasicTextField(value = value, onValueChange = onValueChange, singleLine = true, textStyle = LocalThemeManager.current.getTextFont(color = theme.text_color, fontSize = 18.sp), modifier = Modifier.fillMaxWidth())
+            val theme = LocalThemeManager.current
+            Box(modifier.height(52.dp).clip(RoundedCornerShape(12.dp)).background(theme.getColor(ThemeColor.INTERACTIBLE_PANEL)).padding(horizontal = 16.dp), contentAlignment = Alignment.CenterStart) {
+                if (value.isEmpty()) Text(placeholder, color = theme.getColor(ThemeColor.TERTIARY_TEXT), style = LocalThemeManager.current.getTextFont(fontSize = 17.sp))
+                BasicTextField(value = value, onValueChange = onValueChange, singleLine = true, textStyle = LocalThemeManager.current.getTextFont(color = theme.getColor(ThemeColor.TEXT), fontSize = 18.sp), modifier = Modifier.fillMaxWidth())
             }
         }
